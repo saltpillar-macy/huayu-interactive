@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>下一站・懸案專欄</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="下一站・懸案專欄｜時代華語３ 第九課">
+<meta property="og:description" content="大考前一天，他不見了。用聽、說、讀、生詞和語法，一起找回家偉。">
+<meta property="og:image" content="https://saltpillar-macy.github.io/huayu-interactive/b3l9-og.png">
+<meta property="og:url" content="https://saltpillar-macy.github.io/huayu-interactive/b3l9.html">
+<meta name="description" content="《時代華語３》第九課互動練習：聽力、生詞、語法、閱讀、口說，一起找回失蹤的家偉。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2712%27 fill=%27%23141414%27/%3E%3Ccircle cx=%2728%27 cy=%2728%27 r=%2713%27 fill=%27none%27 stroke=%27%23E63946%27 stroke-width=%276%27/%3E%3Cpath d=%27M37 37l13 13%27 stroke=%27%23E63946%27 stroke-width=%277%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -57,6 +64,7 @@ button{cursor:pointer}
 .toc button{flex:none;min-height:44px;padding:4px 14px;border:0;border-bottom:3px solid transparent;background:none;font-size:15px;color:var(--mute);white-space:nowrap}
 .toc button b{color:var(--red);margin-right:4px}
 .toc button[aria-current=true]{color:var(--ink);border-color:var(--red);font-weight:700}
+.colo{max-width:1040px;margin:40px auto 0;padding:18px max(3vw,12px) 28px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;font-size:13px;color:var(--mute)}
 .toc button.done::after{content:" ✓";color:var(--ok)}
 main{max-width:1040px;margin:auto;padding:0 max(3vw,12px) 60px}
 section[hidden]{display:none}
@@ -339,6 +347,7 @@ h2.t{font-size:clamp(30px,5vw,46px);margin:10px 0 6px;text-wrap:balance}
  <div id="l6"></div>
 </section>
 </main>
+<footer class="colo"><span>教材設計：Macy老師</span><span>AI 協助製作</span><span>《時代華語３》第九課延伸練習</span><span>版本 2026.12</span></footer>
 
 <div class="vpop" id="vpop" role="dialog" aria-label="生詞卡"><div class="vw t" id="vw"></div><div class="vp" id="vp"></div><div class="ve" id="ve"></div><div class="row"><button id="vSay">▶ 聽發音</button><button id="vClose">關閉</button></div></div>
 
@@ -366,14 +375,14 @@ h2.t{font-size:clamp(30px,5vw,46px);margin:10px 0 6px;text-wrap:balance}
 {
 /* ========== 資料 ========== */
 const VOC={
- '安心':['ānxīn','to feel at ease'],'醒':['xǐng','to wake up'],'罵':['mà','to scold'],'反而':['fǎn\'ér','instead, on the contrary'],
- '便條':['biàntiáo','note'],'受不了':['shòubùliǎo','can\'t stand it'],'受得了':['shòudeliǎo','to be bearable'],'重點':['zhòngdiǎn','key point'],
- '筆記':['bǐjì','notes'],'測驗':['cèyàn','test'],'缺乏':['quēfá','to lack'],'實際':['shíjì','practical, real'],'成就':['chéngjiù','accomplishment'],
- '培養':['péiyǎng','to develop, to cultivate'],'錄取':['lùqǔ','to admit (to a school)'],'新生':['xīnshēng','new student'],'升學':['shēngxué','to go on to a higher school'],
- '尤其是':['yóuqí shì','especially'],'科':['kē','subject'],'理想':['lǐxiǎng','ideal'],'合理':['hélǐ','reasonable'],'家長':['jiāzhǎng','parent'],
- '代替':['dàitì','to replace'],'答案':['dá\'àn','answer'],'考卷':['kǎojuàn','test paper'],'博士':['bóshì','PhD'],'滿':['mǎn','full'],
+ '安心':['ānxīn','to feel at ease'],'醒':['xǐng','to wake up'],'罵':['mà','to scold, to curse'],'反而':['fǎn\'ér','instead, on the contrary'],
+ '便條':['biàntiáo','note'],'受不了':['shòubùliǎo','can\'t stand it'],'受得了':['shòudeliǎo','to be bearable, to be tolerable'],'重點':['zhòngdiǎn','key point'],
+ '筆記':['bǐjì','notes'],'測驗':['cèyàn','test, to test'],'缺乏':['quēfá','to be short of, to lack'],'實際':['shíjì','practical'],'成就':['chéngjiù','accomplishment'],
+ '培養':['péiyǎng','to develop, to cultivate'],'錄取':['lùqǔ','to be admitted to'],'新生':['xīnshēng','new student'],'升學':['shēngxué','to move up to a higher level of education'],
+ '尤其是':['yóuqí shì','especially'],'科':['kē','field, subject'],'理想':['lǐxiǎng','ideal'],'合理':['hélǐ','reasonable'],'家長':['jiāzhǎng','parent'],
+ '代替':['dàitì','to replace'],'答案':['dá\'àn','answer(s)'],'考卷':['kǎojuàn','test paper'],'博士':['bóshì','doctor, PhD'],'滿':['mǎn','full'],
  '解釋':['jiěshì','to explain'],'不滿':['bùmǎn','dissatisfied'],'甜點':['tiándiǎn','dessert'],'制度':['zhìdù','system'],'法國':['Fǎguó','France'],'前途':['qiántú','future prospects'],
- '高中':['gāozhōng','senior high school'],'負擔':['fùdān','burden'],'及格':['jígé','to pass (a test)'],'請教':['qǐngjiào','to ask for advice'],'放輕鬆':['fàng qīngsōng','to relax']
+ '高中':['gāozhōng','senior high school'],'負擔':['fùdān','burden; to bear'],'及格':['jígé','to pass'],'請教':['qǐngjiào','to ask, to seek advice'],'放輕鬆':['fàng qīngsōng','to relax']
 };
 const L1LINES=[
  ['小美','f','家豪，謝謝你來編輯部。我們本來要採訪你弟弟家偉，恭喜他參加網球比賽得了第一名。'],
@@ -456,6 +465,9 @@ const S={name:'',mute:false,sec:30,timer:true,score:{},miss:{},time:{},start:{},
 const V={male:'',female:'',mp:0.55,fp:1.25,gap:1,rate:0.9};
 const isM=v=>!!v&&/YunJhe|Zhiwei|Male|男|Kangkang|Yunxi|Yunyang|Yunjian|WanLung|Liang/i.test(v.name);
 const G={n:4,list:[]};
+const SKEY='huayu_'+'B3L9';
+function saveS(){try{localStorage.setItem(SKEY,JSON.stringify({v:1,S:{name:S.name,mute:S.mute,sec:S.sec,timer:S.timer,score:S.score,miss:S.miss,time:S.time,oral:S.oral,sent:!!S.sent},G:G}))}catch(e){}}
+function loadS(){try{const d=JSON.parse(localStorage.getItem(SKEY)||'null');if(!d||d.v!==1)return;Object.assign(S,d.S||{});if(d.G&&Array.isArray(d.G.list)&&d.G.list.length){G.n=d.G.n;G.list=d.G.list}}catch(e){}}
 const GC=['#E63946','#2A6F97','#5B8E7D','#EF8A1F','#7B5EA7','#3D3D3D'];
 for(let i=0;i<6;i++)G.list.push({name:'第'+'一二三四五六'[i]+'組',s:0});
 
@@ -752,9 +764,9 @@ function initReport(){
  '<div class="btns" style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap"><button class="go ink" data-go="7">下一關：家庭會議 →</button><button class="go ghost" id="restart">全部重新開始</button></div></div>';
  const sb=$('#sendBtn'),note=$('#sendNote');
  const upd=()=>{if(sb)sb.href=sendURL()||'#'};upd();
- $('#nameR').oninput=e=>{S.name=e.target.value.trim();$('#nameIn').value=S.name;upd()};
+ $('#nameR').oninput=e=>{S.name=e.target.value.trim();$('#nameIn').value=S.name;upd();saveS()};
  if(sb)sb.onclick=e=>{if(!S.name){e.preventDefault();note.innerHTML='<b style="color:var(--red)">請先在上面填你的名字，再按「交給老師」。</b>';$('#nameR').focus();return}upd();SFX.ok();S.sent=true;renderToc();note.innerHTML='<b style="color:var(--ok)">已打開表單 ✓ 請在表單裡按「提交」，成績才會送到老師那裡。</b>'};
- $('#copyBtn').onclick=()=>{const t=sendText(),ca=$('#copyArea');
+ $('#copyBtn').onclick=()=>{if(!S.name){note.innerHTML='<b style="color:var(--red)">請先在上面填你的名字，再按「複製成績」。</b>';$('#nameR').focus();return}const t=sendText(),ca=$('#copyArea');
   const fall=()=>{ca.hidden=false;ca.value=t;ca.focus();ca.select();note.textContent='請把下面的文字全選、複製，再用 LINE 傳給老師。';if(!SEND.form){S.sent=true;renderToc()}};
   try{navigator.clipboard.writeText(t).then(()=>{note.innerHTML='<b style="color:var(--ok)">已複製 ✓ 打開 LINE，貼給老師就完成了。</b>';if(!SEND.form){S.sent=true;renderToc()}},fall)}catch(err){fall()}};
  $('#restart').onclick=()=>ask('全部重新開始？','所有關卡的分數和口說內容都會清除（分組計分板不會清除）。',()=>{S.score={};S.miss={};S.time={};S.oral=['',''];S.sent=false;show(0)});
@@ -778,10 +790,11 @@ let cur=0;
 const INIT={1:initL1,2:initL2,3:initL3,4:initL4,5:initL5,6:initReport,7:initL6};
 function show(n){
  n=Math.max(0,Math.min(7,n));stopSpeech();stopLamp();closeV();cur=n;
- document.querySelectorAll('main section').forEach(s=>s.hidden=+s.dataset.lv!==n);
+ document.querySelectorAll('main section').forEach(s=>s.hidden=+s.dataset.lv!==n);saveS();
  if(INIT[n])INIT[n]();renderToc();window.scrollTo({top:0,behavior:'smooth'});
 }
 function renderToc(){
+ saveS();
  $('#toc').innerHTML=LV.map((l,i)=>'<button data-go="'+i+'" aria-current="'+(i===cur)+'" class="'+(S.score[i]!=null||(i===6&&S.sent)?'done':'')+'"><b>'+(i>=1&&i<=5?i:i===7?6:'')+'</b>'+l.t+'</button>').join('');
 }
 $('#contents').innerHTML=[1,2,3,4,5,7].map(k=>'<button data-go="'+k+'"><b>'+(k===7?6:k)+'</b>'+LV[k].t+'<br><small>'+LV[k].sk+'・'+LV[k].min+' 分鐘</small></button>').join('');
@@ -793,7 +806,7 @@ document.addEventListener('click',e=>{
  const g=e.target.closest('[data-go]');if(g){ac();if(cur===0){S.name=$('#nameIn').value.trim()}show(+g.dataset.go);return}
  const w=e.target.closest('.w');if(w){openV(w.dataset.w)}
 });
-$('#nameIn').oninput=e=>{S.name=e.target.value.trim()};
+$('#nameIn').oninput=e=>{S.name=e.target.value.trim();saveS()};
 
 /* ========== 生詞卡 ========== */
 let vw='';
@@ -804,6 +817,7 @@ $('#vSay').onclick=sayWord;$('#vClose').onclick=closeV;
 
 /* ========== 計分板 ========== */
 function renderSB(){
+ saveS();
  const L=G.list.slice(0,G.n);
  $('#chips').innerHTML=L.map((g,i)=>'<span class="chip" style="border-color:'+GC[i]+'">'+esc(g.name)+' '+g.s+'</span>').join('');
  $('#cards').innerHTML=L.map((g,i)=>'<div class="gcard"><i style="background:'+GC[i]+'"></i><button class="gname" data-n="'+i+'" title="點一下改名">'+esc(g.name)+'</button><span class="gscore" id="gs'+i+'">'+g.s+'</span><div class="gbtns"><button data-a="1" data-i="'+i+'">＋1</button><button data-a="3" data-i="'+i+'">＋3</button><button data-a="-1" data-i="'+i+'">－1</button></div></div>').join('');
@@ -849,7 +863,7 @@ $('#tFemale').onclick=()=>speak([{t:'我是小美，這是女聲。',g:'f',who:'
 $('#setBtn').onclick=()=>{T.pause=true;if(T.el)T.el.classList.add('paused');renderSet();fillVoiceSel();$('#setM').classList.add('on')};
 $('#setClose').onclick=()=>{$('#setM').classList.remove('on');if(T.el){T.pause=false;T.el.classList.remove('paused')}};
 
-renderSB();renderSet();show(0);
+loadS();$('#nameIn').value=S.name;$('#muteBtn').textContent='音效：'+(S.mute?'關':'開');$('#muteBtn').setAttribute('aria-pressed',S.mute);renderSB();renderSet();show(0);
 }
 </script>
 </body>
