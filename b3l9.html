@@ -326,7 +326,7 @@ h2.t{font-size:clamp(30px,5vw,46px);margin:10px 0 6px;text-wrap:balance}
 <section id="lv6" data-lv="6" hidden>
  <div class="kick"><span class="no">成績單</span><span>交給老師</span></div>
  <h2 class="t">你的成績單</h2>
- <p class="dek">確認名字，按「交給老師」送出成績。送出以後，再到第 6 關跟小組一起演出。</p>
+ <p class="dek">確認名字，把成績交給老師。交出以後，再到第 6 關跟小組一起演出。</p>
  <div id="report"></div>
 </section>
 
@@ -445,9 +445,7 @@ const ORAL=[
 const SEND={lesson:'B3L9',
  form:'',
  ids:{name:'743223258',lesson:'2076562976',l1:'807563935',l2:'715977289',l3:'2061041349',l4:'1188990834',l5:'165585930',total:'1562101865',o1:'1095685829',o2:'1909472731'},
- email:''};
-/* 連結裡有 ?t=老師email 時，改成寄給那位老師（GitHub 公開版用） */
-try{const q=new URLSearchParams(location.search).get('t');if(q&&/^[^\s@'"\\<>]+@[^\s@'"\\<>]+\.[^\s@'"\\<>]+$/.test(q)){SEND.email=q;SEND.form=''}}catch(e){}
+ email:''}; // email 已停用：沒有 form 時只顯示「複製成績」
 const PEOPLE={
  dad:{name:'爸爸',sub:'家偉的爸爸',g:'m'},tea:{name:'王老師',sub:'家偉的導師',g:'f'},coach:{name:'陳教練',sub:'網球教練',g:'m'},
  wei:{name:'家偉',sub:'弟弟・高三・網球冠軍',g:'m'},hao:{name:'家豪',sub:'哥哥・大學生',g:'m'},mei:{name:'林小美',sub:'《下一站》記者',g:'f'}
@@ -729,7 +727,6 @@ function sendURL(){
   let u=build();while(u.length>1900&&(o1.length>20||o2.length>20)){if(o1.length>=o2.length)o1=o1.slice(0,-20)+'…';else o2=o2.slice(0,-20)+'…';u=build()}
   return u;
  }
- if(SEND.email)return 'mailto:'+SEND.email+'?subject='+encodeURIComponent(SEND.lesson+' 成績｜'+n+'｜'+tot+' 分')+'&body='+encodeURIComponent(sendText());
  return '';
 }
 function initReport(){
@@ -739,7 +736,7 @@ function initReport(){
  const good=ks.filter(k=>S.score[k]!=null&&S.score[k]>=16).map(k=>LV[k].sk);
  const todo=ks.filter(k=>S.score[k]==null).map(k=>LV[k].n+'・'+LV[k].t);
  const now=new Date(),d=now.getFullYear()+'/'+(now.getMonth()+1)+'/'+now.getDate()+' '+String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
- const canSend=!!(SEND.form||SEND.email);
+ const canSend=!!SEND.form;
  $('#report').innerHTML='<div class="sheet" style="max-width:820px"><div class="name" style="margin:0 0 8px"><span>名字</span><input id="nameR" value="'+esc(S.name)+'" placeholder="輸入你的名字"></div>'+
  '<table><thead><tr><th>關卡</th><th>練習重點</th><th class="n">分數</th><th class="n">時間</th></tr></thead><tbody>'+
  ks.map(k=>'<tr><td>'+LV[k].n+' '+LV[k].t+'</td><td>'+LV[k].sk+'</td><td class="n">'+(S.score[k]==null?'未完成':S.score[k]+' / 20')+'</td><td class="n">'+(S.time[k]==null?'—':S.time[k]<60?'不到 1 分':Math.round(S.time[k]/60)+' 分')+'</td></tr>').join('')+
@@ -750,17 +747,16 @@ function initReport(){
  '<h3 class="t">我的口說</h3>'+[0,1].map(i=>'<div class="oralout"><b>'+ORAL[i].t+'</b><p>'+(S.oral[i]?esc(S.oral[i]):'（未完成）')+'</p></div>').join('')+
  '<p class="note">完成時間：'+d+'</p>'+
  '<div class="sendbox">'+(canSend?'<a class="go" id="sendBtn" href="#" target="_blank" rel="noopener">交給老師</a>':'')+'<button class="go ghost" id="copyBtn">複製成績</button></div>'+
- '<p class="note" id="sendNote">'+(SEND.form?'按「交給老師」會打開一份已經填好的表單，請按「提交」。':SEND.email?'按「交給老師」會打開 email，收件人和成績都已經寫好，請按「寄出」。':'請按「複製成績」，貼給老師。')+'</p>'+
+ '<p class="note" id="sendNote">'+(SEND.form?'按「交給老師」會打開一份已經填好的表單，請按「提交」。':'請按「複製成績」，再用 LINE 傳給老師。')+'</p>'+
  '<textarea id="copyArea" rows="6" hidden aria-label="成績文字"></textarea>'+
  '<div class="btns" style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap"><button class="go ink" data-go="7">下一關：家庭會議 →</button><button class="go ghost" id="restart">全部重新開始</button></div></div>';
  const sb=$('#sendBtn'),note=$('#sendNote');
- if(sb&&!SEND.form)sb.target='_self';
  const upd=()=>{if(sb)sb.href=sendURL()||'#'};upd();
  $('#nameR').oninput=e=>{S.name=e.target.value.trim();$('#nameIn').value=S.name;upd()};
- if(sb)sb.onclick=e=>{if(!S.name){e.preventDefault();note.innerHTML='<b style="color:var(--red)">請先在上面填你的名字，再按「交給老師」。</b>';$('#nameR').focus();return}upd();SFX.ok();S.sent=true;renderToc();note.innerHTML='<b style="color:var(--ok)">'+(SEND.form?'已打開表單 ✓ 請在表單裡按「提交」，成績才會送到老師那裡。':'已打開 email ✓ 請按「寄出」，成績才會寄到老師那裡。')+'</b>'};
+ if(sb)sb.onclick=e=>{if(!S.name){e.preventDefault();note.innerHTML='<b style="color:var(--red)">請先在上面填你的名字，再按「交給老師」。</b>';$('#nameR').focus();return}upd();SFX.ok();S.sent=true;renderToc();note.innerHTML='<b style="color:var(--ok)">已打開表單 ✓ 請在表單裡按「提交」，成績才會送到老師那裡。</b>'};
  $('#copyBtn').onclick=()=>{const t=sendText(),ca=$('#copyArea');
-  const fall=()=>{ca.hidden=false;ca.value=t;ca.focus();ca.select();note.textContent='請把下面的文字全選、複製，貼給老師。'};
-  try{navigator.clipboard.writeText(t).then(()=>{note.textContent='已複製！可以貼到 LINE、email 或 Google Classroom 給老師。'},fall)}catch(err){fall()}};
+  const fall=()=>{ca.hidden=false;ca.value=t;ca.focus();ca.select();note.textContent='請把下面的文字全選、複製，再用 LINE 傳給老師。';if(!SEND.form){S.sent=true;renderToc()}};
+  try{navigator.clipboard.writeText(t).then(()=>{note.innerHTML='<b style="color:var(--ok)">已複製 ✓ 打開 LINE，貼給老師就完成了。</b>';if(!SEND.form){S.sent=true;renderToc()}},fall)}catch(err){fall()}};
  $('#restart').onclick=()=>ask('全部重新開始？','所有關卡的分數和口說內容都會清除（分組計分板不會清除）。',()=>{S.score={};S.miss={};S.time={};S.oral=['',''];S.sent=false;show(0)});
  if(tot>0)SFX.cele(st);
 }

@@ -46,30 +46,24 @@ input,select{font:inherit;font-size:18px;min-height:48px;width:100%;padding:0 14
 <body>
 <div class="wrap">
  <div class="top"><b class="t mag">下一站</b><span>華語互動網頁・老師專區</span></div>
- <h1 class="t">拿到你的學生連結</h1>
- <p class="dek">填入你的 email，就會得到一條專屬的學生連結。學生用這條連結做練習，按「交給老師」時，成績會寄到你的信箱。不用安裝、不用設定網站。</p>
+ <h1 class="t">把連結給學生，就能開始</h1>
+ <p class="dek">選一課，把學生連結傳給學生，或在上課時投影 QR code 讓學生掃描。不用註冊、不用設定。</p>
 
  <section class="step">
-  <h2 class="t"><span class="num">1</span>選課別，填你的 email</h2>
+  <h2 class="t"><span class="num">1</span>選課別</h2>
   <label for="lesson">課別</label>
   <select id="lesson"></select>
-  <label for="mail">你的 email（學生的成績會寄到這裡）</label>
-  <input id="mail" type="email" inputmode="email" autocomplete="email" placeholder="例如 teacher@school.edu.tw">
-  <div class="row"><button class="go" id="make">產生學生連結</button></div>
-  <div class="msg" id="m1" aria-live="polite"></div>
  </section>
 
- <section class="step" id="s2" hidden>
+ <section class="step" id="s2">
   <h2 class="t"><span class="num">2</span>把連結給學生</h2>
   <div class="link" id="link"></div>
   <div class="row"><button class="go ink" id="copy">複製連結</button><a class="go ghost" id="open" href="#" target="_blank" rel="noopener">打開看看</a></div>
   <div class="msg" id="m2" aria-live="polite"></div>
   <div class="qr" id="qr" aria-label="學生連結的 QR code"></div>
   <p class="note" id="qrnote" style="text-align:center">上課時投影這個 QR code，學生用手機掃描就能開始。</p>
-  <div class="box"><b>學生交成績時：</b>做完第 5 關，按「交給老師」，email 會自動打開，收件人、成績和口說內容都寫好了，學生只要按「寄出」。手機不能寄 email 的學生，可以按「複製成績」，貼到 LINE 或 Google Classroom 給你。</div>
+  <div class="box"><b>學生怎麼交成績：</b>做完第 5 關，按「複製成績」，再打開 LINE，把成績貼給你。成績裡有名字、各關分數、總分和口說內容。</div>
  </section>
-
- <p class="note">你的 email 只會出現在你產生的連結裡，這個網站不會記錄或保存。</p>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
@@ -78,23 +72,18 @@ input,select{font:inherit;font-size:18px;min-height:48px;width:100%;padding:0 14
 const LESSONS=[{file:'b3l9.html',name:'《時代華語》第三冊 第九課〈誰說得念大學才有未來〉・下一站懸案專欄'}];
 const $=s=>document.querySelector(s);
 $('#lesson').innerHTML=LESSONS.map((l,i)=>'<option value="'+i+'">'+l.name+'</option>').join('');
-const okMail=m=>/^[^\s@'"\\<>]+@[^\s@'"\\<>]+\.[^\s@'"\\<>]+$/.test(m);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let url='';
-$('#make').onclick=()=>{
- const m=$('#mail').value.trim(),L=LESSONS[+$('#lesson').value];
- if(!okMail(m)){$('#m1').innerHTML='<span class="err">請檢查 email 的格式，例如 teacher@school.edu.tw</span>';$('#mail').focus();return}
- url=new URL(L.file,location.href).href.split('?')[0]+'?t='+encodeURIComponent(m);
- $('#m1').innerHTML='<span class="ok">已經產生你的學生連結 ✓ 成績會寄到 '+esc(m)+'</span>';
+function show(){
+ const L=LESSONS[+$('#lesson').value];
+ url=new URL(L.file,location.href).href.split('?')[0];
  $('#link').textContent=url;$('#open').href=url;$('#m2').textContent='';
  try{const q=qrcode(0,'M');q.addData(url);q.make();$('#qr').innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true});$('#qrnote').hidden=false}
  catch(e){$('#qr').innerHTML='';$('#qrnote').hidden=true}
- $('#s2').hidden=false;$('#s2').scrollIntoView({behavior:'smooth',block:'start'});
-};
+}
+$('#lesson').onchange=show;show();
 $('#copy').onclick=()=>{
- if(!url)return;
  const fall=()=>{const r=document.createRange();r.selectNodeContents($('#link'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('#m2').textContent='連結已經選取，請按 Ctrl＋C（Mac 是 Cmd＋C）複製。'};
- try{navigator.clipboard.writeText(url).then(()=>{$('#m2').innerHTML='<span class="ok">已複製 ✓ 可以貼到 LINE、Google Classroom 或 email 給學生。</span>'},fall)}catch(e){fall()}
+ try{navigator.clipboard.writeText(url).then(()=>{$('#m2').innerHTML='<span class="ok">已複製 ✓ 可以貼到 LINE 或 Google Classroom 給學生。</span>'},fall)}catch(e){fall()}
 };
 }
 </script>
