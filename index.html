@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>華語互動網頁・老師專區</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  清楚、安心的工具頁
+   IDEA   像雜誌社的「投稿單」：填一欄，拿到自己的學生連結
+   PICTURE 兩個步驟本身就是畫面，產生後的大 QR code 是重點
+   COLOUR 白紙、墨黑、雜誌紅，與互動網頁同一套
+   TYPE   標題霞鶩文楷，內文思源黑體 */
+:root{color-scheme:light;--ink:#141414;--mute:#5d5d5d;--red:#E63946;--line:#d9d6cf;--gray:#F3F3F1;--ok:#2F8F5B;--cream:#FFF7E6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.9 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.t{font-family:"LXGW WenKai TC","Noto Sans TC",serif;font-weight:700;letter-spacing:.06em;line-height:1.2}
+.wrap{max-width:760px;margin:auto;padding:24px max(4vw,16px) 60px}
+.top{border-top:6px solid var(--ink);padding-top:8px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.mag{color:var(--red);font-size:24px}
+.top span{color:var(--mute);font-size:15px}
+h1{font-size:clamp(28px,5vw,40px);margin:14px 0 6px}
+.dek{color:#333;margin:0 0 18px}
+.step{border:1.5px solid var(--ink);border-radius:14px;padding:16px 18px;margin:14px 0;background:#fff}
+.step h2{font-size:22px;margin:0 0 8px;display:flex;gap:10px;align-items:center}
+.num{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font-family:"Noto Sans TC",sans-serif;font-size:17px;letter-spacing:0}
+label{display:block;font-weight:500;margin:8px 0 4px}
+input,select{font:inherit;font-size:18px;min-height:48px;width:100%;padding:0 14px;border:1.5px solid var(--ink);border-radius:10px;background:#fff}
+:focus-visible{outline:3px solid #2A6F97;outline-offset:2px}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border:0;border-radius:26px;background:var(--red);color:#fff;font:inherit;font-weight:700;font-size:18px;cursor:pointer;text-decoration:none}
+.go.ink{background:var(--ink)}
+.go.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.msg{margin-top:10px;line-height:1.8}
+.err{color:var(--red);font-weight:700}
+.ok{color:var(--ok);font-weight:700}
+.link{font:15px/1.6 ui-monospace,Menlo,monospace;background:var(--gray);border-radius:10px;padding:10px 12px;word-break:break-all;margin-top:8px}
+.qr{display:grid;place-items:center;margin-top:14px}
+.qr svg{width:min(260px,70vw);height:auto;background:#fff;padding:8px;border:1.5px solid var(--line);border-radius:10px}
+.note{font-size:15px;color:var(--mute);line-height:1.8}
+.box{background:var(--cream);border-radius:10px;padding:10px 14px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><b class="t mag">下一站</b><span>華語互動網頁・老師專區</span></div>
+ <h1 class="t">拿到你的學生連結</h1>
+ <p class="dek">填入你的 email，就會得到一條專屬的學生連結。學生用這條連結做練習，按「交給老師」時，成績會寄到你的信箱。不用安裝、不用設定網站。</p>
+
+ <section class="step">
+  <h2 class="t"><span class="num">1</span>選課別，填你的 email</h2>
+  <label for="lesson">課別</label>
+  <select id="lesson"></select>
+  <label for="mail">你的 email（學生的成績會寄到這裡）</label>
+  <input id="mail" type="email" inputmode="email" autocomplete="email" placeholder="例如 teacher@school.edu.tw">
+  <div class="row"><button class="go" id="make">產生學生連結</button></div>
+  <div class="msg" id="m1" aria-live="polite"></div>
+ </section>
+
+ <section class="step" id="s2" hidden>
+  <h2 class="t"><span class="num">2</span>把連結給學生</h2>
+  <div class="link" id="link"></div>
+  <div class="row"><button class="go ink" id="copy">複製連結</button><a class="go ghost" id="open" href="#" target="_blank" rel="noopener">打開看看</a></div>
+  <div class="msg" id="m2" aria-live="polite"></div>
+  <div class="qr" id="qr" aria-label="學生連結的 QR code"></div>
+  <p class="note" id="qrnote" style="text-align:center">上課時投影這個 QR code，學生用手機掃描就能開始。</p>
+  <div class="box"><b>學生交成績時：</b>做完第 5 關，按「交給老師」，email 會自動打開，收件人、成績和口說內容都寫好了，學生只要按「寄出」。手機不能寄 email 的學生，可以按「複製成績」，貼到 LINE 或 Google Classroom 給你。</div>
+ </section>
+
+ <p class="note">你的 email 只會出現在你產生的連結裡，這個網站不會記錄或保存。</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+{
+const LESSONS=[{file:'b3l9.html',name:'《時代華語》第三冊 第九課〈誰說得念大學才有未來〉・下一站懸案專欄'}];
+const $=s=>document.querySelector(s);
+$('#lesson').innerHTML=LESSONS.map((l,i)=>'<option value="'+i+'">'+l.name+'</option>').join('');
+const okMail=m=>/^[^\s@'"\\<>]+@[^\s@'"\\<>]+\.[^\s@'"\\<>]+$/.test(m);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let url='';
+$('#make').onclick=()=>{
+ const m=$('#mail').value.trim(),L=LESSONS[+$('#lesson').value];
+ if(!okMail(m)){$('#m1').innerHTML='<span class="err">請檢查 email 的格式，例如 teacher@school.edu.tw</span>';$('#mail').focus();return}
+ url=new URL(L.file,location.href).href.split('?')[0]+'?t='+encodeURIComponent(m);
+ $('#m1').innerHTML='<span class="ok">已經產生你的學生連結 ✓ 成績會寄到 '+esc(m)+'</span>';
+ $('#link').textContent=url;$('#open').href=url;$('#m2').textContent='';
+ try{const q=qrcode(0,'M');q.addData(url);q.make();$('#qr').innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true});$('#qrnote').hidden=false}
+ catch(e){$('#qr').innerHTML='';$('#qrnote').hidden=true}
+ $('#s2').hidden=false;$('#s2').scrollIntoView({behavior:'smooth',block:'start'});
+};
+$('#copy').onclick=()=>{
+ if(!url)return;
+ const fall=()=>{const r=document.createRange();r.selectNodeContents($('#link'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('#m2').textContent='連結已經選取，請按 Ctrl＋C（Mac 是 Cmd＋C）複製。'};
+ try{navigator.clipboard.writeText(url).then(()=>{$('#m2').innerHTML='<span class="ok">已複製 ✓ 可以貼到 LINE、Google Classroom 或 email 給學生。</span>'},fall)}catch(e){fall()}
+};
+}
+</script>
+</body>
+</html>
