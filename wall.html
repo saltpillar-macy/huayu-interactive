@@ -126,7 +126,7 @@ button{cursor:pointer}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter></svg>
 <header class="top"><div class="bar">
  <div class="mast"><b class="t">即時作答牆</b><span id="sub"></span></div>
- <button class="sess" id="sessBtn" title="點一下開新場次"><span class="dot" id="dot"></span><span id="sessT"></span></button>
+ <button class="sess" id="sessBtn" title="換班級或重新開始"><span class="dot" id="dot"></span><span id="sessT"></span></button>
  <button class="tool" id="rvBtn">回顧答案</button>
  <button class="tool" id="fsBtn">全螢幕</button>
 </div></header>
@@ -165,7 +165,10 @@ button{cursor:pointer}
 <div class="modal start on" id="startM" role="dialog" aria-modal="true" aria-label="開始"><div class="mbox">
  <div class="small" id="stBook"></div>
  <h2 class="t" id="stTitle"></h2>
- <p>這一次上課的場次：<b id="stSess"></b><br><span class="small">同一天重新打開，會接著用同一個場次。</span></p>
+ <div class="fld" style="text-align:left"><label>哪一班？</label><div class="seg" id="clsSeg"></div>
+ <input id="clsIn" placeholder="＋新增班級（例如：A班、週一晚上班），按 Enter" maxlength="8" style="margin-top:8px"></div>
+ <p>場次：<b id="stSess"></b><br><span class="small">每一班的答案分開存。同一班同一天重新打開，會接著用同一個場次。</span></p>
+ <p><button class="tool" id="stNew">這一班要重來一次（畫面清空，舊答案保留）</button></p>
  <p class="small" id="stMode"></p>
  <div class="mrow" style="justify-content:center"><button class="go ghost" id="stRv">先看以前的答案</button><button class="go" id="stGo">開始，出第 1 題</button></div>
 </div></div>
@@ -273,13 +276,11 @@ var SET=SETS[LESSON];
 var S={i:0,temps:[],names:false,hide:false,ex:false,exp:12,rows:[],seen:{},started:false,lastOk:0};
 (function(){var o=store('wallPrefs');if(o){if(o.exp)S.exp=o.exp;if(o.names)S.names=true}})();
 function today(){var d=new Date();return String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')}
-function loadSession(){
- var o=store('wallSession');
- if(o&&o.lesson===LESSON&&o.day===today()){S.session=o.code;S.temps=o.temps||[];S.i=o.i||0}
- else{S.session=LESSON+'-'+today();S.temps=[]}
-}
-function saveSession(){store('wallSession',{lesson:LESSON,day:today(),code:S.session,temps:S.temps,i:S.i})}
-loadSession();
+function code(cls,suf){return (cls?cls+'-':'')+LESSON+'-'+today()+(suf?'-'+suf:'')}
+function loadSession(c){var o=store('wallS_'+c)||{};S.session=c;S.temps=o.temps||[];S.i=o.i||0;S.rows=[];S.seen={}}
+function saveSession(){store('wallS_'+S.session,{temps:S.temps,i:S.i});store('wallLast_'+LESSON+'_'+S.cls,{day:today(),code:S.session});store('wallCls',S.cls)}
+function useClass(cls){S.cls=cls;var l=store('wallLast_'+LESSON+'_'+cls);loadSession(l&&l.day===today()?l.code:code(cls))}
+useClass(store('wallCls')||'');
 function allQs(){return SET.qs.map(function(q,k){q.id='Q'+(k+1);q.label=String(k+1);return q}).concat(S.temps.map(function(q,k){q.id='T'+(k+1);q.label='臨'+(k+1);return q}))}
 function cur(){var a=allQs();if(S.i>=a.length)S.i=a.length-1;return a[S.i]}
 
@@ -385,7 +386,7 @@ $('#tgHide').onclick=function(){S.hide=!S.hide;this.setAttribute('aria-pressed',
 $('#tgEx').onclick=function(){S.ex=!S.ex;render()};
 $('#qrBox').onclick=function(){this.classList.toggle('big')};
 $('#fsBtn').onclick=function(){try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen()}catch(e){}};
-$('#stGo').onclick=function(){S.started=true;$('#startM').classList.remove('on');render();sendCtrl().then(function(){setTimeout(poll,800)});};
+$('#stGo').onclick=function(){S.started=true;saveSession();$('#startM').classList.remove('on');render();sendCtrl().then(function(){setTimeout(poll,800)});};
 $('#stRv').onclick=function(){openRv()};
 $('#rvBtn').onclick=function(){openRv()};
 
@@ -399,10 +400,19 @@ var askCb=null;
 function ask(t,p,cb){$('#askT').textContent=t;$('#askP').textContent=p;askCb=cb;$('#askM').classList.add('on')}
 $('#askNo').onclick=function(){$('#askM').classList.remove('on')};
 $('#askYes').onclick=function(){$('#askM').classList.remove('on');if(askCb)askCb()};
-$('#sessBtn').onclick=function(){
- var base=LESSON+'-'+today(),m=S.session.match(/-(\d+)$/),k=S.session===base?2:(m&&S.session.indexOf(base+'-')===0?+m[1]+1:2);
- ask('開一個新場次？','新場次是「'+base+'-'+k+'」。畫面會清空，從第 1 題開始；舊的答案還在，可以用「回顧答案」看。',function(){S.session=base+'-'+k;S.temps=[];S.i=0;S.rows=[];S.seen={};saveSession();render();if(S.started)sendCtrl()});
-};
+$('#sessBtn').onclick=function(){renderStart();$('#startM').classList.add('on')};
+function classes(){return store('wallClasses')||[]}
+function renderStart(){
+ var L=classes();
+ $('#clsSeg').innerHTML=['不分班'].concat(L).map(function(c,k){var v=k?c:'';return '<button data-c="'+esc(v)+'" aria-pressed="'+(S.cls===v)+'">'+esc(c)+'</button>'}).join('');
+ $('#stSess').textContent=S.session;
+ var q=allQs()[Math.min(S.i,allQs().length-1)];
+ $('#stGo').textContent=(S.started?'回到作答牆，出第 ':(S.i>0?'繼續，出第 ':'開始，出第 '))+q.label+' 題';
+}
+$('#clsSeg').onclick=function(e){var b=e.target.closest('[data-c]');if(!b)return;useClass(b.dataset.c);renderStart()};
+function addCls(){var v=$('#clsIn').value.trim().replace(/[-']/g,'');if(!v)return;var L=classes();if(L.indexOf(v)<0){L.push(v);store('wallClasses',L)}$('#clsIn').value='';useClass(v);renderStart()}
+$('#clsIn').onkeydown=function(e){if(e.key==='Enter')addCls()};$('#clsIn').onblur=addCls;
+$('#stNew').onclick=function(){var m=S.session.match(/-\d{4}(?:-(\d+))?$/),k=(m&&m[1]?+m[1]:1)+1;loadSession(code(S.cls,k));renderStart()};
 
 /* 臨時出題 */
 var tmpT='open';
@@ -449,10 +459,10 @@ function loadRv(s){
 }
 
 /* 開始畫面 */
-$('#stBook').textContent=SET.book;$('#stTitle').textContent='〈'+SET.title+'〉作答牆';$('#stSess').textContent=S.session;
+$('#stBook').textContent=SET.book;$('#stTitle').textContent='〈'+SET.title+'〉作答牆';
 $('#stMode').textContent=WallAPI.live()?'':'目前是示範模式：答案只存在這台電腦。請在同一台電腦另開一個分頁打開學生作答頁來試用。';
 $('#expBtn').textContent=S.exp;
-if(S.i>0)$('#stGo').textContent='繼續，出第 '+allQs()[Math.min(S.i,allQs().length-1)].label+' 題';
+renderStart();
 drawQR();render();
 })();
 </script>
