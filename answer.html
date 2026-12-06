@@ -125,7 +125,7 @@ function render(){
  if(!S.name)return showName();
  $('#meBtn').hidden=false;$('#meBtn').textContent=S.name+'　✎';
  var c=S.ctrl;
- if(!c){$('#main').innerHTML='<div class="wait"><div class="t">'+(S.err>2?'連不上網路':'等老師出題')+'<span class="dots"></span></div><p>'+(S.err>2?'請檢查網路，或重新整理這一頁。':'老師出題以後，題目會自動出現在這裡。')+'</p></div>';return}
+ if(!c){$('#main').innerHTML='<div class="wait"><div class="t">'+(S.err>2?'連不上網路':'等老師出題')+'<span class="dots"></span></div><p>'+(S.err>2?'請檢查網路，或重新整理這一頁。':'老師在投影畫面按「開始」以後，題目會自動出現在這裡，不用重新整理。')+'</p></div>';return}
  var q=c.data,id=c.s+'|'+c.q,mine=S.sent[id];
  var head='<div class="lab">'+(c.q[0]==='T'?'臨時題':'第 '+c.q.slice(1)+' 題')+'・'+({open:'用完整的句子回答',word:'用一個詞回答',vote:'選一個'})[q.type]+'</div><div class="t q">'+esc(q.q)+'</div>';
  if(mine!=null&&!S.editing){
