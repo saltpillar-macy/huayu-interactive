@@ -43,6 +43,8 @@ button{cursor:pointer}
 .qmeta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:15px}
 .tag{border-radius:6px;padding:0 10px;font-weight:700;color:#fff;background:var(--green)}
 .tag.word{background:var(--blue)}.tag.vote{background:var(--orange)}.tag.order{background:#8A3B6E}.tag.scale{background:#B23A31}
+.wtiles{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 4px}
+.wtiles span{font-family:"LXGW WenKai TC","Noto Sans TC",serif;font-weight:700;font-size:clamp(22px,2.4vw,34px);padding:4px 18px;border:2px solid var(--ink);border-radius:10px;background:#FFE9A8;line-height:1.5}
 .ok-line{font-size:clamp(20px,2vw,28px);font-weight:700;margin:0 0 6px}
 .scalebox{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;align-items:end;background:var(--card);border-radius:16px;padding:20px 20px 14px;min-height:34vh}
 .scol{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px}
@@ -145,6 +147,7 @@ button{cursor:pointer}
   <div class="qcard">
    <div class="qmeta"><span class="tag" id="qtype"></span><span class="focus" id="qfocus"></span></div>
    <h1 class="t qtext" id="qtext"></h1>
+   <div class="wtiles" id="wtiles" hidden></div>
    <div class="ex" id="ex"></div>
   </div>
   <div class="ans" id="ans" aria-live="polite"></div>
@@ -316,6 +319,7 @@ function render(){
  $('#qtype').textContent=TYPE[q.type];$('#qtype').className='tag '+q.type;
  $('#qfocus').textContent=q.focus||'臨時出題';
  $('#qtext').textContent=q.q;
+ var wt=q.type==='order'&&q.o;$('#wtiles').hidden=!wt;$('#wtiles').innerHTML=wt?q.o.map(function(w){return '<span>'+esc(w)+'</span>'}).join(''):'';
  var hasA=q.a!=null||q.ans;
  var exl=hasA?'公布答案':(q.type==='vote'||q.type==='scale')?'看補充':'看範例';
  $('#exLab').textContent=exl;
