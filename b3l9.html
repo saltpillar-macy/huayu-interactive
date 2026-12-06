@@ -246,6 +246,7 @@ h2.t{font-size:clamp(30px,5vw,46px);margin:10px 0 6px;text-wrap:balance}
  .qtext{font-size:19px}.opt{font-size:17px}
  .lines li{grid-template-columns:1fr;gap:0}
  .fld{grid-template-columns:1fr}
+ .sheet .sk{display:none}.sheet{padding:12px}.sheet th,.sheet td{white-space:normal}.sheet .n{white-space:nowrap}
 }
 </style>
 </head>
@@ -750,8 +751,8 @@ function initReport(){
  const now=new Date(),d=now.getFullYear()+'/'+(now.getMonth()+1)+'/'+now.getDate()+' '+String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
  const canSend=!!SEND.form;
  $('#report').innerHTML='<div class="sheet" style="max-width:820px"><div class="name" style="margin:0 0 8px"><span>名字</span><input id="nameR" value="'+esc(S.name)+'" placeholder="輸入你的名字"></div>'+
- '<table><thead><tr><th>關卡</th><th>練習重點</th><th class="n">分數</th><th class="n">時間</th></tr></thead><tbody>'+
- ks.map(k=>'<tr><td>'+LV[k].n+' '+LV[k].t+'</td><td>'+LV[k].sk+'</td><td class="n">'+(S.score[k]==null?'未完成':S.score[k]+' / 20')+'</td><td class="n">'+(S.time[k]==null?'—':S.time[k]<60?'不到 1 分':Math.round(S.time[k]/60)+' 分')+'</td></tr>').join('')+
+ '<table><thead><tr><th>關卡</th><th class="sk">練習重點</th><th class="n">分數</th><th class="n">時間</th></tr></thead><tbody>'+
+ ks.map(k=>'<tr><td>'+LV[k].n+' '+LV[k].t+'</td><td class="sk">'+LV[k].sk+'</td><td class="n">'+(S.score[k]==null?'未完成':S.score[k]+' / 20')+'</td><td class="n">'+(S.time[k]==null?'—':S.time[k]<60?'不到 1 分':Math.round(S.time[k]/60)+' 分')+'</td></tr>').join('')+
  '<tr><td colspan="2"><b>總分</b></td><td class="n"><b>'+tot+' / 100</b></td><td class="n">'+starHTML(st).replace('class="stars"','class="stars" style="font-size:22px"')+'</td></tr></tbody></table>'+
  '<h3 class="t">主編的話</h3><p style="line-height:2">'+(st===3?'這期封面故事做得太好了！你不但找到了家偉，也說出了自己的看法。':st===2?'你找到了家偉，也完成了大部分的工作。再複習下面的重點，下次一定更好。':'辛苦了！放輕鬆，把下面的重點再複習一次，你一定會進步。')+'</p>'+
  '<h3 class="t">表現好的地方</h3><ul>'+(good.length?good.map(x=>'<li>'+x+'很好</li>').join(''):'<li>每一關都有完成的勇氣！</li>')+'</ul>'+

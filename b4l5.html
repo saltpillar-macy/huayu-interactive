@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>夜市回收小隊</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="夜市回收小隊｜時代華語４ 第五課">
+<meta property="og:description" content="夜市收攤後，任務才開始。用聽、說、讀、生詞和語法，在天亮以前讓夜市乾乾淨淨。">
+<meta property="og:image" content="https://saltpillar-macy.github.io/huayu-interactive/b4l5-og.png">
+<meta property="og:url" content="https://saltpillar-macy.github.io/huayu-interactive/b4l5.html">
+<meta name="description" content="《時代華語４》第五課互動練習：聽力、生詞、語法、閱讀、口說，在天亮以前讓夜市乾乾淨淨。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2712%27 fill=%27%230E0C22%27/%3E%3Cpath d=%27M16 22h32l-4 32H20z%27 fill=%27none%27 stroke=%27%2300E5FF%27 stroke-width=%275%27/%3E%3Cpath d=%27M12 18h40M26 12h12%27 stroke=%27%23FF2E88%27 stroke-width=%275%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  熱鬧但不幼稚的深夜夜市：成人學生的街機任務
+   IDEA   夜市收攤後，學生是回收小隊新隊員，天亮前完成六個任務
+   PICTURE 像素人物、像素垃圾、霓虹招牌與一串小燈泡
+   COLOUR 深夜藍黑底＋霓虹粉、青、黃；對錯用綠、橘
+   TYPE   標題粉圓體加寬字距，內文與按鈕思源黑體
+   LAYOUT 單欄 1040px，霓虹線分隔，手機自動堆疊 */
+:root{color-scheme:dark;--bg:#0E0C22;--ink:#F4F1FF;--mute:#BDB7E0;--red:#FF2E88;--gray:#1A1738;--line:#3A3566;--cream:#221E44;--orange:#FF8A2A;--green:#3EE06A;--rose:#FF8CC0;--btn:#FF8A2A;--ok:#3EE06A;--pn:#1A1738;--pn2:#242048;--cyan:#00E5FF;--yel:#FFE14D}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #2A6F97;outline-offset:2px}
+.t{font-family:"Huninn","Noto Sans TC",sans-serif;font-weight:400;letter-spacing:.07em;line-height:1.18}
+/* 標題列 */
+.top{position:sticky;top:0;z-index:30;background:#fff;border-bottom:3px solid var(--ink)}
+.bar{max-width:1040px;margin:auto;display:flex;align-items:center;gap:10px;padding:8px max(3vw,12px);flex-wrap:wrap}
+.mast{display:flex;align-items:baseline;gap:10px;margin-right:auto}
+.mast b{font-size:28px;color:var(--red)}
+.mast span{font-size:15px;color:var(--mute);letter-spacing:.04em}
+.tool{min-height:44px;padding:0 14px;border:1.5px solid var(--ink);background:#fff;border-radius:22px;font-size:15px;font-weight:500}
+.tool[aria-pressed=true]{background:var(--ink);color:#fff}
+/* 分組計分板 */
+.sb{background:#FFF3E3;border-bottom:1px solid #f0d3ae}
+.sbin{max-width:1040px;margin:auto;padding:6px max(3vw,12px)}
+.sbrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sbtog{min-height:40px;padding:0 16px;border:0;border-radius:20px;background:var(--btn);color:#fff;font-weight:700;font-size:15px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:14px;padding:2px 10px;border-radius:12px;background:#fff;border-left:5px solid;line-height:1.7}
+.sb.open .chips{display:none}
+.cards{display:none;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:8px}
+.sb.open .cards{display:grid}
+.gcard{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 0 #e5c9a2;text-align:center;padding-bottom:10px}
+.gcard i{display:block;height:8px}
+.gname{border:0;background:none;font-weight:700;font-size:16px;margin-top:4px;min-height:36px;width:100%}
+.gname input{width:90%;text-align:center;font-weight:700;border:1px solid var(--line);border-radius:6px}
+.gscore{font-size:44px;font-weight:700;line-height:1.1;display:block}
+.gscore.pop{animation:pop .35s}
+@keyframes pop{50%{transform:scale(1.25)}}
+.gbtns{display:flex;justify-content:center;gap:6px;margin-top:6px}
+.gbtns button{min-width:48px;min-height:44px;border-radius:10px;border:1.5px solid var(--ink);background:#fff;font-weight:700}
+.sbset{display:none;justify-content:space-between;align-items:center;gap:10px;margin:10px 0 4px;flex-wrap:wrap;font-size:15px}
+.sb.open .sbset{display:flex}
+.sbset button{min-height:40px;min-width:40px;border-radius:10px;border:1.5px solid var(--ink);background:#fff}
+/* 目錄 */
+.toc{max-width:1040px;margin:auto;padding:12px max(3vw,12px) 0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin}
+.toc button{flex:none;min-height:44px;padding:4px 14px;border:0;border-bottom:3px solid transparent;background:none;font-size:15px;color:var(--mute);white-space:nowrap}
+.toc button b{color:var(--red);margin-right:4px}
+.toc button[aria-current=true]{color:var(--ink);border-color:var(--red);font-weight:700}
+.colo{max-width:1040px;margin:40px auto 0;padding:18px max(3vw,12px) 28px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;font-size:13px;color:var(--mute)}
+.toc button.done::after{content:" ✓";color:var(--ok)}
+main{max-width:1040px;margin:auto;padding:0 max(3vw,12px) 60px}
+section[hidden]{display:none}
+/* 雜誌版頭 */
+.kick{display:flex;align-items:baseline;gap:12px;border-top:6px solid var(--ink);margin-top:22px;padding-top:10px}
+.kick .no{font-size:15px;font-weight:700;color:#fff;background:var(--red);padding:0 10px;letter-spacing:.08em}
+.kick .tm{margin-left:auto;font-size:14px;color:var(--mute)}
+h2.t{font-size:clamp(30px,5vw,46px);margin:10px 0 6px;text-wrap:balance}
+.dek{font-size:18px;color:#333;margin:0 0 14px;max-width:46em}
+.rule{border:0;border-top:1px solid var(--ink);margin:18px 0}
+/* 封面 */
+.cover{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center;margin-top:18px}
+.cover h1{font-size:clamp(36px,6.4vw,64px);margin:6px 0 10px;text-wrap:balance}
+.cover h1.one{white-space:nowrap;font-size:clamp(24px,3vw,40px)}
+@media (max-width:760px){.cover h1.one{font-size:min(7vw,44px)}}
+.cover .iss{font-size:15px;letter-spacing:.12em;color:var(--red);font-weight:700}
+.art{background:var(--cream);border-radius:6px;overflow:hidden;line-height:0}
+.art svg{width:100%;height:auto;display:block}
+.case{font-size:18px;line-height:2.05;margin:0 0 16px}
+.name{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.name input{min-height:48px;font-size:18px;padding:0 14px;border:1.5px solid var(--ink);border-radius:8px;width:min(260px,100%)}
+.go{min-height:52px;padding:0 26px;border:0;border-radius:26px;background:var(--red);color:#fff;font-weight:700;font-size:18px}
+.go.ink{background:var(--ink)}
+.go.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.contents{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0;border-top:1px solid var(--ink);margin-top:26px}
+.contents button{text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 8px;min-height:44px;line-height:1.5}
+.contents b{color:var(--red);font-size:22px;display:block}
+.contents small{color:var(--mute);font-size:14px}
+/* 對話與聽力 */
+.audio{background:var(--gray);border-radius:10px;padding:16px 18px;margin:14px 0}
+.abtn{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.abtn button{min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid var(--ink);background:#fff;font-weight:700}
+.abtn .play{background:var(--ink);color:#fff}
+.lines{list-style:none;margin:8px 0 0;padding:0}
+.lines li{display:grid;grid-template-columns:7.6em 1fr;gap:8px;line-height:2.15;padding:4px 0;border-bottom:1px dashed var(--line)}
+.lines li b{color:var(--rose);display:flex;align-items:center;gap:6px;line-height:1.4;padding-top:6px}
+.lines li b svg{width:34px;height:34px;flex:none}
+.cast{display:flex;gap:14px;flex-wrap:wrap;margin:14px 0}
+.cast .pc{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--ink);border-radius:12px;padding:8px 16px 8px 8px}
+.cast .pc svg{width:72px;height:72px;flex:none}
+.cast .pc b{font-size:20px;display:block;line-height:1.3}
+.cast .pc small{color:var(--mute);font-size:14px;line-height:1.4}
+.cast .pc.miss{border-color:var(--red);border-width:2.5px;position:relative}
+.cast .tag{position:absolute;top:-12px;right:10px;background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:0 8px;border-radius:4px;line-height:1.7}
+.polar{background:#fff;padding:10px 10px 6px;box-shadow:0 4px 14px rgba(0,0,0,.18);transform:rotate(-3deg);width:160px;text-align:center;line-height:1.5}
+.polar svg{width:140px;height:140px;background:var(--cream);display:block}
+.polar b{display:block;font-size:20px;margin-top:4px}
+.polar small{font-size:13px;color:var(--mute)}
+.lines li.m b{color:#2A6F97}
+.lines li.now{background:#FFF0C9}
+.hidetxt .lines,.hidetxt .say{display:none}
+.hidenote{display:none;color:var(--mute);font-size:15px}
+.hidetxt .hidenote{display:block}
+/* 生詞按鈕 */
+.w{border:0;background:none;padding:0 1px;border-bottom:2px dotted var(--red);font:inherit;line-height:inherit;color:inherit}
+.vpop{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:14px 18px;width:min(360px,92vw);box-shadow:0 8px 24px rgba(0,0,0,.18);display:none}
+.vpop.on{display:block}
+.vpop .vw{font-size:34px;line-height:1.3}
+.vpop .vp{font-size:20px;color:var(--red)}
+.vpop .ve{font-size:16px;color:var(--mute)}
+.vpop .row{display:flex;gap:8px;margin-top:8px}
+.vpop .row button{min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--ink);background:#fff}
+/* 題目 */
+.qbox{border:1.5px solid var(--ink);border-radius:12px;padding:16px 18px 18px;margin:16px 0;background:#fff}
+.qtop{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.qn{font-size:15px;color:var(--mute);font-weight:500}
+.lamp{width:44px;height:44px;border-radius:50%;border:3px solid #fff;outline:1.5px solid #bbb;background:#3FAE6A;box-shadow:0 0 14px 3px rgba(63,174,106,.45);padding:0;position:relative}
+.lamp.blink{animation:breathe 2.2s ease-in-out infinite}
+.lamp.fast{animation-duration:.9s}
+.lamp.paused{animation:none;opacity:.55}
+.lamp.paused::after{content:"Ⅱ";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:16px;font-weight:700}
+.lamp.off{background:#ddd;box-shadow:none;animation:none}
+@keyframes breathe{50%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.lamp.blink,.gscore.pop{animation:none}}
+.lampw{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute)}
+.qtext{font-size:21px;line-height:1.5;margin:12px 0;font-weight:500}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;min-height:56px;padding:10px 14px;border:1.5px solid #bdb8ad;border-radius:10px;background:#fff;font-size:18px;line-height:1.65}
+.opt b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--gray);display:grid;place-items:center;font-size:15px;margin-top:2px}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt.right{border-color:var(--ok);background:#E7F5EC}
+.opt.right b{background:var(--ok);color:#fff}
+.opt.wrong{border-color:#e3b7a6;background:#FBF0EB;color:#8a6a5e}
+.opt:disabled{cursor:default}
+.fb{margin-top:12px;line-height:1.9;font-size:17px}
+.fb .good{color:var(--ok);font-weight:700}
+.fb .tip{display:block;background:#FFF6DE;border-left:5px solid #F2C14E;padding:6px 12px;border-radius:4px;margin-top:6px}
+.fb .why{display:block;background:#EEF6F1;border-left:5px solid var(--ok);padding:6px 12px;border-radius:4px;margin-top:6px}
+.after{margin-top:12px;text-align:right}
+/* 人物 */
+.who{display:flex;align-items:center;gap:12px}
+.who svg{width:64px;height:64px;flex:none}
+.who b{font-size:18px}
+.who small{display:block;color:var(--mute);font-size:14px;line-height:1.4}
+.speech{background:var(--cream);border-radius:12px;padding:12px 14px;margin-top:10px}
+.say{font-size:19px;line-height:2.1;margin:8px 0 0}
+/* 書桌 */
+.desk{position:relative}
+.desk svg .obj{cursor:pointer}
+.desk svg .obj:focus{outline:none}
+.desk svg .obj:hover .hl,.desk svg .obj:focus .hl{stroke:var(--red);stroke-width:4}
+.desk svg .chk{display:none}
+.desk svg .obj.got .chk{display:inline}
+.objs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.objs button{min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--ink);background:#fff;font-weight:500}
+.objs button.got{background:#E7F5EC;border-color:var(--ok)}
+.objs button.got::after{content:" ✓";color:var(--ok)}
+.clue{background:#fff;border:2px dashed var(--rose);border-radius:10px;padding:14px 18px;margin:14px 0;line-height:2.05}
+/* 讀者來信 */
+.letters{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--ink)}
+.letter{padding:14px 16px;border-right:1px solid var(--line)}
+.letter:last-child{border-right:0}
+.letter h3{font-size:24px;margin:4px 0 2px}
+.letter .from{font-size:14px;color:var(--mute)}
+.letter .say{font-size:17px;line-height:2.1}
+.letter .abtn button{min-height:44px;padding:0 14px}
+/* 角色卡 */
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.role{border:1.5px solid var(--ink);border-radius:12px;padding:12px 16px;background:#fff}
+.role h3{margin:0;font-size:22px}
+.role p{margin:6px 0;line-height:1.95}
+.role ol{margin:4px 0 0;padding-left:1.4em;line-height:2}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.checks label{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:52px;line-height:1.6;cursor:pointer;background:#fff}
+.checks input{width:22px;height:22px;margin-top:3px;flex:none;accent-color:var(--ok)}
+.checks small{display:block;color:var(--mute);font-size:15px}
+.need{display:grid;gap:8px;margin:4px 0 12px;font-size:16px}.need b{margin-right:6px}.need small{color:var(--mute);margin-right:8px}
+.chip2{display:inline-block;padding:2px 12px;border:1.5px solid var(--line);border-radius:16px;margin:4px 6px 0 0;line-height:1.8;background:#fff}
+.chip2.on{border-color:var(--ok);background:#E7F5EC}.chip2.on::after{content:" ✓";color:var(--ok)}
+.howto{font-size:15px;line-height:1.8;background:var(--cream);border-radius:8px;padding:8px 12px;margin-bottom:8px}.howto b{margin-right:6px}
+#oText,#copyArea{width:100%;font-size:18px;line-height:1.9;padding:10px 12px;border:1.5px solid var(--ink);border-radius:10px;min-height:150px}
+.oralout{background:var(--gray);border-radius:8px;padding:8px 12px;margin:6px 0}.oralout p{margin:4px 0 0;line-height:1.9}
+.sendbox{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.sendbox a.go{display:inline-flex;align-items:center;text-decoration:none}
+.hint2{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;line-height:1.6}.hint2 small{display:block;color:var(--mute);font-size:15px}
+.prep{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--gray);border-radius:12px;padding:10px 14px;margin:12px 0}
+/* 成績卡 */
+.result{border:3px solid var(--ink);border-radius:14px;padding:22px;margin:18px 0;text-align:center;background:linear-gradient(#fff,#fff) padding-box}
+.result .big{font-size:54px;font-weight:700;line-height:1.1}
+.stars{font-size:38px;color:#E9B44C;letter-spacing:.1em;line-height:1.3}
+.stars .no{color:#ddd}
+.result .msg{font-size:19px;line-height:1.9;margin:10px auto 16px;max-width:30em}
+.result .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+/* 回饋表 */
+.report{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;margin-top:14px}
+.sheet{border:2px solid var(--ink);border-radius:12px;padding:18px}
+.sheet table{width:100%;border-collapse:collapse;font-size:17px}
+.sheet td,.sheet th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+.sheet th,.sheet td{white-space:nowrap}.sheet td:first-child{white-space:normal}
+.sheet .n{text-align:right;white-space:nowrap}
+.sheet h3{font-size:22px;margin:16px 0 4px}
+.sheet ul{margin:0;padding-left:1.3em;line-height:2}
+.rank{border:2px solid var(--btn);border-radius:12px;padding:16px;background:#FFF8EE}
+.rank ol{padding-left:1.4em;line-height:2.1;font-size:18px}
+/* 對話框 */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:70;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.on{display:flex}
+.mbox{background:#fff;border-radius:14px;padding:20px;width:min(520px,100%);max-height:90vh;overflow:auto}
+.mbox h3{margin:0 0 8px;font-size:24px}
+.fld{display:grid;grid-template-columns:7em 1fr;gap:10px;align-items:center;margin:10px 0;font-size:16px}
+.fld select,.fld input[type=range]{width:100%;min-height:40px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{min-height:40px;min-width:52px;border-radius:10px;border:1.5px solid var(--ink);background:#fff}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.note{font-size:14px;color:var(--mute);line-height:1.7}
+.mrow{display:flex;gap:10px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+
+/* ===== 深夜霓虹：覆蓋淺色元件 ===== */
+body{background:radial-gradient(1200px 500px at 50% -200px,#2a1450 0,transparent 70%),var(--bg)}
+.top{background:#0d0b20;border-bottom:3px solid #000;box-shadow:0 3px 0 #ff2e8855}
+.mast b{color:#fff;text-shadow:0 0 6px var(--red),0 0 18px var(--red)}
+.tool,.abtn button,.gbtns button,.sbset button,.seg button,.objs button,.vpop .row button{background:var(--pn);border-color:#4a4580;color:var(--ink)}
+.tool[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.seg button[aria-pressed=true]{background:var(--cyan);border-color:var(--cyan);color:#06121a}
+.sb{background:#15122e;border-bottom:1px solid #3a3566}
+.chip,.gcard{background:var(--pn2);box-shadow:none}
+.gname input,.name input{background:#fff;color:#111;border-color:#000}
+.go{box-shadow:3px 3px 0 #000}
+.go.ink{background:var(--cyan);color:#06121a}
+.go.ghost{background:var(--pn2);color:var(--ink);border-color:#4a4580}
+.abtn .play{background:var(--yel);color:#1a1300;border-color:#000}
+.cast .pc,.polar,.qbox,.opt,.clue,.role,.checks label,.chip2,.hint2,.sheet,.mbox,.vpop,.result,.rank{background:var(--pn);color:var(--ink)}
+.qbox,.result,.sheet{border-color:#000;box-shadow:5px 5px 0 #000}
+.cast .pc{border-color:#4a4580}
+.opt{border-color:#4a4580;background:var(--pn2)}
+.opt b{background:#0E0C22;color:var(--yel)}
+.opt:hover:not(:disabled){border-color:var(--cyan)}
+.opt.right{background:#14432a;border-color:var(--ok)}.opt.right b{background:var(--ok);color:#06121a}
+.opt.wrong{background:#3d1a26;border-color:#7a3446;color:#ffb3c0}
+.fb .tip{background:#3a3418;border-left-color:var(--yel)}
+.fb .why{background:#143322;border-left-color:var(--ok)}
+.lines li{border-bottom-color:#3a3566}
+.lines li.m b{color:var(--cyan)}
+.lines li.now{background:#3a3418}
+.lamp{border-color:#0E0C22;outline-color:#4a4580}
+.stars .no{color:#4a4580}
+.chip2.on,.objs button.got{background:#14432a;border-color:var(--ok)}
+.clue{border-color:var(--cyan)}
+.kick{border-top-color:var(--red);box-shadow:0 -3px 12px -6px var(--red)}
+.kick .no{color:#fff}
+h2.t,.cover h1{color:#fff;text-shadow:0 0 6px var(--red),0 0 22px #ff2e8888}
+.dek{color:#d9d4f5}
+.rule{border-top-color:#3a3566}
+.art{background:#14122a;border:3px solid #000;border-radius:14px;box-shadow:5px 5px 0 #000}
+.contents{border-top-color:#3a3566}.contents button{border-bottom-color:#3a3566;color:var(--ink)}
+.contents b{color:var(--yel);font-family:"Huninn",sans-serif}
+.toc button[aria-current=true]{color:#fff;border-color:var(--red)}
+.toc button b{color:var(--yel)}
+.letter{border-right-color:#3a3566}.letters{border-top-color:#3a3566}
+.letter .pix{width:64px;height:64px;background:var(--pn2);border-radius:12px;padding:6px;border:2px solid #000}
+.letter .pix svg{width:100%;height:100%}
+.who svg{border-radius:12px}
+.cast .pc svg{border-radius:12px}
+.lines li b svg{border-radius:8px}
+.polar{align-self:flex-start;transform:rotate(-3deg);border:3px solid #000;box-shadow:5px 5px 0 #000}
+.polar svg{background:transparent}
+.desk svg .obj:hover .hl,.desk svg .obj:focus .hl{stroke:var(--yel);stroke-width:4}
+#oText,#copyArea{background:#fff;color:#111;border-color:#000}
+.kick .no,.kick .tm{white-space:nowrap}
+.bins{display:inline-block;margin-left:6px;padding:0 10px;border-radius:8px;background:#0E0C22;color:var(--yel);font-size:15px;font-weight:700}
+@media (max-width:760px){
+ .cover,.report{grid-template-columns:1fr}
+ .letters{grid-template-columns:1fr}
+ .letter{border-right:0;border-bottom:1px solid var(--line)}
+}
+@media (max-width:600px){
+ body{font-size:16px}
+ .mast b{font-size:22px}.mast span{display:none}
+ .tool{padding:0 10px;font-size:14px}
+ .opts,.roles,.checks{grid-template-columns:1fr}
+ .cards{grid-template-columns:1fr 1fr!important}
+ .gscore{font-size:34px}
+ .gbtns button{min-width:40px}
+ .qtext{font-size:19px}.opt{font-size:17px}
+ .lines li{grid-template-columns:1fr;gap:0}
+ .fld{grid-template-columns:1fr}
+ .sheet .sk{display:none}.sheet{padding:12px}.sheet th,.sheet td{white-space:normal}.sheet .n{white-space:nowrap}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></svg>
+
+<header class="top">
+ <div class="bar">
+  <div class="mast"><b class="t">夜市回收小隊</b><span>時代華語４・第五課・資源回收你我他</span></div>
+  <button class="tool" id="muteBtn" aria-pressed="false">音效：開</button>
+  <button class="tool" id="setBtn">計時與聲音設定</button>
+ </div>
+ <div class="sb" id="sb">
+  <div class="sbin">
+   <div class="sbrow"><button class="sbtog" id="sbTog" aria-expanded="false">▼ 分組計分板</button><div class="chips" id="chips"></div></div>
+   <div class="cards" id="cards"></div>
+   <div class="sbset"><div>組數 <button id="gMinus" aria-label="減少一組">－</button> <b id="gCount">4</b> <button id="gPlus" aria-label="增加一組">＋</button></div><button id="gReset">各組歸零</button></div>
+  </div>
+ </div>
+</header>
+
+<nav class="toc" id="toc" aria-label="目錄"></nav>
+
+<main>
+<!-- 封面 -->
+<section id="lv0" data-lv="0">
+ <div class="cover">
+  <div>
+   <div class="iss">本次任務｜資源回收你我他</div>
+   <h1 class="t one">夜市收攤後，任務才開始。</h1>
+   <p class="case">晚上十二點，夜市收攤了，留下一整條街的垃圾。<br>你是新來的<b>回收小隊</b>隊員，要跟阿光隊長和小靜一起，<br>在天亮以前，讓夜市乾乾淨淨。</p>
+   <div class="name"><input id="nameIn" placeholder="輸入你的名字" aria-label="你的名字"><button class="go" data-go="1">開始任務</button></div>
+  </div>
+  <div class="art" id="coverArt"></div>
+ </div>
+ <div class="cast" id="coverCast"></div>
+ <div class="contents" id="contents"></div>
+</section>
+
+<!-- 第一關 -->
+<section id="lv1" data-lv="1" hidden>
+ <div class="kick"><span class="no">第 1 關</span><span>聽力＋光是／光……就……</span><span class="tm">建議 7 分鐘</span></div>
+ <h2 class="t">收攤廣播：隊長說了什麼？</h2>
+ <p class="dek">先聽阿光隊長和小靜的收攤廣播，再回答問題。</p>
+ <div class="cast" id="l1cast"></div>
+ <div class="audio hidetxt" id="l1audio"></div>
+ <div id="l1q"></div>
+</section>
+
+<!-- 第二關 -->
+<section id="lv2" data-lv="2" hidden>
+ <div class="kick"><span class="no">第 2 關</span><span>生詞＋分類</span><span class="tm">建議 7 分鐘</span></div>
+ <h2 class="t">分類快手：街上的六樣垃圾</h2>
+ <p class="dek">點街上的東西，選出正確的生詞，再看看它該丟進哪個桶子。</p>
+ <div class="art desk" id="deskArt"></div>
+ <div class="objs" id="objs"></div>
+ <div id="l2q"></div>
+</section>
+
+<!-- 第三關 -->
+<section id="lv3" data-lv="3" hidden>
+ <div class="kick"><span class="no">第 3 關</span><span>語法：所・這樣一來・V 著玩</span><span class="tm">建議 7 分鐘</span></div>
+ <h2 class="t">跟老闆談判：說服攤販做分類</h2>
+ <p class="dek">林老闆和陳阿姨覺得分類太麻煩。先聽他們說話，再選出最好的回答。</p>
+ <div id="l3q"></div>
+</section>
+
+<!-- 第四關 -->
+<section id="lv4" data-lv="4" hidden>
+ <div class="kick"><span class="no">第 4 關</span><span>閱讀＋語法</span><span class="tm">建議 7 分鐘</span></div>
+ <h2 class="t">舊物自白：幫它們找到第二人生</h2>
+ <p class="dek">回收站裡的三樣舊東西開口說話了。先聽，再讀，回答問題。</p>
+ <div class="letters" id="letters"></div>
+ <div id="l4q"></div>
+</section>
+
+<!-- 第五關：口說 -->
+<section id="lv5" data-lv="5" hidden>
+ <div class="kick"><span class="no">第 5 關</span><span>口說＋文化比較</span><span class="tm">建議 7 分鐘</span></div>
+ <h2 class="t">隊長的話：說說你的國家</h2>
+ <p class="dek">任務的最後，隊長想聽聽每位隊員的想法。用語音輸入回答兩個問題，盡量用上提示的生詞和語法。</p>
+ <div id="l5q"></div>
+</section>
+
+<!-- 成績單 -->
+<section id="lv6" data-lv="6" hidden>
+ <div class="kick"><span class="no">成績單</span><span>交給老師</span></div>
+ <h2 class="t">你的成績單</h2>
+ <p class="dek">確認名字，把成績交給老師。交出以後，再到第 6 關跟小組一起開會。</p>
+ <div id="report"></div>
+</section>
+
+<!-- 第六關：小組演出 -->
+<section id="lv7" data-lv="7" hidden>
+ <div class="kick"><span class="no">第 6 關</span><span>小組演出</span><span class="tm">建議 13 分鐘</span></div>
+ <h2 class="t">夜市自治會議：垃圾怎麼變少？</h2>
+ <p class="dek">天亮前，夜市自治會開會了。三到四人一組，演出這場會議，最後提出一個大家都同意的辦法。</p>
+ <div class="art" id="shopArt"></div>
+ <div id="l6"></div>
+</section>
+</main>
+<footer class="colo"><span>教材設計：Macy老師</span><span>AI 協助製作</span><span>《時代華語４》第五課延伸練習</span><span>版本 2026.12</span></footer>
+
+<div class="vpop" id="vpop" role="dialog" aria-label="生詞卡"><div class="vw t" id="vw"></div><div class="vp" id="vp"></div><div class="ve" id="ve"></div><div class="row"><button id="vSay">▶ 聽發音</button><button id="vClose">關閉</button></div></div>
+
+<div class="modal" id="setM" role="dialog" aria-modal="true" aria-label="設定"><div class="mbox">
+ <h3 class="t">計時與聲音設定</h3>
+ <div class="fld"><span>每題時間</span><div class="seg" id="secSeg"></div></div>
+ <div class="fld"><span>倒數計時</span><div class="seg"><button id="tOn">開</button><button id="tOff">關</button></div></div>
+ <p class="note">上課討論時可以關掉計時；也可以直接點題目旁的燈來暫停。</p>
+ <hr class="rule">
+ <div class="fld"><span>男聲</span><select id="vMale"></select></div>
+ <div class="fld"><span>女聲</span><select id="vFemale"></select></div>
+ <div class="mrow" style="justify-content:flex-start;margin-top:0"><button class="tool" id="tMale">試聽男聲</button><button class="tool" id="tFemale">試聽女聲</button></div>
+ <p class="note" id="vStat"></p>
+ <div class="fld"><span>男聲音高 <b id="mpV"></b></span><input type="range" id="mp" min="0.3" max="1.2" step="0.05"></div>
+ <div class="fld"><span>女聲音高 <b id="fpV"></b></span><input type="range" id="fp" min="0.8" max="1.6" step="0.05"></div>
+ <div class="fld"><span>換人停頓 <b id="gapV"></b></span><input type="range" id="gap" min="0.5" max="3" step="0.1"></div>
+ <div class="fld"><span>語速 <b id="rateV"></b></span><input type="range" id="rate" min="0.6" max="1.2" step="0.05"></div>
+ <p class="note">建議投影電腦用 Edge 開啟，有台灣華語的自然男聲和女聲。如果只有一種聲音，男聲角色會自動把音高調低。</p>
+ <div class="mrow"><button class="go ink" id="setClose">完成</button></div>
+</div></div>
+
+<div class="modal" id="askM" role="dialog" aria-modal="true"><div class="mbox"><h3 class="t" id="askT">確定嗎？</h3><p id="askP"></p><div class="mrow"><button class="go ghost" id="askNo">取消</button><button class="go" id="askYes">確定</button></div></div></div>
+
+<script>
+{
+/* ========== 資料 ========== */
+/* 生詞：拼音、英文已逐條對照《時代華語４》第五課生詞頁（p.144–150、159–161）。第三個值 'ext' 是課本沒有的延伸詞（拼音依教育部辭典）。 */
+const VOC={
+ '回收':['huíshōu','to recycle; recycling'],'大清早':['dàqīngzǎo','early in the morning'],'撿':['jiǎn','to pick up, to collect, to gather'],'大街':['dàjiē','street, main street'],
+ '巷子':['xiàngzi','alley'],'揀':['jiǎn','to choose, to pick'],'罐子':['guànzi','jar'],'刺':['cì','to prick, to pierce, to stab'],'割':['gē','to cut'],
+ '籃子':['lánzi','basket'],'載':['zài','to carry'],'輪子':['lúnzi','tire, wheel'],'清':['qīng','to clean up'],'壓':['yā','to press (down), to push down'],
+ '玻璃':['bōlí','glass'],'用力':['yònglì','to exert force physically'],'碎':['suì','to break into pieces'],'分類':['fēnlèi','to classify; classification'],
+ '衛生紙':['wèishēngzhǐ','toilet paper, bathroom tissue'],'隨手':['suíshǒu','conveniently, on the go'],'桶':['tǒng','bucket, pail; classifier for buckets'],
+ '偷偷':['tōutōu','stealthily, secretly, furtively'],'堆':['duī','to pile up, to heap up'],'浪費':['làngfèi','to waste, to squander'],'骯髒':['āngzāng','dirty, filthy'],
+ '衛生':['wèishēng','hygiene, sanitation'],'政府':['zhèngfǔ','government'],'自然':['zìrán','nature'],'罰':['fá','to punish, to penalize, to fine'],
+ '光是':['guāngshì','solely, just'],'行動':['xíngdòng','action; to take action'],'多數':['duōshù','majority, most'],'噸':['dùn','ton'],
+ '廢物':['fèiwù','rubbish, waste'],'埋':['mái','to bury'],'燃燒':['ránshāo','to burn, to combust'],'省事':['shěngshì','to save trouble'],
+ '廢水':['fèishuǐ','waste water'],'汙染':['wūrǎn','to pollute; pollution'],'河流':['héliú','river'],'海洋':['hǎiyáng','ocean'],'排':['pái','to drain'],
+ '廢氣':['fèiqì','polluted air, fumes'],'肺':['fèi','lung'],'後果':['hòuguǒ','consequences'],'毒':['dú','poison; poisonous'],'燃料':['ránliào','fuel'],
+ '用心':['yòngxīn','to be diligent or attentive, to be mindful'],'大地':['dàdì','earth, the land'],'婆婆媽媽':['pópó māmā','garrulous, hesitant, shilly-shally'],
+ '那還不容易':['nà hái bù róngyì','that\'s an easy question'],'靠':['kào','to rely on, to depend on'],'減輕':['jiǎnqīng','to lighten, to ease'],
+ '紙張':['zhǐzhāng','paper'],'化學':['huàxué','chemistry, chemical'],'手電筒':['shǒudiàntǒng','flashlight'],'重複':['chóngfù','repeatedly'],
+ '電扇':['diànshàn','electric fan'],'銅':['tóng','copper'],'電線':['diànxiàn','wire, power line or cord'],'毯子':['tǎnzi','blanket'],
+ '棉被':['miánbèi','comforter, quilt'],'材料':['cáiliào','material'],'帶子':['dàizi','audio or video tape'],'卷':['juǎn','classifier for small rolled things'],
+ '原子筆':['yuánzǐbǐ','ballpoint pen'],'延長':['yáncháng','to prolong, to extend'],'塑膠':['sùjiāo','plastic'],'金屬':['jīnshǔ','metal'],
+ '廚餘':['chúyú','kitchen waste, food waste'],
+ '竹籤':['zhúqiān','bamboo skewer','ext'],'寶特瓶':['bǎotèpíng','PET bottle, plastic bottle','ext'],'收攤':['shōutān','to close up a stall','ext'],
+ '攤販':['tānfàn','street vendor','ext'],'動物之家':['dòngwù zhī jiā','animal shelter','ext']
+};
+const L1LINES=[
+ ['cap','m','各位隊員，夜市十二點{{收攤}}了。今天{{光是}}珍珠奶茶的杯子，就裝滿了三大袋。'],
+ ['jing','f','這麼多呀！那我們得趕快{{分類}}，天亮以前才做得完。'],
+ ['cap','m','記得戴手套。{{竹籤}}很容易{{刺}}到手，破掉的{{罐子}}也可能{{割}}到手。'],
+ ['jing','f','隊長，這個{{籃子}}沒放幾個瓶子就滿了，{{載}}東西的小車，{{輪子}}也有點兒問題。'],
+ ['cap','m','妳怎麼不先把瓶子{{壓}}一壓？這樣一來，就可以多載一些了。'],
+ ['jing','f','因為裡面有{{玻璃}}瓶，要是壓得太{{用力}}，不小心{{碎}}了，待會兒分類可就麻煩了。'],
+ ['jing','f','對了，隊長，不能回收的垃圾，找塊地{{埋}}起來，或是{{燃燒}}掉，不是既省時又{{省事}}嗎？'],
+ ['cap','m','埋的話，下雨以後所產生的{{廢水}}，會{{汙染}}土地、{{河流}}和{{海洋}}。'],
+ ['cap','m','燒的話，會{{排}}出大量{{廢氣}}，傷害我們的{{肺}}。長時間下來，{{後果}}是很嚴重的。'],
+ ['jing','f','原來如此。那我們就{{用心}}一點，把分類做好吧！']
+];
+const Q1=[
+ {q:'隊長說，什麼東西裝滿了三大袋？',o:['珍珠奶茶的杯子','竹籤','吃剩的臭豆腐','玻璃瓶'],a:0,w:{1:'竹籤是提醒大家戴手套的原因。',2:'廣播裡沒有說到臭豆腐。',3:'玻璃瓶是小靜怕壓碎的東西。'},hint:'注意「光是……就……」後面說的東西。',why:'隊長說：「光是珍珠奶茶的杯子，就裝滿了三大袋。」',tag:'聽力：找出重要的訊息'},
+ {q:'小靜說「這個籃子沒放幾個瓶子就滿了」，意思是什麼？',o:['只放了幾個瓶子，籃子很快就滿了','籃子裡一個瓶子也沒有','放了很多瓶子，籃子還沒滿','籃子太大了，怎麼放都放不滿'],a:0,w:{1:'「沒放幾個」是放得很少，不是沒有放。',2:'意思反了：放得很少，就滿了。',3:'意思反了：籃子很快就滿了。'},hint:'「沒 V 幾 M」表示數量很少，後面「就」說出結果。',why:'「沒放幾個瓶子就滿了」：只放了幾個，很快就出現後面的情況（滿了）。',tag:'語法：沒 V 幾 M 就……了'},
+ {q:'小靜為什麼不想把瓶子壓一壓？',o:['怕玻璃瓶碎了，分類很麻煩','怕被竹籤刺到手','她覺得壓瓶子很好玩','小車的輪子壞了'],a:0,w:{1:'怕被刺到是戴手套的原因。',2:'她沒有這樣說。',3:'輪子有問題是真的，但不是不壓瓶子的原因。'},hint:'她提到了「玻璃瓶」。',why:'小靜說：裡面有玻璃瓶，要是壓得太用力，不小心碎了，分類就麻煩了。',tag:'聽力：找出原因'},
+ {q:'隊長認為「燃燒垃圾」有什麼問題？',o:['會排出廢氣，傷害我們的肺','會產生廢水，汙染河流','一點問題也沒有，又省事','會讓夜市變得更熱鬧'],a:0,w:{1:'會產生廢水的是「埋」，不是「燒」。',2:'隊長說後果很嚴重。',3:'跟熱鬧沒有關係。'},hint:'聽「燒的話，……」這一句。',why:'隊長說：燒的話，會排出大量廢氣，傷害我們的肺。',tag:'聽力：比較兩種處理方式'},
+ {who:'jing',line:'不能回收的垃圾，埋起來或燒掉，不是既省時又省事嗎？',q:'你是隊員，想有禮貌地說出不同的看法。哪一句最合適？',o:['省事是省事，不過長時間下來，後果可能很嚴重。','你說得對，我們全部燒掉吧！','你怎麼連這個都不知道？','光是燒，就能讓空氣變乾淨。'],a:0,w:{1:'這是同意，不是不同的看法。',2:'太不客氣了，小靜會不高興。',3:'意思不對：燒垃圾會汙染空氣。'},hint:'先承認對方說的，再用「不過」說出自己的看法。',why:'「省事是省事，不過……」先承認對方說的有道理，再委婉地說出不同的看法。',tag:'回應：委婉地表達不同看法'},
+ {who:'cap',line:'今天光是珍珠奶茶的杯子，就裝滿了三大袋。',q:'隊長為什麼用「光是……就……」？',o:['強調只算杯子，數量就已經很多了','表示杯子是夜市唯一的垃圾','表示杯子洗得很亮、很光','表示他們只撿杯子，不撿別的'],a:0,w:{1:'「光是」不是「只有」：還有很多別的垃圾。',2:'這裡的「光是」是 only，不是亮光的「光」。',3:'他們什麼垃圾都撿。'},hint:'「光是 A，就 B」：只看 A 這一部分，就已經……',why:'「光是 A，就 B」：只說 A 這一部分，結果就已經很驚人，強調數量多。',tag:'語法：光是……就……'}
+];
+const OBJ=[
+ {k:'珍奶杯',sp:'cup',bin:'資源回收',txt:'珍奶杯先把飲料倒掉、沖一沖，就可以〔　〕了。',full:'珍奶杯先把飲料倒掉、沖一沖，就可以{{回收}}了。→ 丟進「資源回收」',o:['回收','埋','燃燒','罰'],w:{1:'杯子可以再利用，不要埋。',2:'燒塑膠會排出廢氣。',3:'「罰」是做錯事要付錢，不能放在這裡。'},hint:'讓東西可以再利用。',tag:'生詞：回收'},
+ {k:'竹籤',sp:'stick',bin:'一般垃圾',txt:'竹籤很尖，撿的時候要小心，別被〔　〕到手。',full:'{{竹籤}}很尖，撿的時候要小心，別被{{刺}}到手。→ 丟進「一般垃圾」',o:['刺','壓','載','堆'],w:{1:'「壓」是從上面用力往下，竹籤不會壓你。',2:'「載」是用車子帶東西。',3:'「堆」是把東西放成一大堆。'},hint:'尖尖的東西會讓手受傷。',tag:'生詞：刺'},
+ {k:'玻璃瓶',sp:'glass',bin:'資源回收',txt:'玻璃瓶不能太用力壓，不然會〔　〕，分類就麻煩了。',full:'{{玻璃}}瓶不能太{{用力}}壓，不然會{{碎}}，{{分類}}就麻煩了。→ 丟進「資源回收」',o:['碎','清','揀','排'],w:{1:'「清」是把地方弄乾淨。',2:'「揀」是挑選。',3:'「排」是讓水或氣出去。'},hint:'玻璃變成很多小塊。',tag:'生詞：碎'},
+ {k:'用過的紙巾',sp:'tissue',bin:'一般垃圾',txt:'用過的〔　〕不能回收，要丟進一般垃圾桶。',full:'用過的{{衛生紙}}不能回收，要丟進一般垃圾桶。→ 丟進「一般垃圾」',o:['衛生紙','紙張','帶子','材料'],w:{1:'乾淨的紙張可以回收；用過的衛生紙不行。',2:'「帶子」是錄影帶或繩子一類的東西。',3:'「材料」說得太廣了。'},hint:'上廁所、擦嘴巴用的紙。',tag:'生詞：衛生紙'},
+ {k:'一桶剩菜',sp:'bucket',bin:'廚餘',txt:'有人把一桶桶吃剩的食物〔　〕堆在巷子裡，既浪費又骯髒。',full:'有人把一{{桶}}桶吃剩的食物{{偷偷}}{{堆}}在{{巷子}}裡，既{{浪費}}又{{骯髒}}。→ 丟進「廚餘」',o:['偷偷','隨手','用力','重複'],w:{1:'「隨手」是順便、沒想太多就做，這裡是不想被人看到。',2:'「用力」跟堆東西的方式沒關係。',3:'「重複」是做了一次又一次。'},hint:'不想讓別人看見。',tag:'生詞：偷偷'},
+ {k:'寶特瓶',sp:'bottle',bin:'資源回收',txt:'寶特瓶是〔　〕做的，要丟進資源回收桶。',full:'{{寶特瓶}}是{{塑膠}}做的，要丟進資源回收桶。→ 丟進「資源回收」',o:['塑膠','金屬','玻璃','棉花'],w:{1:'金屬罐子才是金屬做的。',2:'寶特瓶很輕，摔了也不會碎。',3:'棉花是做棉被的材料。'},hint:'很輕、不會碎，常用來裝飲料。',tag:'生詞：塑膠'}
+];
+const Q3=[
+ {who:'boss',line:'唉，分類太麻煩了，我一個人忙不過來。我看還是改天再說吧……',q:'你想請林老闆別再猶豫。哪一句最合適？',o:['老闆，別再婆婆媽媽的了！光是把杯子和廚餘分開，就能少掉很多垃圾。','老闆，光別再婆婆媽媽的了，就把杯子分開。','老闆，別再婆婆媽媽的了！光是把杯子和廚餘分開，才能少掉很多垃圾。','老闆，沒關係，垃圾會自己走路回家。'],a:0,w:{1:'「光是」要放在你要強調的那件事前面。',2:'「光是……就……」後面用「就」，不用「才」。',3:'哈哈，垃圾不會自己走喔。'},hint:'「光是＋一件事，就＋很好的結果」。',why:'「光是把杯子和廚餘分開，就能……」：只做這一件事，就有很大的效果。',tag:'語法：光是……就……'},
+ {who:'boss',line:'我這個垃圾桶沒放幾個杯子就滿了，你說怎麼辦？',q:'你想給老闆一個辦法，再說出好的結果。哪一句最合適？',o:['您可以先把飲料倒掉，再把杯子疊起來。這樣一來，就能多放一些了。','這樣一來，您先把飲料倒掉，杯子就疊起來。','您可以先把飲料倒掉。這樣一來，杯子就更多了。','那就再買十個垃圾桶，放滿整條街。'],a:0,w:{1:'「這樣一來」前面是辦法，後面是結果，順序反了。',2:'結果不合理：倒掉飲料，杯子不會變多。',3:'太誇張了，也沒有解決問題。'},hint:'「這樣一來」前面是辦法，後面是結果。',why:'先說辦法（倒掉、疊起來），再用「這樣一來」說出結果（能多放一些）。',tag:'語法：這樣一來'},
+ {who:'boss',line:'做回收又不能賺錢！我們做小生意的，是靠賣雞排過日子的。',q:'你想說：老闆做分類，客人看得見。哪一句是正確的？',o:['我了解。不過，您所做的分類，客人都看得見，他們會更放心來買。','我了解。不過，您做所的分類，客人都看得見。','我了解。不過，所您做的分類，客人都看得見。','那您可以改靠賣垃圾過日子。'],a:0,w:{1:'「所」要放在動詞前面：所做的。',2:'「所」要放在主語後面、動詞前面：您所做的。',3:'老闆聽了一定不高興！'},hint:'S 所 V 的 O：所放在動詞前面。',why:'「您所做的分類」：S（您）＋所＋V（做）＋的＋O（分類），是比較正式的說法。',tag:'語法：S 所 V 的 O'},
+ {who:'ayi',line:'你們年輕人做回收，是做著玩的吧？',q:'你想告訴陳阿姨：你們很認真。哪一句最合適？',o:['不是做著玩的，我們很認真。光這條街，一個晚上就有好幾百公斤的垃圾。','是啊，我們是做玩著的。','不是做著玩的，我們很認真。光這條街，一個晚上才有好幾百公斤的垃圾。','對，我們做著玩，也做著睡。'],a:0,w:{1:'「著玩」要放在動詞後面：做著玩。',2:'強調數量很多，用「光……就……」，不用「才」。',3:'「做著睡」不是正確的說法，而且你們是認真的！'},hint:'「V 著玩」表示不是認真的；「光……就……」強調很多。',why:'「不是做著玩的」說明很認真；「光這條街，一個晚上就……」強調垃圾很多。',tag:'語法：V 著玩'},
+ {who:'ayi',line:'好吧，那如果大家都不分類，會怎麼樣？',q:'你想說出不分類的結果。哪一句最合適？',o:['垃圾只能埋或燒。這樣一來，廢水和廢氣就會汙染環境，後果很嚴重。','垃圾只能埋或燒。這樣一來，環境就會越來越乾淨。','這樣一來，垃圾只能埋或燒，就後果很嚴重。','會怎麼樣？夜市會變成垃圾博物館，門票一百塊。'],a:0,w:{1:'意思反了：埋和燒會汙染環境。',2:'「這樣一來」要放在情況的後面，而且「就」要放在主語後面：後果就……',3:'很有創意，可是沒有回答阿姨的問題。'},hint:'想想第 1 關：埋和燒有什麼後果？',why:'先說情況（只能埋或燒），再用「這樣一來」說結果（廢水和廢氣汙染環境）。',tag:'語法：這樣一來'}
+];
+const LET=[
+ {h:'一卷舊帶子',from:'回收站的箱子裡',g:'f',sp:'tape',txt:'我是一{{卷}}舊電影{{帶子}}。主人把我所錄的電影存進電腦以後，就把我放進箱子，再也沒看過我。聽說我得整卷拆開，只有部分{{材料}}可以再利用。'},
+ {h:'一支原子筆',from:'夜市的地上',g:'m',sp:'pen',txt:'我是一支{{原子筆}}。主人買了我，沒寫幾天就沒水了。我雖然很小，身上卻有{{塑膠}}，也有{{金屬}}。請別把我{{隨手}}丟在路邊。花點工夫把我拆開，就能{{延長}}資源的使用期。'},
+ {h:'一條舊毯子',from:'攤子後面的紙箱',g:'f',sp:'blanket',txt:'我是一條舊{{毯子}}，有幾個小洞，可是還很溫暖。從前我的老主人{{靠}}撿{{紙張}}和瓶子過日子，冬天就靠我取暖。現在他搬去跟女兒住，用不著我了。我希望能送給需要的人，或是{{動物之家}}的小狗。'}
+];
+const Q4=[
+ {q:'哪一樣東西「只有部分材料可以再利用」，得整卷拆開？',o:['舊電影帶子','原子筆','舊毯子','三樣都是'],a:0,w:{1:'原子筆要拆開，可是它沒有說「整卷」。',2:'毯子還可以直接送人。',3:'只有一樣說了「整卷拆開」。'},hint:'「卷」是用來算捲起來的東西的。',why:'帶子說：我得整卷拆開，只有部分材料可以再利用。',tag:'閱讀：找出重要的訊息'},
+ {q:'原子筆說「沒寫幾天就沒水了」，意思是什麼？',o:['只寫了幾天，很快就沒水了','寫了很多天，才沒水','一天也沒寫過','幾天沒寫，所以沒水了'],a:0,w:{1:'意思反了：寫的時間很短。',2:'「沒寫幾天」是寫得很少，不是沒寫。',3:'「沒 V 幾 M」不是「幾 M 沒 V」。'},hint:'「沒 V 幾 M 就……了」：時間很短，就發生了後面的事。',why:'「沒寫幾天就沒水了」：只寫了幾天，很快就沒水了。',tag:'語法：沒 V 幾 M 就……了'},
+ {q:'處理原子筆，最好的辦法是什麼？',o:['拆開，把塑膠和金屬分開回收','隨手丟在路邊','跟廚餘一起丟掉','燒掉，既省時又省事'],a:0,w:{1:'原子筆自己說了：請別把我隨手丟在路邊。',2:'原子筆不是吃的東西。',3:'燒掉會排出廢氣。'},hint:'它身上有兩種材料。',why:'塑膠和金屬是不同的材料，拆開分開回收，就能延長資源的使用期。',tag:'閱讀：找出作法'},
+ {q:'毯子說老主人「靠撿紙張和瓶子過日子」，意思是什麼？',o:['他用撿紙張和瓶子賺的錢生活','他每天都站在瓶子旁邊','他喜歡撿東西當作運動','他靠著毯子睡覺'],a:0,w:{1:'這裡的「靠」不是身體靠在旁邊。',2:'不是運動，是為了生活。',3:'「靠我取暖」是另外一句。'},hint:'「靠 A 過日子」：用 A 的方法讓自己生活下去。',why:'「靠撿紙張和瓶子過日子」：用撿紙張和瓶子賺一點錢，讓自己生活下去。',tag:'語法：靠……過日子'},
+ {q:'三樣舊東西說的話，跟課文〈資源回收小知識〉的哪一個想法一樣？',o:['這些作法都是為了延長資源的使用期','垃圾最好都埋在地下','舊東西沒有用，丟掉最省事','只有大的東西才需要回收'],a:0,w:{1:'埋在地下會產生廢水。',2:'舊東西還可以再利用或送人。',3:'原子筆那麼小，也得花工夫處理。'},hint:'原子筆說了一個詞：延長……',why:'課文說：這些方式都是為了延長資源的使用期。舊東西只要用心處理，就能有第二人生。',tag:'閱讀：找出主旨'}
+];
+const GRAM=[
+ ['沒 V 幾 M 就……了','籃子沒放幾個瓶子就滿了。'],['光是／光','光是說好聽的話是不夠的。'],['光……就……','光這條街，一個晚上就有……'],
+ ['S 所 V 的 O','我們所做的分類……'],['靠……過日子','從前有人靠撿垃圾過日子。'],['V 著玩','我們不是做著玩的。'],['這樣一來','大家自備杯子，這樣一來，……']
+];
+const ROLES=[
+ ['林老闆','雞排攤老闆','你覺得分類太麻煩，也擔心花時間、花錢。你是靠賣雞排過日子的。',['說出你的困難','問大家：這樣一來，生意會不會受影響？','最後決定：願不願意試試看？']],
+ ['陳阿姨','珍奶攤老闆','你的攤子每天光是杯子就有好幾百個。你願意改變，可是需要大家幫忙。',['說說你攤子的垃圾問題','提出一個辦法（例如自備杯子打折）','用「S 所 V 的 O」說明你的想法']],
+ ['清潔隊員','每天大清早來清垃圾','你最清楚夜市的垃圾有多少，也看過有人偷偷把垃圾堆在巷子裡。',['說出你看到的問題','說明不分類的後果','請大家用心一點']],
+ ['回收小隊隊員','會議主持人','你負責主持會議，最後要提出大家都同意的辦法。',['開場：說明今天要討論什麼','問每個人的想法','總結：我們的辦法是什麼？']]
+];
+const LV=[
+ {n:'封面',t:'任務'},{n:'第 1 關',t:'收攤廣播',sk:'聽力＋光是／光……就……',min:7},{n:'第 2 關',t:'分類快手',sk:'生詞＋分類',min:7},{n:'第 3 關',t:'跟老闆談判',sk:'語法（所・這樣一來・V 著玩）',min:7},
+ {n:'第 4 關',t:'舊物自白',sk:'閱讀＋語法',min:7},{n:'第 5 關',t:'隊長的話',sk:'口說＋文化比較',min:7},{n:'成績單',t:'交給老師'},{n:'第 6 關',t:'夜市自治會議',sk:'小組演出',min:13}
+];
+const RAW={1:18,2:18,3:15,4:15,5:20}; // 各關原始滿分，換算成每關 20 分、總分 100 分
+const G_MEI=/(沒|没)[^，。！？,.!?]{1,3}(幾|几)[^，。！？,.!?]{0,8}就|不了(幾|几)/;
+const G_GUANG=/光是?[^。！？.!?]{1,20}就/;
+const G_SUO=/所(?!以|有|謂|在)[一-鿿]{1,4}的/;
+const ORAL=[
+ {t:'第 1 題・說事實',q:'你的國家怎麼處理垃圾？垃圾怎麼分類？這些方法有什麼優缺點？',voc:['分類','回收','燃燒','埋','汙染'],
+  gram:[['光……就……',G_GUANG],['這樣一來',/這樣一來|这样一来/],['S 所 V 的 O',G_SUO],['靠……過日子／生活',/靠.{1,15}(過日子|過生活|生活)/],['沒 V 幾 M 就……了',G_MEI]]},
+ {t:'第 2 題・說看法',q:'你住的地方（或學校、夜市），資源回收有什麼問題？你有什麼辦法？',voc:['浪費','用心','行動','衛生','後果'],
+  gram:[['光是……就……',G_GUANG],['這樣一來',/這樣一來|这样一来/],['V 著玩',/[做玩說寫畫唱跳學弄][著着]玩/],['S 所 V 的 O',G_SUO],['沒 V 幾 M 就……了',G_MEI]]}
+];
+/* 交給老師：form 有填就送到 Google 表單（老師自己的 Google Sites 版）；form 空白時只顯示「複製成績」（GitHub 公開版） */
+const SEND={lesson:'B4L5',
+ form:'',
+ ids:{name:'743223258',lesson:'2076562976',l1:'807563935',l2:'715977289',l3:'2061041349',l4:'1188990834',l5:'165585930',total:'1562101865',o1:'1095685829',o2:'1909472731'},
+ email:''};
+const PEOPLE={
+ cap:{name:'阿光隊長',sub:'回收小隊隊長',g:'m'},jing:{name:'小靜',sub:'回收小隊隊員・大學生',g:'f'},
+ boss:{name:'林老闆',sub:'雞排攤老闆',g:'m'},ayi:{name:'陳阿姨',sub:'珍奶攤老闆',g:'f'}
+};
+
+/* ========== 狀態 ========== */
+const S={name:'',mute:false,sec:30,timer:true,score:{},miss:{},time:{},start:{},oral:['','']};
+const V={male:'',female:'',mp:0.55,fp:1.25,gap:1,rate:0.9};
+const isM=v=>!!v&&/YunJhe|Zhiwei|Male|男|Kangkang|Yunxi|Yunyang|Yunjian|WanLung|Liang/i.test(v.name);
+const G={n:4,list:[]};
+const SKEY='huayu_'+'B4L5';
+function saveS(){try{localStorage.setItem(SKEY,JSON.stringify({v:1,S:{name:S.name,mute:S.mute,sec:S.sec,timer:S.timer,score:S.score,miss:S.miss,time:S.time,oral:S.oral,sent:!!S.sent},G:G}))}catch(e){}}
+function loadS(){try{const d=JSON.parse(localStorage.getItem(SKEY)||'null');if(!d||d.v!==1)return;Object.assign(S,d.S||{});if(d.G&&Array.isArray(d.G.list)&&d.G.list.length){G.n=d.G.n;G.list=d.G.list}}catch(e){}}
+const GC=['#FF2E88','#00E5FF','#FFE14D','#3EE06A','#FF8A2A','#B18CFF'];
+for(let i=0;i<6;i++)G.list.push({name:'第'+'一二三四五六'[i]+'組',s:0});
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mk=s=>s.replace(/\{\{(.+?)\}\}/g,(m,w)=>'<button class="w" data-w="'+w+'">'+w+'</button>');
+const plain=s=>s.replace(/\{\{|\}\}/g,'').replace(/〔　〕/g,'，，');
+
+/* ========== 插畫（像素人物＋霓虹夜市） ========== */
+const PAL={k:"#14122a",w:"#f6f3ff",g:"#a7a9c4",d:"#5b5e7a",y:"#ffe14d",o:"#ff9a3c",r:"#ff4d6d",p:"#ff2e88",c:"#00e5ff",b:"#3b82f6",n:"#7a4a24",t:"#d9a066",G:"#3ee06a",D:"#1f8a3b",m:"#cf9f72",B:"#3a2416",s:"#f5c6a0",h:"#2b2440",u:"#d0803f",U:"#8f4a1f",e:"#fff2c9",v:"#b18cff",V:"#6d4fc4",x:"#8fe3b0"};
+const SPR={
+cup:["......c.....",".....c......","..wwwwwwww..","..gwwwwwwg..","..wmmmmmmw..","..wmmmmmmw..","...mmmmmm...","...mmmmmm...","...mBmmBm...","...BmBBmB...","....BBBB....","............"],
+tissue:["............",".....ww.....","....wwww....","...wgwwgw...","..wwwwgwww..","..wgwwwwgw..","..wwwgwwww..","..wwwwwwgw..","...wwwwgw...","....wwww....","............","............"],
+stick:["..........t.",".........t.t","........t.t.",".......t.t..","......t.t...",".....t.t....","....t.t.....","...t.t......","..t.t.......",".t.t........","..t.........","............"],
+bottle:[".....bb.....",".....cc.....","....cccc....","...cwccccc..","...cccccwc..","...bbbbbbb..","...bwwwwbb..","...bbbbbbb..","...cccccwc..","...cwccccc..","...ccccccc..","....ccccc..."],
+glass:[".....DD.....",".....xx.....",".....xx.....","....xxxx....","...xwxxxxx..","...xxxxxwx..","...xwxxxxx..","...xxxxxxx..","...xxyyxxx..","...xxyyxxx..","...xxxxxxx..","....xxxxx..."],
+bucket:["............","...oyGoyo...","..oGyoyGoy..","..dddddddd..","..gddddddg..","..gdgggddg..","..gddddddg..","..gdddgddg..","..gddddddg..","...gddddg...","...gggggg...","............"],
+tape:["............","............",".kkkkkkkkkk.",".kddddddddk.",".kdwwkkwwdk.",".kdwkddkwdk.",".kdwwkkwwdk.",".kddddddddk.",".kkkkkkkkkk.","............","............","............"],
+pen:["..........b.",".........bw.","........bw..",".......bw...","......bw....",".....tt.....","....tt......","...tt.......","..tt........","..g.........",".k..........","............"],
+blanket:["............","............",".rrrrrrrrrr.",".yyyyyyyyyy.",".rrrrrrrrrr.",".yyykyyyyyy.",".rrrrrrrkrr.",".yyyyyyyyyy.",".rrrrrrrrrr.","..r.r.r.r.r.","............","............"],
+bag:["....kk......","...k..k.....","..dddddddd..",".dgdddddgdd.",".ddddgddddd.",".dddddddgdd.",".dgddddddd..",".ddddddgddd.",".ddgdddddd..","..dddddddd..","............","............"],
+cap:["....GGGG....","...GGGGGG...","..DDDDDDDD..","...hssssh...","...sksskss..","...ssssss...","....srrs....","...GGyyGG...","..GGGyyGGG..","..sGGyyGGs..","...GGGGGG...","...kk..kk..."],
+boss:["....hhhh....","...wwwwww...","...hssssh...","...sksskss..","...ssssss...","...shhhhs...","..wwwwwwww..","..swbbbbws..","...wbbbbw...","...wbbbbw...","...wwwwww...","...kk..kk..."],
+jing:["...hhhhhh...","..hhhhhhhh..","..hssssssh..","..hskssksh..","..hsssssshh.","..hhsppsshh.","...ccccccc..","..cccwwcccc.","..scccccccs.","...cccccc...","...kk..kk...","............"],
+ayi:["..vvvvvv....",".vvvvvvvv...",".vssssssv...",".vskssksv...",".vssssssv...","..ssrrss....","...pppppp...","..ppwwwwpp..","..spwwwwps..","...pwwwwp...","...kk..kk...","............"],
+binR:["..dddddddd..",".cccccccccc.","..cwccccwc..","..ccwccwcc..","..cccwwccc..","..ccwccwcc..","..cwccccwc..","..cccccccc..","..cccccccc..","...cccccc...","............","............"]
+};
+function sprRects(k){const g=SPR[k];if(!g)return {w:12,h:12,r:''};let w=0,r='';
+ g.forEach((row,y)=>{w=Math.max(w,row.length);let x=0;while(x<row.length){const ch=row[x];if(ch==='.'){x++;continue}let x2=x;while(x2<row.length&&row[x2]===ch)x2++;r+='<rect x="'+x+'" y="'+y+'" width="'+(x2-x)+'" height="1" fill="'+PAL[ch]+'"/>';x=x2}});
+ return {w,h:g.length,r}}
+function spr(k){const s=sprRects(k);return '<svg viewBox="0 0 '+s.w+' '+s.h+'" shape-rendering="crispEdges" aria-hidden="true">'+s.r+'</svg>'}
+function sprAt(k,x,y,size){const s=sprRects(k);return '<svg x="'+x+'" y="'+y+'" width="'+size+'" height="'+size+'" viewBox="0 0 '+s.w+' '+s.h+'" shape-rendering="crispEdges">'+s.r+'</svg>'}
+function face(k){return '<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#242048"/>'+sprAt(k,6,6,52)+'</svg>'}
+const NIGHT='<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1450"/><stop offset="1" stop-color="#0d0b20"/></linearGradient><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
+function bulbs(w,y){let s='';for(let x=12,i=0;x<w;x+=28,i++)s+='<circle cx="'+x+'" cy="'+(y+(i%2?6:0))+'" r="4" fill="'+(i%2?'#ff2e88':'#ffe14d')+'" filter="url(#glow)"/>';return '<path d="M0 '+y+'Q'+(w/2)+' '+(y+16)+' '+w+' '+y+'" stroke="#5b5e7a" stroke-width="1.5" fill="none"/>'+s}
+const ART={
+cover:'<svg viewBox="0 0 600 420" role="img" aria-label="深夜收攤後的夜市，霓虹招牌下有回收小隊的三個人和一袋袋垃圾">'+NIGHT+
+ '<rect width="600" height="420" fill="url(#sky)"/><circle cx="520" cy="70" r="26" fill="#fff2c9" filter="url(#glow)"/>'+bulbs(600,30)+
+ '<rect x="30" y="120" width="170" height="190" fill="#1a1736" stroke="#000" stroke-width="3"/><rect x="400" y="120" width="170" height="190" fill="#1a1736" stroke="#000" stroke-width="3"/>'+
+ '<path d="M20 120h190l-12-26H32zM390 120h190l-12-26H402z" fill="#ff2e88" stroke="#000" stroke-width="3"/>'+
+ '<rect x="210" y="70" width="180" height="58" rx="10" fill="none" stroke="#ff2e88" stroke-width="4" filter="url(#glow)"/>'+
+ '<text x="300" y="112" text-anchor="middle" font-size="36" font-family="Huninn,Noto Sans TC,sans-serif" fill="#fff" letter-spacing="12" filter="url(#glow)">夜 市</text>'+
+ '<text x="115" y="160" text-anchor="middle" font-size="20" font-family="Huninn,Noto Sans TC,sans-serif" fill="#ffe14d">雞排</text><text x="485" y="160" text-anchor="middle" font-size="20" font-family="Huninn,Noto Sans TC,sans-serif" fill="#00e5ff">珍奶</text>'+
+ '<rect x="0" y="310" width="600" height="110" fill="#14122a"/><path d="M0 310h600" stroke="#3a3566" stroke-width="3"/>'+
+ sprAt('cap',150,230,120)+sprAt('jing',250,236,112)+sprAt('boss',350,236,112)+sprAt('bag',40,320,80)+sprAt('bag',490,318,84)+sprAt('cup',120,340,52)+sprAt('bottle',440,344,48)+sprAt('stick',300,352,44)+'</svg>',
+street:'<svg viewBox="0 0 800 400" role="img" aria-label="收攤後的夜市街道，地上有六樣可以點的垃圾">'+NIGHT+
+ '<rect width="800" height="400" fill="url(#sky)"/>'+bulbs(800,26)+
+ '<rect x="20" y="70" width="230" height="140" fill="#1a1736" stroke="#000" stroke-width="3"/><rect x="550" y="70" width="230" height="140" fill="#1a1736" stroke="#000" stroke-width="3"/>'+
+ '<path d="M10 70h250l-14-24H24zM540 70h250l-14-24H554z" fill="#00a6c7" stroke="#000" stroke-width="3"/>'+
+ '<path d="M0 210h800v190H0z" fill="#14122a"/><path d="M0 210h800" stroke="#3a3566" stroke-width="3"/><path d="M0 300h800" stroke="#242048" stroke-width="2" stroke-dasharray="20 18"/>'+
+ '<g>'+[['cup',60,232],['stick',200,300],['glass',330,226],['tissue',460,300],['bucket',580,224],['bottle',690,296]].map((o,i)=>
+  '<g class="obj" data-i="'+i+'" tabindex="0" role="button" aria-label="'+OBJ[i].k+'"><rect class="hl" x="'+(o[1]-10)+'" y="'+(o[2]-10)+'" width="100" height="100" rx="14" fill="#ffffff10" stroke="#5b5e7a" stroke-width="2"/>'+sprAt(o[0],o[1],o[2],80)+
+  '<g class="chk"><circle cx="'+(o[1]+86)+'" cy="'+(o[2]-4)+'" r="16" fill="#3ee06a"/><path d="M'+(o[1]+78)+' '+(o[2]-4)+'l6 6 11-13" stroke="#06121a" stroke-width="4" fill="none"/></g></g>').join('')+'</g></svg>',
+meet:'<svg viewBox="0 0 600 260" role="img" aria-label="天亮前，四個人圍著攤子開會">'+NIGHT+
+ '<rect width="600" height="260" fill="url(#sky)"/>'+bulbs(600,22)+
+ '<rect x="150" y="150" width="300" height="26" fill="#d9a066" stroke="#000" stroke-width="3"/><rect x="170" y="176" width="16" height="70" fill="#8f4a1f"/><rect x="414" y="176" width="16" height="70" fill="#8f4a1f"/>'+
+ sprAt('boss',60,120,110)+sprAt('ayi',180,70,90)+sprAt('cap',330,70,90)+sprAt('jing',440,120,110)+sprAt('cup',270,110,46)+'</svg>'
+};
+
+/* ========== 音效 ========== */
+let AC=null;
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){AC=null}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+function tone(f,t,d,type,vol){const c=ac();if(!c||S.mute)return;const o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(0,c.currentTime+t);g.gain.linearRampToValueAtTime(vol||.18,c.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+t+d);o.connect(g);g.connect(c.destination);o.start(c.currentTime+t);o.stop(c.currentTime+t+d+.05)}
+const SFX={
+ ok(){tone(660,0,.18);tone(990,.1,.25)},
+ bump(){tone(520,0,.12,'triangle',.2);tone(780,.07,.14,'triangle',.16)},
+ cele(lvl){if(lvl===3){[523,659,784,1047,1319].forEach((f,i)=>tone(f,i*.11,.35,'triangle',.18));[1568,2093].forEach((f,i)=>tone(f,.65+i*.12,.3,'sine',.1))}else if(lvl===2){[523,659,784].forEach((f,i)=>tone(f,i*.14,.4,'sine',.16))}else{[440,554].forEach((f,i)=>tone(f,i*.2,.5,'sine',.14))}}
+};
+
+/* ========== 朗讀 ========== */
+const SY=window.speechSynthesis;let VO=[];let spk=0;
+function loadVoices(){
+ if(!SY)return;const all=SY.getVoices();
+ const tw=v=>/zh[-_]TW/i.test(v.lang);
+ VO=all.filter(tw).concat(all.filter(v=>/^zh/i.test(v.lang)&&!tw(v)));
+ const pref=VO.filter(tw).length?VO.filter(tw):VO;
+ if(!V.male||!VO.some(v=>v.name===V.male)){const m=pref.find(isM);V.male=(m||pref[0]||{}).name||''}
+ if(!V.female||!VO.some(v=>v.name===V.female)){const f=pref.find(v=>!isM(v));V.female=(f||pref[0]||{}).name||''}
+ fillVoiceSel();
+}
+function voiceOf(g){const n=g==='m'?V.male:V.female;return VO.find(v=>v.name===n)||null}
+function stopSpeech(){spk++;if(SY)SY.cancel();document.querySelectorAll('.lines li.now').forEach(l=>l.classList.remove('now'))}
+function speak(lines,onLine,onEnd){
+ stopSpeech();if(!SY){onEnd&&onEnd();return}
+ const id=spk;let i=0;
+ const next=()=>{
+  if(id!==spk)return;if(i>=lines.length){onLine&&onLine(-1);onEnd&&onEnd();return}
+  const L=lines[i],u=new SpeechSynthesisUtterance(plain(L.t));
+  const v=voiceOf(L.g);if(v)u.voice=v;u.lang='zh-TW';
+  const real=L.g==='m'&&isM(v)&&V.male!==V.female;
+  u.pitch=L.g==='m'?(real?.9:V.mp):V.fp;u.rate=V.rate*(L.g==='m'?.92:1.04);
+  onLine&&onLine(i);
+  u.onend=()=>{if(id!==spk)return;const nx=lines[i+1];i++;setTimeout(next,nx?(nx.g+nx.who===L.g+L.who?400:V.gap*1000):0)};
+  u.onerror=u.onend;SY.speak(u);
+ };
+ next();
+}
+if(SY){loadVoices();SY.onvoiceschanged=loadVoices}
+
+/* ========== 計時燈 ========== */
+const T={iv:0,el:null,left:0,total:0,pause:false,end:null};
+function stopLamp(){clearInterval(T.iv);T.iv=0;if(T.el)T.el.classList.remove('blink','fast');T.el=null}
+function startLamp(el,secs,onEnd){
+ stopLamp();if(!el)return;
+ const lab=el.parentNode.querySelector('.lt');
+ if(!S.timer){el.classList.add('off');el.setAttribute('aria-label','計時已關閉');if(lab)lab.textContent='不計時';return}
+ Object.assign(T,{el,left:secs,total:secs,pause:false,end:onEnd});
+ el.classList.add('blink');el.onclick=()=>{if(!T.el||T.el!==el)return;T.pause=!T.pause;el.classList.toggle('paused',T.pause);if(lab)lab.textContent=T.pause?'已暫停':'計時中'};
+ if(lab)lab.textContent='計時中';paint();
+ T.iv=setInterval(()=>{if(T.pause)return;T.left-=.25;paint();if(T.left<=0){const f=T.end;el.classList.remove('blink','fast');el.style.background='#E8673C';el.style.boxShadow='none';if(lab)lab.textContent='時間到';clearInterval(T.iv);T.iv=0;T.el=null;f&&f()}},250);
+}
+function paint(){const r=T.left/T.total,el=T.el;if(!el)return;let c='#3FAE6A',g='63,174,106';if(r<=.2){c='#E8673C';g='232,103,60'}else if(r<=.5){c='#F2C14E';g='242,193,78'}el.style.background=c;el.style.boxShadow='0 0 14px 3px rgba('+g+',.45)';el.classList.toggle('fast',r<=.2)}
+
+/* ========== 共用：題目 ========== */
+function shuf(n){const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function lampHTML(){return '<span class="lampw"><span class="lt">計時中</span><button class="lamp" aria-label="倒數計時燈，點一下暫停或繼續"></button></span>'}
+function speechBox(p,line){
+ return '<div class="speech hidetxt"><div class="who">'+face(p)+'<div><b>'+PEOPLE[p].name+'</b><small>'+PEOPLE[p].sub+'</small></div></div><p class="say">'+mk(line)+'</p><p class="hidenote">文字先藏起來，請先聽。</p><div class="abtn" style="margin-top:8px"><button class="play">▶ 聽</button><button class="show">顯示文字</button></div></div>';
+}
+function bindAudio(box,getLines,hl){
+ const p=box.querySelector('.play'),s=box.querySelector('.show');
+ p.onclick=()=>{ac();speak(getLines(),hl)};
+ s.onclick=()=>{const h=box.classList.toggle('hidetxt');s.textContent=h?'顯示文字':'隱藏文字'};
+}
+function askQ(q,mount,mul,done){
+ stopSpeech();
+ const ord=shuf(q.o.length);let wrong=0,timed=false,fin=false;
+ mount.innerHTML='<div class="qbox"><div class="qtop"><span class="qn">'+(q.n||'')+'</span>'+lampHTML()+'</div>'+(q.line?speechBox(q.who,q.line):'')+
+  '<p class="qtext t" style="letter-spacing:.04em">'+mk(q.q)+'</p><div class="opts">'+ord.map((k,j)=>'<button class="opt" data-k="'+k+'"><b>'+'ABCD'[j]+'</b><span>'+esc(q.o[k])+'</span></button>').join('')+
+  '</div><div class="fb" aria-live="polite"></div><div class="after"></div></div>';
+ const fb=mount.querySelector('.fb'),after=mount.querySelector('.after');
+ if(q.line){const sp=mount.querySelector('.speech');bindAudio(sp,()=>[{t:q.line,g:PEOPLE[q.who].g,who:q.who}])}
+ startLamp(mount.querySelector('.lamp'),Math.round(S.sec*mul),()=>{if(fin)return;timed=true;fb.innerHTML='<span class="tip">時間到了，沒關係！看看提示，再選一次。<br>提示：'+esc(q.hint)+'</span>'});
+ const btns=[...mount.querySelectorAll('.opt')];
+ const end=(p)=>{fin=true;stopLamp();btns.forEach(b=>b.disabled=true);
+  after.innerHTML='<button class="go ink">'+(q.last?'完成這一關':'下一題')+' →</button>';
+  after.firstChild.onclick=()=>done(p,wrong>0||timed);after.firstChild.focus({preventScroll:true})};
+ btns.forEach(b=>b.onclick=()=>{
+  if(fin)return;const k=+b.dataset.k;
+  if(k===q.a){b.classList.add('right');let p=Math.max(1,3-wrong-(timed?1:0));SFX.ok();
+   fb.innerHTML='<span class="good">答對了！ +'+p+' 分</span>'+(q.why?'<span class="why">'+esc(q.why)+'</span>':'');end(p)}
+  else{wrong++;b.classList.add('wrong');b.disabled=true;const w=q.w&&q.w[k]?esc(q.w[k]):'';
+   if(wrong>=3){btns.find(x=>+x.dataset.k===q.a).classList.add('right');fb.innerHTML='<span class="tip">正確答案是「'+esc(q.o[q.a])+'」。'+(w?'<br>你選的：'+w:'')+'</span>'+(q.why?'<span class="why">'+esc(q.why)+'</span>':'');end(0)}
+   else fb.innerHTML='<span class="tip">'+(w?w+'<br>':'')+(wrong===1?'提示：':'再想想看：')+esc(q.hint)+'</span>'}
+ });
+}
+function runQuiz(lv,qs,box,mul){
+ let i=0,pts=0;S.miss[lv]=[];S.start[lv]=Date.now();
+ const step=()=>{
+  if(i>=qs.length){finish(lv,pts,box);return}
+  const q=Object.assign({},qs[i],{n:'第 '+(i+1)+' / '+qs.length+' 題',last:i===qs.length-1});
+  askQ(q,box,mul,(p,m)=>{pts+=p;if(m)S.miss[lv].push(q.tag);i++;step();box.scrollIntoView({behavior:'smooth',block:'start'})});
+ };
+ step();
+}
+const ENC={
+ 3:['太厲害了！光看你答題，隊長就放心了。','漂亮！你所做的每一題都又快又準。','完美！這樣一來，夜市一定乾乾淨淨。'],
+ 2:['不錯喔！再用心一點，下一關一定更好。','很好！有幾題差一點點，再聽一次就沒問題。'],
+ 1:['別灰心！光是願意挑戰，就已經很棒了。','慢慢來，多練習幾次，你一定做得到。']
+};
+function starsOf(p,m){const r=p/m;return r>=.85?3:r>=.6?2:1}
+function starHTML(n){return '<span class="stars">'+'★'.repeat(n)+'<span class="no">'+'★'.repeat(3-n)+'</span></span>'}
+function finish(lv,pts,box){
+ stopLamp();const sc=Math.round(pts/RAW[lv]*20);S.score[lv]=sc;S.time[lv]=Math.round((Date.now()-(S.start[lv]||Date.now()))/1000);
+ const st=starsOf(sc,20),msg=ENC[st][Math.floor(Math.random()*ENC[st].length)];
+ box.innerHTML='<div class="result"><div class="t" style="font-size:28px">'+LV[lv].n+'・'+LV[lv].t+'<br>完成！</div><div class="big">'+sc+' <small style="font-size:24px;color:#777">/ 20</small></div>'+starHTML(st)+
+  '<p class="msg">'+(S.name?esc(S.name)+'，':'')+msg+'</p><div class="btns"><button class="go ghost" data-re="'+lv+'">再玩一次</button><button class="go" data-go="'+(lv+1)+'">'+(lv===5?'看成績單，交給老師':'下一關')+' →</button></div></div>';
+ box.querySelector('[data-re]').onclick=()=>show(lv);
+ SFX.cele(st);renderToc();box.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* ========== 各關 ========== */
+function initL1(){
+ const a=$('#l1audio');a.className='audio hidetxt';
+ a.innerHTML='<div class="abtn"><button class="play">▶ 聽收攤廣播</button><button class="show">顯示文字</button></div><p class="hidenote">文字先藏起來。可以聽兩次，再按「顯示文字」核對。</p><ul class="lines">'+
+  L1LINES.map(l=>'<li class="'+l[1]+'"><b>'+face(l[0])+PEOPLE[l[0]].name+'</b><span>'+mk(l[2])+'</span></li>').join('')+'</ul>';
+ const lis=a.querySelectorAll('li');
+ bindAudio(a,()=>L1LINES.map(l=>({t:l[2],g:l[1],who:l[0]})),i=>{lis.forEach((l,j)=>l.classList.toggle('now',j===i))});
+ $('#l1q').innerHTML='<div style="text-align:center;margin:18px 0"><button class="go" id="l1go">聽完了，開始作答</button></div>';
+ $('#l1go').onclick=()=>{stopSpeech();runQuiz(1,Q1,$('#l1q'),1.3)};
+}
+let L2={got:[],pts:0};
+function initL2(){
+ L2={got:[],pts:0};S.miss[2]=[];S.start[2]=Date.now();
+ $('#deskArt').innerHTML=ART.street;
+ $('#objs').innerHTML=OBJ.map((o,i)=>'<button data-o="'+i+'">'+o.k+'</button>').join('');
+ $('#l2q').innerHTML='<p class="note" style="text-align:center">點上面的按鈕，或點街上的東西都可以。</p>';
+ $('#objs').querySelectorAll('button').forEach(b=>b.onclick=()=>openObj(+b.dataset.o));
+ $('#deskArt').querySelectorAll('.obj').forEach(g=>{g.onclick=()=>openObj(+g.dataset.i);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openObj(+g.dataset.i)}}});
+}
+function openObj(i){
+ if(L2.got.indexOf(i)>=0){$('#l2q').innerHTML='<div class="clue"><b>'+OBJ[i].k+'</b>：'+mk(OBJ[i].full)+'</div>';return}
+ const o=OBJ[i],box=$('#l2q');
+ const q={n:o.k+'（還有 '+(6-L2.got.length)+' 樣）',q:o.txt,o:o.o,a:0,w:o.w,hint:o.hint,why:'',tag:o.tag,last:L2.got.length===5};
+ askQ(q,box,1,(p,m)=>{
+  L2.pts+=p;if(m)S.miss[2].push(o.tag);L2.got.push(i);
+  document.querySelector('#deskArt .obj[data-i="'+i+'"]').classList.add('got');
+  document.querySelector('#objs [data-o="'+i+'"]').classList.add('got');
+  if(L2.got.length===6){
+   box.innerHTML='<div class="clue"><b class="t" style="font-size:22px">分類完成！</b><br>'+OBJ.map(x=>x.k+'<span class="bins">'+x.bin+'</span>').join('　')+'<br>'+mk('台灣的家庭垃圾分成三類：資源垃圾、{{廚餘}}、一般垃圾。夜市和公共場所，幾乎都有資源回收桶。')+'<br><b>回收站裡，好像有東西在說話……</b></div><div id="l2r"></div>';
+   finish(2,L2.pts,$('#l2r'));
+  }else{
+   box.innerHTML='<div class="clue"><b>'+o.k+'</b>：'+mk(o.full)+'</div><p class="note" style="text-align:center">再點下一個線索吧！</p>';
+  }
+ });
+ box.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function initL3(){
+ $('#l3q').innerHTML='<div class="roles" style="margin:12px 0">'+['boss','ayi'].map(k=>'<div class="role"><div class="who">'+face(k)+'<div><b>'+PEOPLE[k].name+'</b><small>'+PEOPLE[k].sub+'</small></div></div></div>').join('')+'</div><div style="text-align:center;margin:18px 0"><button class="go" id="l3go">開始談判</button></div>';
+ $('#l3go').onclick=()=>runQuiz(3,Q3,$('#l3q'),1.4);
+}
+function initL4(){
+ $('#letters').innerHTML=LET.map((l,i)=>'<article class="letter hidetxt" data-l="'+i+'"><div class="pix">'+spr(l.sp)+'</div><div class="from">'+l.from+'</div><h3 class="t">〈'+l.h+'〉</h3><div class="abtn"><button class="play">▶ 聽</button><button class="show">顯示文字</button></div><p class="hidenote">先聽，再看文字。</p><p class="say">'+mk(l.txt)+'</p></article>').join('');
+ $('#letters').querySelectorAll('.letter').forEach(el=>{const l=LET[+el.dataset.l];bindAudio(el,()=>[{t:l.txt,g:l.g,who:l.from}])});
+ $('#l4q').innerHTML='<div style="text-align:center;margin:18px 0"><button class="go" id="l4go">讀完了，開始作答</button></div>';
+ $('#l4go').onclick=()=>{stopSpeech();runQuiz(4,Q4,$('#l4q'),1.2)};
+}
+let L5={i:0,pts:0};
+function initL5(){L5={i:0,pts:0};S.miss[5]=[];S.oral=['',''];S.start[5]=Date.now();oralQ()}
+function oralQ(){
+ const i=L5.i,O=ORAL[i],box=$('#l5q');let phase=1;
+ box.innerHTML='<div class="qbox"><div class="qtop"><span class="qn">口說 '+(i+1)+' / 2・'+O.t+'</span>'+lampHTML()+'</div><p class="qtext t">'+O.q+'</p>'+
+  '<div class="need"><div><b>生詞</b><small>五選三，每個 2 分</small>'+O.voc.map(v=>'<span class="chip2" data-v="'+v+'">'+mk('{{'+v+'}}')+'</span>').join('')+'</div>'+
+  '<div><b>語法</b><small>五選二，每個 2 分</small>'+O.gram.map((g,j)=>'<span class="chip2" data-g="'+j+'">'+g[0]+'</span>').join('')+'</div></div>'+
+  '<div class="ph1"><p class="note">準備時間最多 2 分鐘，先想一想要說什麼。準備好了就按下面的按鈕。</p><div style="text-align:center"><button class="go" id="oReady">我準備好了，開始說</button></div></div>'+
+  '<div class="ph2" hidden><div class="howto"><b>怎麼用語音輸入？</b>手機、平板：點下面的框，按鍵盤上的麥克風。Mac：先點下面的框，再按鍵盤上的麥克風鍵（F5），或按兩下 Fn（地球）鍵；也可以從選單列選「編輯 → 開始聽寫」。Windows：按 Windows 鍵＋H。</div>'+
+  '<textarea id="oText" rows="5" placeholder="點這裡，用語音輸入說出你的答案（大約 1 分鐘）" aria-label="口說答案"></textarea>'+
+  '<div style="text-align:center;margin-top:10px"><button class="go ink" id="oDone">完成這一題</button></div></div>'+
+  '<div class="fb" aria-live="polite"></div><div class="after"></div></div>';
+ const lamp=box.querySelector('.lamp'),fb=box.querySelector('.fb'),ta=$('#oText'),lab=box.querySelector('.lt');
+ const check=t=>{const x=t.replace(/\s/g,'').replace(/污/g,'汙');return {vu:O.voc.filter(v=>x.indexOf(v)>=0),gu:O.gram.map((g,j)=>g[1].test(x)?j:-1).filter(j=>j>=0)}};
+ const mark=()=>{const r=check(ta.value);box.querySelectorAll('[data-v]').forEach(c=>c.classList.toggle('on',r.vu.indexOf(c.dataset.v)>=0));box.querySelectorAll('[data-g]').forEach(c=>c.classList.toggle('on',r.gu.indexOf(+c.dataset.g)>=0))};
+ const speakNow=()=>{if(phase===2)return;phase=2;box.querySelector('.ph1').hidden=true;box.querySelector('.ph2').hidden=false;ta.focus();
+  startLamp(lamp,60,()=>{fb.innerHTML='<span class="tip">時間到了！把這句話說完，就可以按「完成這一題」。</span>'});if(lab&&S.timer)lab.textContent='說話時間'};
+ startLamp(lamp,120,()=>{fb.innerHTML='<span class="tip">準備時間到了，開始說吧！</span>';speakNow()});if(lab&&S.timer)lab.textContent='準備時間';
+ $('#oReady').onclick=speakNow;ta.oninput=mark;
+ $('#oDone').onclick=()=>{
+  const t=ta.value.trim();if(!t){fb.innerHTML='<span class="tip">還沒有內容喔！點文字框，用語音輸入說一說。</span>';return}
+  stopLamp();ta.readOnly=true;$('#oDone').disabled=true;mark();
+  const r=check(t),pv=Math.min(3,r.vu.length)*2,pg=Math.min(2,r.gu.length)*2,p=pv+pg;L5.pts+=p;S.oral[i]=t;
+  if(r.vu.length<3)S.miss[5].push('生詞：'+O.voc.filter(v=>r.vu.indexOf(v)<0).join('、'));
+  if(r.gu.length<2)S.miss[5].push('語法：'+O.gram.filter((g,j)=>r.gu.indexOf(j)<0).map(g=>g[0]).join('、'));
+  if(p>=7)SFX.ok();
+  fb.innerHTML='<span class="good">這一題 '+p+' / 10 分</span><span class="why">生詞用了 '+r.vu.length+' 個'+(r.vu.length?'（'+r.vu.join('、')+'）':'')+'：'+pv+' 分。語法用了 '+r.gu.length+' 個'+(r.gu.length?'（'+r.gu.map(j=>O.gram[j][0]).join('、')+'）':'')+'：'+pg+' 分。<br>自動計分只看有沒有用到，老師還會看你說的內容。</span>';
+  const af=box.querySelector('.after');
+  if(i===0){af.innerHTML='<button class="go ink">下一題 →</button>';af.firstChild.onclick=()=>{L5.i=1;oralQ();$('#l5q').scrollIntoView({behavior:'smooth',block:'start'})}}
+  else{af.innerHTML='<button class="go ink">完成這一關 →</button>';af.firstChild.onclick=()=>finish(5,L5.pts,af)}
+ };
+}
+function sendText(){
+ const ks=[1,2,3,4,5],tot=ks.reduce((a,k)=>a+(S.score[k]||0),0);
+ return '課別：'+SEND.lesson+'\n姓名：'+S.name+'\n'+ks.map(k=>'第'+k+'關（'+LV[k].sk+'）：'+(S.score[k]==null?'未完成':S.score[k]+' / 20')).join('\n')+'\n總分：'+tot+' / 100\n\n口說第1題：'+(S.oral[0]||'（未完成）')+'\n口說第2題：'+(S.oral[1]||'（未完成）');
+}
+function sendURL(){
+ const ks=[1,2,3,4,5],tot=ks.reduce((a,k)=>a+(S.score[k]||0),0),n=S.name||'';
+ if(SEND.form){
+  const I=SEND.ids;let o1=S.oral[0]||'',o2=S.oral[1]||'';
+  const build=()=>SEND.form+[[I.name,n],[I.lesson,SEND.lesson],[I.l1,S.score[1]],[I.l2,S.score[2]],[I.l3,S.score[3]],[I.l4,S.score[4]],[I.l5,S.score[5]],[I.total,tot],[I.o1,o1],[I.o2,o2]]
+   .map(x=>'&entry.'+x[0]+'='+encodeURIComponent(x[1]==null?'':x[1])).join('');
+  let u=build();while(u.length>1900&&(o1.length>20||o2.length>20)){if(o1.length>=o2.length)o1=o1.slice(0,-20)+'…';else o2=o2.slice(0,-20)+'…';u=build()}
+  return u;
+ }
+ return '';
+}
+function initReport(){
+ const ks=[1,2,3,4,5],tot=ks.reduce((a,k)=>a+(S.score[k]||0),0),st=starsOf(tot,100);
+ const voc=new Set(),gr=new Set(),sk=new Set();
+ Object.keys(S.miss).forEach(k=>(S.miss[k]||[]).forEach(t=>{(/^生詞/.test(t)?voc:/^語法/.test(t)?gr:sk).add(/^語法|^生詞/.test(t)?t.replace(/^[^：]+：/,''):t)}));
+ const good=ks.filter(k=>S.score[k]!=null&&S.score[k]>=16).map(k=>LV[k].sk);
+ const todo=ks.filter(k=>S.score[k]==null).map(k=>LV[k].n+'・'+LV[k].t);
+ const now=new Date(),d=now.getFullYear()+'/'+(now.getMonth()+1)+'/'+now.getDate()+' '+String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+ const canSend=!!SEND.form;
+ $('#report').innerHTML='<div class="sheet" style="max-width:820px"><div class="name" style="margin:0 0 8px"><span>名字</span><input id="nameR" value="'+esc(S.name)+'" placeholder="輸入你的名字"></div>'+
+ '<table><thead><tr><th>關卡</th><th class="sk">練習重點</th><th class="n">分數</th><th class="n">時間</th></tr></thead><tbody>'+
+ ks.map(k=>'<tr><td>'+LV[k].n+' '+LV[k].t+'</td><td class="sk">'+LV[k].sk+'</td><td class="n">'+(S.score[k]==null?'未完成':S.score[k]+' / 20')+'</td><td class="n">'+(S.time[k]==null?'—':S.time[k]<60?'不到 1 分':Math.round(S.time[k]/60)+' 分')+'</td></tr>').join('')+
+ '<tr><td colspan="2"><b>總分</b></td><td class="n"><b>'+tot+' / 100</b></td><td class="n">'+starHTML(st).replace('class="stars"','class="stars" style="font-size:22px"')+'</td></tr></tbody></table>'+
+ '<h3 class="t">隊長的話</h3><p style="line-height:2">'+(st===3?'天亮了，夜市乾乾淨淨！你是正式的回收小隊隊員了。':st===2?'夜市乾淨多了！再複習下面的重點，下次一定更好。':'辛苦了！別灰心，光是願意挑戰就很棒了。把下面的重點再複習一次，你一定會進步。')+'</p>'+
+ '<h3 class="t">表現好的地方</h3><ul>'+(good.length?good.map(x=>'<li>'+x+'很好</li>').join(''):'<li>每一關都有完成的勇氣！</li>')+'</ul>'+
+ '<h3 class="t">可以再複習</h3><ul>'+(voc.size?'<li>生詞：'+[...voc].map(esc).join('、')+'</li>':'')+(gr.size?'<li>語法：'+[...gr].map(esc).join('、')+'</li>':'')+[...sk].map(x=>'<li>'+esc(x)+'</li>').join('')+(!voc.size&&!gr.size&&!sk.size?'<li>沒有特別需要複習的地方，太棒了！</li>':'')+(todo.length?'<li>還沒完成：'+todo.join('、')+'</li>':'')+'</ul>'+
+ '<h3 class="t">我的口說</h3>'+[0,1].map(i=>'<div class="oralout"><b>'+ORAL[i].t+'</b><p>'+(S.oral[i]?esc(S.oral[i]):'（未完成）')+'</p></div>').join('')+
+ '<p class="note">完成時間：'+d+'</p>'+
+ '<div class="sendbox">'+(canSend?'<a class="go" id="sendBtn" href="#" target="_blank" rel="noopener">交給老師</a>':'')+'<button class="go ghost" id="copyBtn">複製成績</button></div>'+
+ '<p class="note" id="sendNote">'+(SEND.form?'按「交給老師」會打開一份已經填好的表單，請按「提交」。':'請按「複製成績」，再用 LINE 傳給老師。')+'</p>'+
+ '<textarea id="copyArea" rows="6" hidden aria-label="成績文字"></textarea>'+
+ '<div class="btns" style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap"><button class="go ink" data-go="7">下一關：夜市自治會議 →</button><button class="go ghost" id="restart">全部重新開始</button></div></div>';
+ const sb=$('#sendBtn'),note=$('#sendNote');
+ const upd=()=>{if(sb)sb.href=sendURL()||'#'};upd();
+ $('#nameR').oninput=e=>{S.name=e.target.value.trim();$('#nameIn').value=S.name;upd();saveS()};
+ if(sb)sb.onclick=e=>{if(!S.name){e.preventDefault();note.innerHTML='<b style="color:var(--red)">請先在上面填你的名字，再按「交給老師」。</b>';$('#nameR').focus();return}upd();SFX.ok();S.sent=true;renderToc();note.innerHTML='<b style="color:var(--ok)">已打開表單 ✓ 請在表單裡按「提交」，成績才會送到老師那裡。</b>'};
+ $('#copyBtn').onclick=()=>{if(!S.name){note.innerHTML='<b style="color:var(--red)">請先在上面填你的名字，再按「複製成績」。</b>';$('#nameR').focus();return}const t=sendText(),ca=$('#copyArea');
+  const fall=()=>{ca.hidden=false;ca.value=t;ca.focus();ca.select();note.textContent='請把下面的文字全選、複製，再用 LINE 傳給老師。';if(!SEND.form){S.sent=true;renderToc()}};
+  try{navigator.clipboard.writeText(t).then(()=>{note.innerHTML='<b style="color:var(--ok)">已複製 ✓ 打開 LINE，貼給老師就完成了。</b>';if(!SEND.form){S.sent=true;renderToc()}},fall)}catch(err){fall()}};
+ $('#restart').onclick=()=>ask('全部重新開始？','所有關卡的分數和口說內容都會清除（分組計分板不會清除）。',()=>{S.score={};S.miss={};S.time={};S.oral=['',''];S.sent=false;show(0)});
+ if(tot>0)SFX.cele(st);
+}
+function initL6(){
+ $('#shopArt').innerHTML=ART.meet;
+ const box=$('#l6');
+ box.innerHTML='<h3 class="t" style="font-size:26px;margin:20px 0 8px">一、選角色（每組 3–4 人，人少可以不要清潔隊員）</h3><div class="roles">'+ROLES.map(r=>'<div class="role"><h3 class="t">'+r[0]+'</h3><small style="color:var(--mute)">'+r[1]+'</small><p>'+mk(r[2])+'</p><ol>'+r[3].map(x=>'<li>'+x+'</li>').join('')+'</ol></div>').join('')+'</div>'+
+ '<h3 class="t" style="font-size:26px;margin:22px 0 8px">二、準備 10 分鐘，演出 3 分鐘</h3><div class="prep"><span class="lampw"><span class="lt">準備時間</span><button class="lamp off" aria-label="準備時間計時燈"></button></span><button class="go ink" id="prepGo">開始準備（10 分鐘）</button><span class="note">老師用上面的計分板幫各組加分。這一關不用交給老師。</span></div>'+
+ '<h3 class="t" style="font-size:26px;margin:22px 0 8px">三、演出時，試著用這些句型</h3><div class="checks">'+GRAM.map(g=>'<div class="hint2"><b>'+g[0]+'</b><small>'+g[1]+'</small></div>').join('')+'</div>'+
+ '<div style="text-align:center;margin:18px 0"><button class="go" id="caseClosed">會議結束，任務完成！</button></div><div id="l6r"></div>';
+ $('#prepGo').onclick=()=>{const l=box.querySelector('.prep .lamp');l.classList.remove('off');const keep=S.timer;S.timer=true;startLamp(l,600,()=>{SFX.cele(2)});S.timer=keep};
+ $('#caseClosed').onclick=()=>{stopLamp();const ranks=G.list.slice(0,G.n).map((g,i)=>Object.assign({i},g)).sort((a,b)=>b.s-a.s);
+  $('#l6r').innerHTML='<div class="result"><div class="t" style="font-size:30px">天亮了！夜市回收任務完成</div><p class="msg">資源回收不分你我他。謝謝每一位隊員的辦法！</p><div class="rank" style="text-align:left;max-width:420px;margin:0 auto"><h3 class="t" style="font-size:22px;margin:0">各組排名</h3><ol>'+ranks.map(r=>'<li><span style="color:'+GC[r.i]+';font-weight:700">'+esc(r.name)+'</span>　'+r.s+' 分</li>').join('')+'</ol></div></div>';
+  SFX.cele(3);$('#l6r').scrollIntoView({behavior:'smooth',block:'start'})};
+}
+
+/* ========== 導覽 ========== */
+let cur=0;
+const INIT={1:initL1,2:initL2,3:initL3,4:initL4,5:initL5,6:initReport,7:initL6};
+function show(n){
+ n=Math.max(0,Math.min(7,n));stopSpeech();stopLamp();closeV();cur=n;
+ document.querySelectorAll('main section').forEach(s=>s.hidden=+s.dataset.lv!==n);saveS();
+ if(INIT[n])INIT[n]();renderToc();window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderToc(){
+ saveS();
+ $('#toc').innerHTML=LV.map((l,i)=>'<button data-go="'+i+'" aria-current="'+(i===cur)+'" class="'+(S.score[i]!=null||(i===6&&S.sent)?'done':'')+'"><b>'+(i>=1&&i<=5?i:i===7?6:'')+'</b>'+l.t+'</button>').join('');
+}
+$('#contents').innerHTML=[1,2,3,4,5,7].map(k=>'<button data-go="'+k+'"><b>'+(k===7?6:k)+'</b>'+LV[k].t+'<br><small>'+LV[k].sk+'・'+LV[k].min+' 分鐘</small></button>').join('');
+$('#coverArt').innerHTML=ART.cover;
+function pc(k,tag){const P=PEOPLE[k];return '<div class="pc'+(tag?' miss':'')+'">'+(tag?'<span class="tag">'+tag+'</span>':'')+face(k)+'<div><b>'+P.name+'</b><small>'+P.sub+'</small></div></div>'}
+$('#coverCast').innerHTML='<div class="polar">'+face('cap')+'<b class="t">阿光隊長</b><small>回收小隊隊長</small><span class="tag" style="position:static;display:inline-block;margin-top:4px;background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:0 8px;border-radius:4px">帶隊</span></div><div style="display:flex;flex-direction:column;gap:12px;justify-content:center"><div class="t" style="font-size:22px">任務人物</div>'+pc('jing')+pc('boss')+pc('ayi')+'</div>';
+$('#l1cast').innerHTML=pc('cap')+pc('jing');
+document.addEventListener('click',e=>{
+ const g=e.target.closest('[data-go]');if(g){ac();if(cur===0){S.name=$('#nameIn').value.trim()}show(+g.dataset.go);return}
+ const w=e.target.closest('.w');if(w){openV(w.dataset.w)}
+});
+$('#nameIn').oninput=e=>{S.name=e.target.value.trim();saveS()};
+
+/* ========== 生詞卡 ========== */
+let vw='';
+function openV(w){const d=VOC[w]||['',''];vw=w;$('#vw').textContent=w;$('#vp').textContent=d[0];$('#ve').textContent=d[1];$('#vpop').classList.add('on');sayWord()}
+function sayWord(){ac();speak([{t:vw,g:'f',who:'v'}])}
+function closeV(){$('#vpop').classList.remove('on')}
+$('#vSay').onclick=sayWord;$('#vClose').onclick=closeV;
+
+/* ========== 計分板 ========== */
+function renderSB(){
+ saveS();
+ const L=G.list.slice(0,G.n);
+ $('#chips').innerHTML=L.map((g,i)=>'<span class="chip" style="border-color:'+GC[i]+'">'+esc(g.name)+' '+g.s+'</span>').join('');
+ $('#cards').innerHTML=L.map((g,i)=>'<div class="gcard"><i style="background:'+GC[i]+'"></i><button class="gname" data-n="'+i+'" title="點一下改名">'+esc(g.name)+'</button><span class="gscore" id="gs'+i+'">'+g.s+'</span><div class="gbtns"><button data-a="1" data-i="'+i+'">＋1</button><button data-a="3" data-i="'+i+'">＋3</button><button data-a="-1" data-i="'+i+'">－1</button></div></div>').join('');
+ $('#gCount').textContent=G.n;
+}
+$('#cards').addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');
+ if(b){const i=+b.dataset.i,a=+b.dataset.a;G.list[i].s=Math.max(-99,G.list[i].s+a);renderSB();const s=$('#gs'+i);s.classList.remove('pop');void s.offsetWidth;s.classList.add('pop');if(a>0)SFX.bump();return}
+ const n=e.target.closest('.gname');
+ if(n&&!n.querySelector('input')){const i=+n.dataset.n;n.innerHTML='<input value="'+esc(G.list[i].name)+'" maxlength="10" aria-label="組名">';const inp=n.firstChild;inp.focus();inp.select();
+  const save=()=>{G.list[i].name=inp.value.trim()||G.list[i].name;renderSB()};inp.onblur=save;inp.onkeydown=ev=>{if(ev.key==='Enter')inp.blur()}}
+});
+$('#sbTog').onclick=()=>{const o=$('#sb').classList.toggle('open');$('#sbTog').textContent=o?'▲ 收起計分板':'▼ 分組計分板';$('#sbTog').setAttribute('aria-expanded',o)};
+$('#gMinus').onclick=()=>{if(G.n>2){G.n--;renderSB()}};
+$('#gPlus').onclick=()=>{if(G.n<6){G.n++;renderSB()}};
+$('#gReset').onclick=()=>ask('確定要把各組分數歸零嗎？','各組的分數會全部變成 0。',()=>{G.list.forEach(g=>g.s=0);renderSB()});
+
+/* ========== 對話框 ========== */
+let askCb=null;
+function ask(t,p,cb){$('#askT').textContent=t;$('#askP').textContent=p;askCb=cb;$('#askM').classList.add('on');$('#askNo').focus()}
+$('#askNo').onclick=()=>$('#askM').classList.remove('on');
+$('#askYes').onclick=()=>{$('#askM').classList.remove('on');askCb&&askCb()};
+
+/* ========== 設定 ========== */
+$('#muteBtn').onclick=()=>{S.mute=!S.mute;$('#muteBtn').textContent='音效：'+(S.mute?'關':'開');$('#muteBtn').setAttribute('aria-pressed',S.mute)};
+function renderSet(){
+ $('#secSeg').innerHTML=[20,30,45,60].map(s=>'<button data-s="'+s+'" aria-pressed="'+(S.sec===s)+'">'+s+' 秒</button>').join('');
+ $('#tOn').setAttribute('aria-pressed',S.timer);$('#tOff').setAttribute('aria-pressed',!S.timer);
+ $('#mp').value=V.mp;$('#mpV').textContent=V.mp;$('#fp').value=V.fp;$('#fpV').textContent=V.fp;$('#gap').value=V.gap;$('#gapV').textContent=V.gap+' 秒';$('#rate').value=V.rate;$('#rateV').textContent=V.rate;
+}
+function fillVoiceSel(){
+ const st=$('#vStat');if(st){const m=VO.find(v=>v.name===V.male);st.textContent=isM(m)&&V.male!==V.female?'已找到真人男聲：'+V.male+'。':'這台裝置沒有中文男聲，男聲角色會用「同一個聲音＋調低音高、放慢語速」來分辨。女聲會調高一點。'}
+ const o=VO.length?VO.map(v=>'<option value="'+esc(v.name)+'">'+esc(v.name)+'（'+esc(v.lang)+'）</option>').join(''):'<option value="">（這台裝置沒有中文語音）</option>';
+ $('#vMale').innerHTML=o;$('#vFemale').innerHTML=o;$('#vMale').value=V.male;$('#vFemale').value=V.female;
+}
+$('#secSeg').onclick=e=>{const b=e.target.closest('[data-s]');if(b){S.sec=+b.dataset.s;renderSet()}};
+$('#tOn').onclick=()=>{S.timer=true;renderSet()};
+$('#tOff').onclick=()=>{S.timer=false;stopLamp();document.querySelectorAll('.lamp').forEach(l=>l.classList.add('off'));renderSet()};
+$('#vMale').onchange=e=>{V.male=e.target.value;fillVoiceSel()};$('#vFemale').onchange=e=>{V.female=e.target.value;fillVoiceSel()};
+$('#mp').oninput=e=>{V.mp=+e.target.value;renderSet()};$('#fp').oninput=e=>{V.fp=+e.target.value;renderSet()};$('#gap').oninput=e=>{V.gap=+e.target.value;renderSet()};$('#rate').oninput=e=>{V.rate=+e.target.value;renderSet()};
+$('#tMale').onclick=()=>speak([{t:'我是阿光隊長，這是男聲。',g:'m',who:'a'}]);
+$('#tFemale').onclick=()=>speak([{t:'我是小靜，這是女聲。',g:'f',who:'b'}]);
+$('#setBtn').onclick=()=>{T.pause=true;if(T.el)T.el.classList.add('paused');renderSet();fillVoiceSel();$('#setM').classList.add('on')};
+$('#setClose').onclick=()=>{$('#setM').classList.remove('on');if(T.el){T.pause=false;T.el.classList.remove('paused')}};
+
+loadS();$('#nameIn').value=S.name;$('#muteBtn').textContent='音效：'+(S.mute?'關':'開');$('#muteBtn').setAttribute('aria-pressed',S.mute);renderSB();renderSet();show(0);
+}
+</script>
+</body>
+</html>
