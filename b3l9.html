@@ -248,6 +248,66 @@ h2.t{font-size:clamp(30px,5vw,46px);margin:10px 0 6px;text-wrap:balance}
  .fld{grid-template-columns:1fr}
  .sheet .sk{display:none}.sheet{padding:12px}.sheet th,.sheet td{white-space:normal}.sheet .n{white-space:nowrap}
 }
+
+/* ===== 封面：簡潔版 ===== */
+#lv0 .cover{grid-template-columns:1fr 1fr;gap:56px;margin-top:48px}
+#lv0 .cover h1{margin:14px 0 22px}
+#lv0 .case{line-height:2;margin:0 0 28px}
+#lv0 .name{margin:0}
+.cblock{margin-top:72px}
+.clab{font:400 15px "Noto Sans TC",sans-serif;letter-spacing:.2em;color:var(--mute);margin:0 0 18px;display:flex;align-items:center;gap:14px}
+.clab::after{content:"";flex:1;border-top:1px solid var(--line)}
+.crew{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.mate{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.mate svg{width:84px;height:84px;border-radius:50%}
+.mate b{font-weight:500;margin-top:4px;display:flex;align-items:center;gap:8px}
+.mate small{color:var(--mute);line-height:1.4}
+.mate .miss{background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:0 8px;border-radius:4px;line-height:1.7}
+#lv0 .contents{grid-template-columns:repeat(3,1fr);gap:16px;border:0;margin:0}
+#lv0 .contents button{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:#fff;transition:border-color .2s}
+#lv0 .contents button:hover{border-color:var(--red)}
+#lv0 .contents b{font-family:"LXGW WenKai TC",serif;font-size:26px;line-height:1.1;color:var(--red)}
+#lv0 .contents span{font-weight:500;margin-top:6px}
+#lv0 .contents small{color:var(--mute);line-height:1.5}
+/* ===== 字級加大：標題不變，說明和方塊內文字放大（投影＋手機） ===== */
+body{font-size:19px}
+.dek{font-size:21px;line-height:1.9}
+#lv0 .case{font-size:21px}
+.kick span{font-size:17px}.kick .no{font-size:17px}.kick .tm{font-size:16px}
+.qn{font-size:17px}.lampw{font-size:15px}
+.qtext{font-size:24px}
+.opt{font-size:21px;line-height:1.7;padding:12px 16px}
+.opt b{width:32px;height:32px;font-size:17px}
+.fb{font-size:20px}
+.say{font-size:21px}
+.lines li{font-size:21px}
+.hidenote{font-size:17px}
+.who b{font-size:20px}.who small{font-size:16px}
+.clue{font-size:20px}
+.letter .say{font-size:21px}.letter .from{font-size:16px}
+.role p,.role li{font-size:19px}.role h3{font-size:24px}
+.need{font-size:19px}.checks small{font-size:17px}.howto{font-size:18px}
+.chip2{font-size:18px}
+.vpop .ve{font-size:18px}
+.mate b{font-size:20px}.mate small{font-size:16px}
+.cast .pc b{font-size:21px}.cast .pc small{font-size:16px}
+#lv0 .contents span{font-size:21px}#lv0 .contents small{font-size:16px}
+.sheet{font-size:18px}
+.objs button{font-size:18px}
+#oText,#copyArea{font-size:20px}
+@media (max-width:760px){
+ #lv0 .cover{grid-template-columns:1fr;gap:32px;margin-top:28px}.cblock{margin-top:48px}
+ .crew{grid-template-columns:repeat(3,1fr);gap:10px}.mate svg{width:72px;height:72px}
+ #lv0 .contents{grid-template-columns:1fr 1fr;gap:12px}#lv0 .contents button{padding:12px 14px}
+ body{font-size:18px}
+ .dek,#lv0 .case{font-size:19px}
+ .qtext{font-size:21px}
+ .opt{font-size:19px;padding:10px 12px}
+ .fb,.say,.lines li,.letter .say,.clue{font-size:19px}
+ .role p,.role li,.need{font-size:18px}
+ #lv0 .contents span{font-size:19px}#lv0 .contents small{font-size:15px}
+ .mate b{font-size:18px}.mate small{font-size:14px}
+}
 </style>
 </head>
 <body>
@@ -277,13 +337,13 @@ h2.t{font-size:clamp(30px,5vw,46px);margin:10px 0 6px;text-wrap:balance}
   <div>
    <div class="iss">本期封面故事｜誰說得念大學才有未來？</div>
    <h1 class="t one">大考前一天，他不見了。</h1>
-   <p class="case">網球冠軍<b>家偉</b>，本來是這期雜誌的封面人物。<br>大考前一天晚上，他只留下一張便條，就不見了。<br>你是《下一站》的實習編輯：找到他，也完成這期封面故事。</p>
+   <p class="case">網球冠軍<b>家偉</b>，大考前一天晚上只留下一張便條，就不見了。<br>你是《下一站》的實習編輯：找到他，也完成這期封面故事。</p>
    <div class="name"><input id="nameIn" placeholder="輸入你的名字" aria-label="你的名字"><button class="go" data-go="1">開始辦案</button></div>
   </div>
   <div class="art" id="coverArt"></div>
  </div>
- <div class="cast" id="coverCast"></div>
- <div class="contents" id="contents"></div>
+ <div class="cblock"><h3 class="clab">本案人物</h3><div class="crew" id="coverCast"></div></div>
+ <div class="cblock"><h3 class="clab">這期的六個任務</h3><div class="contents" id="contents"></div></div>
 </section>
 
 <!-- 第一關 -->
@@ -798,10 +858,10 @@ function renderToc(){
  saveS();
  $('#toc').innerHTML=LV.map((l,i)=>'<button data-go="'+i+'" aria-current="'+(i===cur)+'" class="'+(S.score[i]!=null||(i===6&&S.sent)?'done':'')+'"><b>'+(i>=1&&i<=5?i:i===7?6:'')+'</b>'+l.t+'</button>').join('');
 }
-$('#contents').innerHTML=[1,2,3,4,5,7].map(k=>'<button data-go="'+k+'"><b>'+(k===7?6:k)+'</b>'+LV[k].t+'<br><small>'+LV[k].sk+'・'+LV[k].min+' 分鐘</small></button>').join('');
+$('#contents').innerHTML=[1,2,3,4,5,7].map(k=>'<button data-go="'+k+'"><b>'+(k===7?6:k)+'</b><span>'+LV[k].t+'</span><small>'+LV[k].sk+'</small></button>').join('');
 $('#coverArt').innerHTML=ART.cover;
 function pc(k,tag){const P=PEOPLE[k];return '<div class="pc'+(tag?' miss':'')+'">'+(tag?'<span class="tag">'+tag+'</span>':'')+face(k)+'<div><b>'+P.name+'</b><small>'+P.sub+'</small></div></div>'}
-$('#coverCast').innerHTML='<div class="polar">'+face('wei')+'<b class="t">家偉</b><small>弟弟・高三・網球冠軍</small><span class="tag" style="position:static;display:inline-block;margin-top:4px;background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:0 8px;border-radius:4px">找人！</span></div><div style="display:flex;flex-direction:column;gap:12px;justify-content:center"><div class="t" style="font-size:22px">本案人物</div>'+pc('hao')+pc('mei')+'</div>';
+$('#coverCast').innerHTML=['wei','hao','mei'].map(k=>'<div class="mate">'+face(k)+'<b>'+PEOPLE[k].name+(k==='wei'?'<span class="miss">失蹤中</span>':'')+'</b><small>'+PEOPLE[k].sub+'</small></div>').join('');
 $('#l1cast').innerHTML=pc('hao')+pc('mei')+pc('wei','失蹤中');
 document.addEventListener('click',e=>{
  const g=e.target.closest('[data-go]');if(g){ac();if(cur===0){S.name=$('#nameIn').value.trim()}show(+g.dataset.go);return}
