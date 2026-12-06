@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>即時作答・學生</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='6' width='52' height='52' rx='12' fill='%232E7D5B'/%3E%3Crect x='16' y='18' width='20' height='16' rx='3' fill='%23FFE9A8'/%3E%3Crect x='28' y='30' width='20' height='16' rx='3' fill='%23CFE8F7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<meta property="og:title" content="即時作答牆・學生作答">
+<meta property="og:description" content="掃描老師投影的 QR code，用手機回答，答案會出現在大螢幕上。">
+<meta property="og:image" content="https://saltpillar-macy.github.io/huayu-interactive/wall-og.png">
+<meta property="og:url" content="https://saltpillar-macy.github.io/huayu-interactive/answer.html">
+<meta property="og:type" content="website">
+<style>
+:root{color-scheme:light;--bg:#F6F3EC;--ink:#1E2A23;--mute:#5E6660;--line:#DAD5C8;--green:#2E7D5B;--orange:#EF8A1F;--red:#C8463D}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.9 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #2A6F97;outline-offset:2px}
+.t{font-family:"LXGW WenKai TC","Noto Sans TC",serif;font-weight:700;letter-spacing:.05em;line-height:1.35}
+header{background:#fff;border-bottom:3px solid var(--ink);padding:10px 16px;display:flex;align-items:center;gap:10px}
+header b{font-size:22px;color:var(--green);margin-right:auto}
+.me{border:1.5px solid var(--line);background:#fff;border-radius:20px;padding:0 12px;min-height:40px;font-size:15px}
+main{max-width:640px;margin:auto;padding:18px 16px 40px}
+.card{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:18px}
+.lab{font-size:15px;color:var(--mute)}
+.q{font-size:24px;margin:6px 0 14px}
+textarea,input[type=text]{width:100%;border:1.5px solid var(--ink);border-radius:12px;padding:10px 14px;font-size:20px;line-height:1.7;background:#fff}
+textarea{min-height:120px;resize:vertical}
+.cnt{text-align:right;font-size:14px;color:var(--mute)}
+.go{width:100%;min-height:56px;border:0;border-radius:28px;background:var(--green);color:#fff;font-weight:700;font-size:20px;margin-top:12px}
+.go:disabled{opacity:.4}
+.go.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;min-height:60px;padding:12px 14px;border:1.5px solid #bdb8ad;border-radius:12px;background:#fff;font-size:20px;line-height:1.6}
+.opt b{flex:none;width:32px;height:32px;border-radius:50%;background:#EFEBE1;display:grid;place-items:center;font-size:16px;margin-top:2px}
+.opt[aria-pressed=true]{border-color:var(--green);background:#E7F5EC}
+.opt[aria-pressed=true] b{background:var(--green);color:#fff}
+.done{text-align:center;padding:10px 0}
+.done .big{font-size:56px;line-height:1.2}
+.mine{background:#FFE9A8;border-radius:6px;padding:12px 14px;margin:10px 0;font-size:20px;text-align:left;box-shadow:0 3px 8px rgba(0,0,0,.1)}
+.wait{text-align:center;color:var(--mute);padding:40px 0}
+.wait .t{font-size:26px;color:var(--ink)}
+.dots::after{content:"";animation:d 1.6s steps(4) infinite}
+@keyframes d{0%{content:""}25%{content:"．"}50%{content:"．．"}75%{content:"．．．"}}
+.msg{color:var(--red);font-size:16px;margin-top:8px;min-height:1.5em}
+.tip{font-size:15px;color:var(--mute);line-height:1.7;margin-top:12px}
+footer{text-align:center;font-size:13px;color:var(--mute);margin-top:24px}
+@media (prefers-reduced-motion:reduce){.dots::after{animation:none;content:"…"}}
+</style>
+</head>
+<body>
+<header><b class="t">即時作答</b><button class="me" id="meBtn" hidden></button></header>
+<main id="main"></main>
+<footer>教材設計：Macy老師・AI 協助製作・即時作答牆・版本 2026.12</footer>
+<script>
+/* 作答牆共用：讀寫 Google 表單／試算表（沒有設定時改用本機示範模式） */
+var WALL_CFG={
+ form:'https://docs.google.com/forms/d/e/1FAIpQLSeGqTAG2dC83zn_FO5l4lAhw8xumOqWPhsJozdOS1XZ0WiT0Q/formResponse',            // https://docs.google.com/forms/d/e/…/formResponse
+ e:{s:'entry.2016509766',q:'entry.1787429008',n:'entry.2146100792',a:'entry.1484771280'}, // 場次、題號、名字、答案 的 entry 代碼
+ sheet:'134C7tmRo19QXmlqmnVEUOQwsQD4lLT6zE5qPbf-GbKo',           // 回覆試算表 ID
+ gid:'540398431'
+};
+var TEACHER='#老師';
+var WallAPI=(function(){
+ function live(){return !!(WALL_CFG.form&&WALL_CFG.sheet)}
+ // 純數字、日期樣子的文字前面加一個看不見的字，避免試算表把它變成數字後讀不到
+ function safe(v){v=String(v==null?'':v);return /^[\s\d.,\/\-:+%$]+$/.test(v)&&v.trim()?'​'+v:v}
+ function clean(v){return String(v==null?'':v).replace(/​/g,'')}
+ function parseT(v){if(typeof v==='string'){var m=v.match(/Date\(([^)]*)\)/);if(m){var p=m[1].split(',').map(Number);return new Date(p[0],p[1],p[2],p[3]||0,p[4]||0,p[5]||0).getTime()}}return 0}
+ function gviz(q){
+  var u='https://docs.google.com/spreadsheets/d/'+WALL_CFG.sheet+'/gviz/tq?tqx=out:json&gid='+WALL_CFG.gid+'&tq='+encodeURIComponent(q)+'&_='+Date.now();
+  return fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}).then(function(t){
+   var j=JSON.parse(t.slice(t.indexOf('(')+1,t.lastIndexOf(')')));
+   if(j.status==='error')throw new Error((j.errors&&j.errors[0]&&j.errors[0].detailed_message)||'讀取失敗');
+   return (j.table.rows||[]).map(function(r){return (r.c||[]).map(function(c){return c?(c.v!=null?c.v:c.f):null})});
+  });
+ }
+ // 示範模式：用瀏覽器儲存當資料庫（同一台電腦的兩個分頁可以互相看到）
+ var MK='wallMockRows';
+ function mock(){try{return JSON.parse(localStorage.getItem(MK)||'[]')}catch(e){return []}}
+ function row(r){return {t:r[0],s:clean(r[1]),q:clean(r[2]),n:clean(r[3]),a:clean(r[4])}}
+ return {
+  live:live,
+  post:function(o){
+   if(!live()){var a=mock();a.push([Date.now(),o.s,o.q,o.n,o.a]);try{localStorage.setItem(MK,JSON.stringify(a))}catch(e){}return Promise.resolve()}
+   var b=new URLSearchParams();b.append(WALL_CFG.e.s,safe(o.s));b.append(WALL_CFG.e.q,safe(o.q));b.append(WALL_CFG.e.n,safe(o.n));b.append(WALL_CFG.e.a,safe(o.a));
+   return fetch(WALL_CFG.form,{method:'POST',mode:'no-cors',body:b});
+  },
+  session:function(s){
+   if(!live())return Promise.resolve(mock().filter(function(r){return r[1]===s}).map(row));
+   return gviz("select A,B,C,D,E where B='"+s.replace(/'/g,'')+"'").then(function(rs){return rs.map(function(r){return row([parseT(r[0]),r[1],r[2],r[3],r[4]])})});
+  },
+  latestCtrl:function(){
+   if(!live()){var a=mock().filter(function(r){return r[3]===TEACHER});return Promise.resolve(a.length?row(a[a.length-1]):null)}
+   return gviz("select A,B,C,D,E where D='"+TEACHER+"' order by A desc limit 1").then(function(rs){return rs.length?row([parseT(rs[0][0]),rs[0][1],rs[0][2],rs[0][3],rs[0][4]]):null});
+  },
+  sessions:function(){
+   if(!live()){var m={};mock().forEach(function(r){if(r[3]!==TEACHER)m[r[1]]=(m[r[1]]||0)+1});return Promise.resolve(Object.keys(m).map(function(k){return {s:k,n:m[k]}}).reverse())}
+   return gviz("select B, count(A) where D<>'"+TEACHER+"' group by B").then(function(rs){return rs.map(function(r){return {s:clean(r[0]),n:r[1]}}).reverse()});
+  },
+  sheetUrl:function(){return live()?'https://docs.google.com/spreadsheets/d/'+WALL_CFG.sheet+'/edit':''}
+ };
+})();
+
+</script>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+var MAXLEN={open:80,word:12};
+var S={name:store('ansName')||'',ctrl:null,key:'',sent:store('ansSent')||{},editing:false,choice:-1,err:0};
+
+function showName(){
+ $('#meBtn').hidden=true;
+ $('#main').innerHTML='<div class="card"><div class="t q">你叫什麼名字？</div><input type="text" id="nm" maxlength="12" value="'+esc(S.name)+'" placeholder="中文名字或英文名字" autocomplete="nickname"><p class="tip">老師可以看到你的名字。大螢幕上預設不會顯示名字。</p><div class="msg" id="msg"></div><button class="go" id="nmGo">好了</button></div>';
+ var f=function(){var v=$('#nm').value.trim();if(!v){$('#msg').textContent='請先寫名字。';return}S.name=v;store('ansName',v);S.key='';render()};
+ $('#nmGo').onclick=f;$('#nm').onkeydown=function(e){if(e.key==='Enter')f()};
+}
+function render(){
+ if(!S.name)return showName();
+ $('#meBtn').hidden=false;$('#meBtn').textContent=S.name+'　✎';
+ var c=S.ctrl;
+ if(!c){$('#main').innerHTML='<div class="wait"><div class="t">'+(S.err>2?'連不上網路':'等老師出題')+'<span class="dots"></span></div><p>'+(S.err>2?'請檢查網路，或重新整理這一頁。':'老師出題以後，題目會自動出現在這裡。')+'</p></div>';return}
+ var q=c.data,id=c.s+'|'+c.q,mine=S.sent[id];
+ var head='<div class="lab">'+(c.q[0]==='T'?'臨時題':'第 '+c.q.slice(1)+' 題')+'・'+({open:'用完整的句子回答',word:'用一個詞回答',vote:'選一個'})[q.type]+'</div><div class="t q">'+esc(q.q)+'</div>';
+ if(mine!=null&&!S.editing){
+  $('#main').innerHTML='<div class="card done">'+head+'<div class="big">✓</div><div class="t" style="font-size:24px">送出了！請看大螢幕。</div><div class="mine">'+esc(mine)+'</div><button class="go ghost" id="edit">改答案</button><p class="tip">老師出下一題時，這裡會自動換題。</p></div>';
+  $('#edit').onclick=function(){S.editing=true;render()};return;
+ }
+ if(q.type==='vote'){
+  $('#main').innerHTML='<div class="card">'+head+'<div class="opts">'+q.o.map(function(o,k){return '<button class="opt" data-k="'+k+'" aria-pressed="'+(S.choice===k||(S.choice<0&&mine===o))+'"><b>'+'ABCDEF'[k]+'</b><span>'+esc(o)+'</span></button>'}).join('')+'</div><div class="msg" id="msg"></div><button class="go" id="send">送出</button></div>';
+  [].forEach.call(document.querySelectorAll('.opt'),function(b){b.onclick=function(){S.choice=+b.dataset.k;[].forEach.call(document.querySelectorAll('.opt'),function(x){x.setAttribute('aria-pressed',x===b)})}});
+  $('#send').onclick=function(){var k=S.choice;if(k<0&&mine!=null)k=q.o.indexOf(mine);if(k<0){$('#msg').textContent='請先選一個。';return}send(q.o[k])};
+  return;
+ }
+ var mx=MAXLEN[q.type]||80;
+ $('#main').innerHTML='<div class="card">'+head+(q.type==='word'?'<input type="text" id="tx" maxlength="'+mx+'" placeholder="一個詞">':'<textarea id="tx" maxlength="'+mx+'" placeholder="寫一句完整的句子"></textarea>')+'<div class="cnt"><span id="n">0</span> / '+mx+'</div><div class="msg" id="msg"></div><button class="go" id="send">送出</button><p class="tip">可以用手機鍵盤上的麥克風說，再檢查一下文字。</p></div>';
+ var tx=$('#tx');if(mine!=null)tx.value=mine;$('#n').textContent=tx.value.length;
+ tx.oninput=function(){$('#n').textContent=tx.value.length};
+ $('#send').onclick=function(){var v=tx.value.trim();if(!v){$('#msg').textContent='還沒有寫答案喔。';return}send(v)};
+}
+function send(v){
+ var c=S.ctrl,b=$('#send');b.disabled=true;b.textContent='送出中……';
+ WallAPI.post({s:c.s,q:c.q,n:S.name,a:v}).then(function(){
+  S.sent[c.s+'|'+c.q]=v;store('ansSent',S.sent);S.editing=false;S.choice=-1;render();
+ }).catch(function(){b.disabled=false;b.textContent='再送一次';$('#msg').textContent='沒有送出去，請檢查網路再試一次。'});
+}
+$('#meBtn').onclick=showName;
+
+var busy=false;
+function poll(){
+ if(busy||document.hidden)return;busy=true;
+ WallAPI.latestCtrl().then(function(r){
+  S.err=0;var c=null;
+  if(r&&(!r.t||Date.now()-r.t<6*3600*1000)){try{c={s:r.s,q:r.q,data:JSON.parse(r.a)}}catch(e){}}
+  var key=c?c.s+'|'+c.q:'';
+  if(key!==S.key){S.key=key;S.ctrl=c;S.editing=false;S.choice=-1;var a=document.activeElement;if(!(a&&a.id==='nm'))render()}
+ }).catch(function(){S.err++;if(!S.ctrl&&S.name&&S.err===3)render()}).then(function(){busy=false});
+}
+render();poll();setInterval(poll,4000);
+document.addEventListener('visibilitychange',poll);
+})();
+</script>
+</body>
+</html>
