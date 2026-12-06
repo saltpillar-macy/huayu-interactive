@@ -6,6 +6,18 @@ var WALL_CFG={
  gid:'0'
 };
 var TEACHER='#老師';
+/* 老師設定代碼：把表單和試算表的代碼包成一串字，放在網址 ?k= 或這台裝置的瀏覽器裡（公開版程式裡不放任何人的表單） */
+var WALL_CODE='';
+function wallEncode(cfg){var f=(cfg.form.match(/forms\/d\/e\/([\w-]+)/)||[])[1];var e=['s','q','n','a'].map(function(x){return (cfg.e[x]||'').replace('entry.','')});
+ return [f].concat(e).concat([cfg.sheet,cfg.gid||0]).join('.')}
+function wallDecode(k){var p=String(k).split('.');if(p.length!==7||!/^\d+$/.test(p[1]+p[2]+p[3]+p[4]+p[6]))return null;
+ return {form:'https://docs.google.com/forms/d/e/'+p[0]+'/formResponse',e:{s:'entry.'+p[1],q:'entry.'+p[2],n:'entry.'+p[3],a:'entry.'+p[4]},sheet:p[5],gid:p[6]}}
+(function(){
+ if(WALL_CFG.form){WALL_CODE=wallEncode(WALL_CFG);return}
+ var k='';try{var m=location.search.match(/[?&]k=([\w.-]+)/);if(m)k=m[1]}catch(e){}
+ if(k&&wallDecode(k)){try{localStorage.setItem('wallK',k)}catch(e){}}else{try{k=localStorage.getItem('wallK')||''}catch(e){k=''}}
+ var c=k&&wallDecode(k);if(c){WALL_CFG.form=c.form;WALL_CFG.e=c.e;WALL_CFG.sheet=c.sheet;WALL_CFG.gid=c.gid;WALL_CODE=k}
+})();
 var WallAPI=(function(){
  function live(){return !!(WALL_CFG.form&&WALL_CFG.sheet)}
  // 純數字、日期樣子的文字前面加一個看不見的字，避免試算表把它變成數字後讀不到

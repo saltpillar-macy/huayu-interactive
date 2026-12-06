@@ -177,6 +177,7 @@ button{cursor:pointer}
  <p>場次：<b id="stSess"></b><br><span class="small">每一班的答案分開存。同一班同一天重新打開，會接著用同一個場次。</span></p>
  <p><button class="tool" id="stNew">這一班要重來一次（畫面清空，舊答案保留）</button></p>
  <p class="small" id="stMode"></p>
+ <p><button class="tool" id="stSet">老師設定（連到自己的 Google 表單）</button></p>
  <div class="mrow" style="justify-content:center"><button class="go ghost" id="stRv">先看以前的答案</button><button class="go" id="stGo">開始，出第 1 題</button></div>
 </div></div>
 
@@ -189,6 +190,22 @@ button{cursor:pointer}
  <div class="fld" id="tmpOW" hidden><label for="tmpO" id="tmpOL">選項（一行一個，2–6 個）</label><textarea id="tmpO" rows="4"></textarea></div>
  <p class="small" id="tmpMsg"></p>
  <div class="mrow"><button class="go ghost" id="tmpX">取消</button><button class="go" id="tmpGo">出題</button></div>
+</div></div>
+
+ <div class="modal" id="setM" role="dialog" aria-modal="true" aria-label="老師設定"><div class="mbox wide" style="width:min(760px,100%)">
+ <h3 class="t">老師設定：連到自己的 Google 表單</h3>
+ <ol class="small" style="font-size:16px;line-height:1.9;padding-left:1.3em;color:var(--ink)">
+  <li>建立一張 Google 表單，依序放四題：<b>場次、題號、名字</b>（簡答）、<b>答案</b>（詳答）。按「發布」，作答者選「知道連結的使用者」。</li>
+  <li>表單「回覆」→「連結至試算表」。打開試算表 →「共用」→ 一般存取權改成「知道連結的任何人」（檢視者）。</li>
+  <li>表單右上角「⋮」→「取得預先填入的連結」，四題依序填 <b>S、Q、N、A</b>，按「取得連結」→「複製連結」，貼在下面第一格。</li>
+  <li>在試算表的「表單回應」分頁，複製瀏覽器的網址，貼在下面第二格。</li>
+ </ol>
+ <div class="fld"><label for="setForm">預先填入的連結</label><input id="setForm" placeholder="https://docs.google.com/forms/d/e/…/viewform?usp=pp_url&entry…"></div>
+ <div class="fld"><label for="setSheet">試算表網址</label><input id="setSheet" placeholder="https://docs.google.com/spreadsheets/d/…/edit#gid=…"></div>
+ <p class="small" id="setMsg"></p>
+ <p class="small">設定只存在這台裝置的瀏覽器裡。換一台電腦或平板，要再設定一次（或打開下面的「設定連結」）。學生掃作答牆上的 QR code 就會自動連到你的表單。</p>
+ <div class="fld" id="setLinkW" hidden><label>設定連結（請自己留著，不要公開）</label><input id="setLink" readonly></div>
+ <div class="mrow"><button class="go ghost" id="setClr">清除設定</button><button class="go ghost" id="setX">關閉</button><button class="go" id="setGo">儲存設定</button></div>
 </div></div>
 
 <div class="modal" id="askM" role="dialog" aria-modal="true"><div class="mbox"><h3 class="t" id="askT"></h3><p id="askP"></p><div class="mrow"><button class="go ghost" id="askNo">取消</button><button class="go" id="askYes">確定</button></div></div></div>
@@ -224,7 +241,7 @@ var SETS={
  ]}
 };
 var LESSON='B4L5';
-var STUDENT_URL='https://saltpillar-macy.github.io/huayu-interactive/answer.html';
+var STUDENT_URL='https://saltpillar-macy.github.io/huayu-interactive/answer.html'+(WALL_CODE?'?k='+WALL_CODE:'?demo=1');
 var TYPE={open:'開放句子',word:'一個詞',vote:'投票',order:'句子重組',scale:'同意程度'};
 var COL=['#FFE9A8','#CFE8F7','#D5EDD9','#FFD9C2','#E8DDF5'];
 var WC=['#2E7D5B','#2A6F97','#C46A12','#8A3B6E','#3D4A43','#B23A31'];
@@ -347,7 +364,7 @@ document.addEventListener('visibilitychange',poll);
 
 /* ---------- QR ---------- */
 function drawQR(){
- $('#url').textContent=STUDENT_URL.replace('https://','');
+ $('#url').textContent=STUDENT_URL.replace('https://','').replace(/\?.*/,'');
  try{var q=qrcode(0,'M');q.addData(STUDENT_URL);q.make();$('#qr').innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true})}catch(e){$('#qr').innerHTML='<p class="small">QR code 載入失敗，請把下面的網址給學生。</p>'}
 }
 
@@ -367,6 +384,19 @@ $('#qrBox').onclick=function(){this.classList.toggle('big')};
 $('#fsBtn').onclick=function(){try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen()}catch(e){}};
 $('#stGo').onclick=function(){S.started=true;saveSession();$('#startM').classList.remove('on');render();sendCtrl().then(function(){setTimeout(poll,800)});};
 $('#stRv').onclick=function(){openRv()};
+function wallBase(){return 'https://saltpillar-macy.github.io/huayu-interactive/wall-'+LESSON.toLowerCase()+'.html'}
+$('#stSet').onclick=function(){$('#setMsg').textContent='';if(WALL_CODE){$('#setLinkW').hidden=false;$('#setLink').value=wallBase()+'?k='+WALL_CODE}$('#setM').classList.add('on')};
+$('#setX').onclick=function(){$('#setM').classList.remove('on')};
+$('#setClr').onclick=function(){try{localStorage.removeItem('wallK')}catch(e){}location.href=location.pathname};
+$('#setGo').onclick=function(){
+ var f=$('#setForm').value.trim(),sh=$('#setSheet').value.trim(),id=(f.match(/forms\/d\/e\/([\w-]+)/)||[])[1],e={};
+ f.replace(/entry\.(\d+)=([^&#]*)/g,function(m,n,v){v=decodeURIComponent(v).trim().toUpperCase();e[v]=n});
+ var sid=(sh.match(/spreadsheets\/d\/([\w-]+)/)||[])[1],gid=(sh.match(/gid=(\d+)/)||[])[1]||'0';
+ if(!id||!e.S||!e.Q||!e.N||!e.A){$('#setMsg').textContent='第一格的連結不對：要用「取得預先填入的連結」，四題依序填 S、Q、N、A。';return}
+ if(!sid){$('#setMsg').textContent='第二格要貼試算表的網址。';return}
+ var k=wallEncode({form:'https://docs.google.com/forms/d/e/'+id+'/formResponse',e:{s:'entry.'+e.S,q:'entry.'+e.Q,n:'entry.'+e.N,a:'entry.'+e.A},sheet:sid,gid:gid});
+ location.href=location.pathname+'?k='+k;
+};
 $('#rvBtn').onclick=function(){openRv()};
 
 /* 預計人數 */
@@ -441,7 +471,7 @@ function loadRv(s){
 
 /* 開始畫面 */
 $('#stBook').textContent=SET.book;$('#stTitle').textContent='〈'+SET.title+'〉作答牆';
-$('#stMode').textContent=WallAPI.live()?'':'目前是示範模式：答案只存在這台電腦。請在同一台電腦另開一個分頁打開學生作答頁來試用。';
+$('#stMode').textContent=WallAPI.live()?'已經連到這位老師的 Google 表單。':'這台裝置還沒設定，目前是示範模式（答案只存在這台電腦）。第一次使用請按「老師設定」。';
 $('#expBtn').textContent=S.exp;
 /* 從簡報 PDF 的連結打開：wall.html?q=3 直接出第 3 題（今天已經開始過的班級才自動開始） */
 var DQ=0;try{var mq=location.search.match(/[?&]q=(\d+)/);if(mq)DQ=+mq[1]}catch(e){}

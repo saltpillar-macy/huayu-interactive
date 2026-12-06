@@ -65,12 +65,24 @@ footer{text-align:center;font-size:13px;color:var(--mute);margin-top:24px}
 <script>
 /* 作答牆共用：讀寫 Google 表單／試算表（沒有設定時改用本機示範模式） */
 var WALL_CFG={
- form:'https://docs.google.com/forms/d/e/1FAIpQLSeGqTAG2dC83zn_FO5l4lAhw8xumOqWPhsJozdOS1XZ0WiT0Q/formResponse',            // https://docs.google.com/forms/d/e/…/formResponse
- e:{s:'entry.2016509766',q:'entry.1787429008',n:'entry.2146100792',a:'entry.1484771280'}, // 場次、題號、名字、答案 的 entry 代碼
- sheet:'134C7tmRo19QXmlqmnVEUOQwsQD4lLT6zE5qPbf-GbKo',           // 回覆試算表 ID
- gid:'540398431'
+ form:'',            // https://docs.google.com/forms/d/e/…/formResponse
+ e:{s:'',q:'',n:'',a:''}, // 場次、題號、名字、答案 的 entry 代碼
+ sheet:'',           // 回覆試算表 ID
+ gid:'0'
 };
 var TEACHER='#老師';
+/* 老師設定代碼：把表單和試算表的代碼包成一串字，放在網址 ?k= 或這台裝置的瀏覽器裡（公開版程式裡不放任何人的表單） */
+var WALL_CODE='';
+function wallEncode(cfg){var f=(cfg.form.match(/forms\/d\/e\/([\w-]+)/)||[])[1];var e=['s','q','n','a'].map(function(x){return (cfg.e[x]||'').replace('entry.','')});
+ return [f].concat(e).concat([cfg.sheet,cfg.gid||0]).join('.')}
+function wallDecode(k){var p=String(k).split('.');if(p.length!==7||!/^\d+$/.test(p[1]+p[2]+p[3]+p[4]+p[6]))return null;
+ return {form:'https://docs.google.com/forms/d/e/'+p[0]+'/formResponse',e:{s:'entry.'+p[1],q:'entry.'+p[2],n:'entry.'+p[3],a:'entry.'+p[4]},sheet:p[5],gid:p[6]}}
+(function(){
+ if(WALL_CFG.form){WALL_CODE=wallEncode(WALL_CFG);return}
+ var k='';try{var m=location.search.match(/[?&]k=([\w.-]+)/);if(m)k=m[1]}catch(e){}
+ if(k&&wallDecode(k)){try{localStorage.setItem('wallK',k)}catch(e){}}else{try{k=localStorage.getItem('wallK')||''}catch(e){k=''}}
+ var c=k&&wallDecode(k);if(c){WALL_CFG.form=c.form;WALL_CFG.e=c.e;WALL_CFG.sheet=c.sheet;WALL_CFG.gid=c.gid;WALL_CODE=k}
+})();
 var WallAPI=(function(){
  function live(){return !!(WALL_CFG.form&&WALL_CFG.sheet)}
  // 純數字、日期樣子的文字前面加一個看不見的字，避免試算表把它變成數字後讀不到
@@ -180,6 +192,7 @@ function poll(){
   if(key!==S.key){S.key=key;S.ctrl=c;S.editing=false;S.choice=-1;var a=document.activeElement;if(!(a&&a.id==='nm'))render()}
  }).catch(function(){S.err++;if(!S.ctrl&&S.name&&S.err===3)render()}).then(function(){busy=false});
 }
+if(!WallAPI.live()&&!/[?&]demo=1/.test(location.search)){$('#main').innerHTML='<div class="wait"><div class="t">請掃老師投影畫面上的 QR code</div><p>這個網址少了老師的設定，請用老師作答牆上的 QR code 或連結打開。</p></div>';return}
 render();poll();setInterval(poll,4000);
 document.addEventListener('visibilitychange',poll);
 })();
