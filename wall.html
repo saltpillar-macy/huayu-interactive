@@ -452,6 +452,7 @@ function loadRv(s){
 $('#stBook').textContent=SET.book;$('#stTitle').textContent='〈'+SET.title+'〉作答牆';$('#stSess').textContent=S.session;
 $('#stMode').textContent=WallAPI.live()?'':'目前是示範模式：答案只存在這台電腦。請在同一台電腦另開一個分頁打開學生作答頁來試用。';
 $('#expBtn').textContent=S.exp;
+if(S.i>0)$('#stGo').textContent='繼續，出第 '+allQs()[Math.min(S.i,allQs().length-1)].label+' 題';
 drawQR();render();
 })();
 </script>
