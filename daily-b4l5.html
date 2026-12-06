@@ -166,7 +166,7 @@ var QS=[
 </script>
 <script>
 (function(){
-var CFG={"form": "https://docs.google.com/forms/d/e/1FAIpQLSc42jLVr-Rw894TSogfa1Rd0vQGeQd2ltyju0Qz-QVBdJIFRA/formResponse", "e": {"name": "entry.1148130402", "lesson": "entry.1236415085", "day": "entry.1304457862", "score": "entry.708375012", "wrong": "entry.471091418", "used": "entry.667594529", "n": "entry.1820885105", "auto": "entry.1559952791"}};
+var CFG={"form": "", "e": {}};
 var LIMIT=10*60*1000;
 var $=function(s){return document.querySelector(s)};
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -184,7 +184,7 @@ $('#hd').textContent=LESSON.book.replace('《時代華語》','')+'〈'+LESSON.t
 var pick=0;
 function home(){
  stopTimer();$('#timer').hidden=true;
- var h='<div class="card"><h1 class="t">每日十題</h1><p class="mute">每天 10 題，限時 10 分鐘。交出後馬上看到分數、錯的題目和正確答案，成績會自動交給老師。</p>'+
+ var h='<div class="card"><h1 class="t">每日十題</h1><p class="mute">每天 10 題，限時 10 分鐘。交出後馬上看到分數、錯的題目和正確答案。'+(CFG.form?'成績會自動交給老師。':'做完請按「複製成績」，用 LINE 傳給老師。')+'</p>'+
  '<div class="fld"><label for="nm" style="font-weight:500">你的名字</label><input id="nm" maxlength="12" value="'+esc(ST.name)+'" placeholder="中文名字或英文名字" autocomplete="nickname"></div>'+
  '<p style="font-weight:500;margin:16px 0 0">今天做第幾天？（聽老師說）</p><div class="days">';
  for(var d=1;d<=6;d++){var r=ST.days[d],f=r&&r.first;
@@ -267,15 +267,15 @@ function fmtUsed(ms){var s=Math.round(ms/1000);return Math.floor(s/60)+' 分 '+(
 function wrongText(d,rec){var qs=dayQs(d);return rec.wrong.map(function(w){return '第'+(w.k+1)+'題：'+(w.a==null?'沒作答':'「'+w.a+'」')+'（答案：'+(qs[w.k].k==='mc'?qs[w.k].o[0]:qs[w.k].ans)+'）'}).join('\n')||'全對'}
 function safe(v){v=String(v);return /^[\s\d.,\/\-:+%]+$/.test(v)?'​'+v:v}
 function send(d,rec){
- if(!CFG.form){rec.sent='demo';save();paintSent(rec);return}
+ if(!CFG.form){rec.sent='copy';save();paintSent(rec);return}
  var b=new URLSearchParams(),e=CFG.e;
  b.append(e.name,safe(ST.name));b.append(e.lesson,LESSON.key);b.append(e.day,safe(d));b.append(e.score,safe(rec.score+' / 10'));
  b.append(e.wrong,wrongText(d,rec));b.append(e.used,fmtUsed(rec.used));b.append(e.auto,rec.auto?'是':'否');b.append(e.n,rec.n===1?'第1次（正式）':'第'+rec.n+'次（練習）');
  fetch(CFG.form,{method:'POST',mode:'no-cors',body:b}).then(function(){rec.sent='ok'},function(){rec.sent='bad'}).then(function(){save();paintSent(rec)});
 }
 function paintSent(rec){var el=$('#sent');if(!el)return;
- el.className='sent '+(rec.sent==='bad'?'bad':'ok');
- el.textContent=rec.sent==='ok'?'✓ 成績已經交給老師了。':rec.sent==='bad'?'沒有送出去，可能是網路不穩。請按「複製成績」，用 LINE 傳給老師。':rec.sent==='demo'?'（示範模式：沒有連到老師的表單）':'送出中……';}
+ el.className='sent '+(rec.sent==='bad'||rec.sent==='copy'?'bad':'ok');
+ el.textContent=rec.sent==='ok'?'✓ 成績已經交給老師了。':rec.sent==='bad'?'沒有送出去，可能是網路不穩。請按「複製成績」，用 LINE 傳給老師。':rec.sent==='copy'?'請按下面的「複製成績」，用 LINE 傳給老師。':'送出中……';}
 
 /* ---------- 成績頁 ---------- */
 function result(d,rec,fresh){
