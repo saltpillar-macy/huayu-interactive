@@ -284,6 +284,27 @@ h2.t,.cover h1{color:#fff;text-shadow:0 0 6px var(--red),0 0 22px #ff2e8888}
 #oText,#copyArea{background:#fff;color:#111;border-color:#000}
 .kick .no,.kick .tm{white-space:nowrap}
 .bins{display:inline-block;margin-left:6px;padding:0 10px;border-radius:8px;background:#0E0C22;color:var(--yel);font-size:15px;font-weight:700}
+
+/* ===== 封面：簡潔版 ===== */
+#lv0 .cover{grid-template-columns:1fr 1fr;gap:56px;margin-top:48px}
+#lv0 .cover h1{margin:14px 0 22px}
+#lv0 .case{font-size:18px;line-height:2;color:#d9d4f5;margin:0 0 28px}
+#lv0 .name{margin:0}
+.cblock{margin-top:72px}
+.clab{font:400 15px "Noto Sans TC",sans-serif;letter-spacing:.2em;color:var(--mute);margin:0 0 18px;display:flex;align-items:center;gap:14px}
+.clab::after{content:"";flex:1;border-top:1px solid #3a3566}
+.crew{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.mate{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.mate svg{width:76px;height:76px;border-radius:18px}
+.mate b{font-size:18px;font-weight:500;margin-top:4px}
+.mate small{font-size:14px;color:var(--mute);line-height:1.4}
+#lv0 .contents{grid-template-columns:repeat(3,1fr);gap:16px;border:0;margin:0}
+#lv0 .contents button{display:flex;flex-direction:column;gap:2px;border:1px solid #3a3566;border-radius:14px;padding:16px 18px;background:#15122e;transition:border-color .2s}
+#lv0 .contents button:hover{border-color:var(--red)}
+#lv0 .contents b{font:400 26px/1.1 "Huninn",sans-serif;color:var(--yel)}
+#lv0 .contents span{font-size:18px;font-weight:500;margin-top:6px}
+#lv0 .contents small{font-size:14px;color:var(--mute);line-height:1.5}
+@media (max-width:760px){#lv0 .cover{grid-template-columns:1fr;gap:32px;margin-top:28px}.cblock{margin-top:48px}.crew{grid-template-columns:repeat(2,1fr);row-gap:26px}#lv0 .contents{grid-template-columns:1fr 1fr;gap:12px}#lv0 .contents button{padding:12px 14px}}
 @media (max-width:760px){
  .cover,.report{grid-template-columns:1fr}
  .letters{grid-template-columns:1fr}
@@ -331,13 +352,13 @@ h2.t,.cover h1{color:#fff;text-shadow:0 0 6px var(--red),0 0 22px #ff2e8888}
   <div>
    <div class="iss">本次任務｜資源回收你我他</div>
    <h1 class="t one">夜市收攤後，任務才開始。</h1>
-   <p class="case">晚上十二點，夜市收攤了，留下一整條街的垃圾。<br>你是新來的<b>回收小隊</b>隊員，要跟阿光隊長和小靜一起，<br>在天亮以前，讓夜市乾乾淨淨。</p>
+   <p class="case">晚上十二點，夜市收攤了，留下一整條街的垃圾。<br>你是<b>回收小隊</b>的新隊員，天亮以前，讓夜市乾乾淨淨。</p>
    <div class="name"><input id="nameIn" placeholder="輸入你的名字" aria-label="你的名字"><button class="go" data-go="1">開始任務</button></div>
   </div>
   <div class="art" id="coverArt"></div>
  </div>
- <div class="cast" id="coverCast"></div>
- <div class="contents" id="contents"></div>
+ <div class="cblock"><h3 class="clab">任務人物</h3><div class="crew" id="coverCast"></div></div>
+ <div class="cblock"><h3 class="clab">今晚的六個任務</h3><div class="contents" id="contents"></div></div>
 </section>
 
 <!-- 第一關 -->
@@ -861,10 +882,10 @@ function renderToc(){
  saveS();
  $('#toc').innerHTML=LV.map((l,i)=>'<button data-go="'+i+'" aria-current="'+(i===cur)+'" class="'+(S.score[i]!=null||(i===6&&S.sent)?'done':'')+'"><b>'+(i>=1&&i<=5?i:i===7?6:'')+'</b>'+l.t+'</button>').join('');
 }
-$('#contents').innerHTML=[1,2,3,4,5,7].map(k=>'<button data-go="'+k+'"><b>'+(k===7?6:k)+'</b>'+LV[k].t+'<br><small>'+LV[k].sk+'・'+LV[k].min+' 分鐘</small></button>').join('');
+$('#contents').innerHTML=[1,2,3,4,5,7].map(k=>'<button data-go="'+k+'"><b>'+(k===7?6:k)+'</b><span>'+LV[k].t+'</span><small>'+LV[k].sk+'</small></button>').join('');
 $('#coverArt').innerHTML=ART.cover;
 function pc(k,tag){const P=PEOPLE[k];return '<div class="pc'+(tag?' miss':'')+'">'+(tag?'<span class="tag">'+tag+'</span>':'')+face(k)+'<div><b>'+P.name+'</b><small>'+P.sub+'</small></div></div>'}
-$('#coverCast').innerHTML='<div class="polar">'+face('cap')+'<b class="t">阿光隊長</b><small>回收小隊隊長</small><span class="tag" style="position:static;display:inline-block;margin-top:4px;background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:0 8px;border-radius:4px">帶隊</span></div><div style="display:flex;flex-direction:column;gap:12px;justify-content:center"><div class="t" style="font-size:22px">任務人物</div>'+pc('jing')+pc('boss')+pc('ayi')+'</div>';
+$('#coverCast').innerHTML=['cap','jing','boss','ayi'].map(k=>'<div class="mate">'+face(k)+'<b>'+PEOPLE[k].name+'</b><small>'+PEOPLE[k].sub+'</small></div>').join('');
 $('#l1cast').innerHTML=pc('cap')+pc('jing');
 document.addEventListener('click',e=>{
  const g=e.target.closest('[data-go]');if(g){ac();if(cur===0){S.name=$('#nameIn').value.trim()}show(+g.dataset.go);return}
