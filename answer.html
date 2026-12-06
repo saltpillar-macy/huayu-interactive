@@ -39,6 +39,12 @@ textarea{min-height:120px;resize:vertical}
 .opt b{flex:none;width:32px;height:32px;border-radius:50%;background:#EFEBE1;display:grid;place-items:center;font-size:16px;margin-top:2px}
 .opt[aria-pressed=true]{border-color:var(--green);background:#E7F5EC}
 .opt[aria-pressed=true] b{background:var(--green);color:#fff}
+.built{min-height:64px;border:2px dashed var(--line);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.ph{color:var(--mute);font-size:16px;padding:0 6px}
+.pool{display:flex;flex-wrap:wrap;gap:8px}
+.tile{min-height:48px;padding:0 16px;border:1.5px solid var(--ink);border-radius:10px;background:#fff;font-size:20px}
+.tile.on{background:#FFE9A8}
+.tile:disabled{opacity:.25}
 .done{text-align:center;padding:10px 0}
 .done .big{font-size:56px;line-height:1.2}
 .mine{background:#FFE9A8;border-radius:6px;padding:12px 14px;margin:10px 0;font-size:20px;text-align:left;box-shadow:0 3px 8px rgba(0,0,0,.1)}
@@ -127,12 +133,13 @@ function render(){
  var c=S.ctrl;
  if(!c){$('#main').innerHTML='<div class="wait"><div class="t">'+(S.err>2?'連不上網路':'等老師出題')+'<span class="dots"></span></div><p>'+(S.err>2?'請檢查網路，或重新整理這一頁。':'老師在投影畫面按「開始」以後，題目會自動出現在這裡，不用重新整理。')+'</p></div>';return}
  var q=c.data,id=c.s+'|'+c.q,mine=S.sent[id];
- var head='<div class="lab">'+(c.q[0]==='T'?'臨時題':'第 '+c.q.slice(1)+' 題')+'・'+({open:'用完整的句子回答',word:'用一個詞回答',vote:'選一個'})[q.type]+'</div><div class="t q">'+esc(q.q)+'</div>';
+ var head='<div class="lab">'+(c.q[0]==='T'?'臨時題':'第 '+c.q.slice(1)+' 題')+'・'+({open:'用完整的句子回答',word:'用一個詞回答',vote:'選一個',scale:'選一個',order:'點詞語，排成句子'})[q.type]+'</div><div class="t q">'+esc(q.q)+'</div>';
  if(mine!=null&&!S.editing){
   $('#main').innerHTML='<div class="card done">'+head+'<div class="big">✓</div><div class="t" style="font-size:24px">送出了！請看大螢幕。</div><div class="mine">'+esc(mine)+'</div><button class="go ghost" id="edit">改答案</button><p class="tip">老師出下一題時，這裡會自動換題。</p></div>';
   $('#edit').onclick=function(){S.editing=true;render()};return;
  }
- if(q.type==='vote'){
+ if(q.type==='order')return renderOrder(q,head,mine);
+ if(q.type==='vote'||q.type==='scale'){
   $('#main').innerHTML='<div class="card">'+head+'<div class="opts">'+q.o.map(function(o,k){return '<button class="opt" data-k="'+k+'" aria-pressed="'+(S.choice===k||(S.choice<0&&mine===o))+'"><b>'+'ABCDEF'[k]+'</b><span>'+esc(o)+'</span></button>'}).join('')+'</div><div class="msg" id="msg"></div><button class="go" id="send">送出</button></div>';
   [].forEach.call(document.querySelectorAll('.opt'),function(b){b.onclick=function(){S.choice=+b.dataset.k;[].forEach.call(document.querySelectorAll('.opt'),function(x){x.setAttribute('aria-pressed',x===b)})}});
   $('#send').onclick=function(){var k=S.choice;if(k<0&&mine!=null)k=q.o.indexOf(mine);if(k<0){$('#msg').textContent='請先選一個。';return}send(q.o[k])};
@@ -143,6 +150,17 @@ function render(){
  var tx=$('#tx');if(mine!=null)tx.value=mine;$('#n').textContent=tx.value.length;
  tx.oninput=function(){$('#n').textContent=tx.value.length};
  $('#send').onclick=function(){var v=tx.value.trim();if(!v){$('#msg').textContent='還沒有寫答案喔。';return}send(v)};
+}
+function renderOrder(q,head,mine){
+ if(!S.tiles||S.tilesKey!==S.key){S.tilesKey=S.key;S.pick=[];S.tiles=q.o.map(function(w,k){return {w:w,k:k}}).sort(function(){return Math.random()-.5})}
+ var used={};S.pick.forEach(function(k){used[k]=1});
+ $('#main').innerHTML='<div class="card">'+head+'<div class="built" id="built">'+(S.pick.length?S.pick.map(function(k,i){return '<button class="tile on" data-i="'+i+'">'+esc(q.o[k])+'</button>'}).join(''):'<span class="ph">點下面的詞語，排成一個句子</span>')+'</div>'+
+  '<div class="pool">'+S.tiles.map(function(t){return '<button class="tile" data-k="'+t.k+'"'+(used[t.k]?' disabled':'')+'>'+esc(t.w)+'</button>'}).join('')+'</div>'+
+  '<div class="msg" id="msg"></div><button class="go" id="send"'+(S.pick.length<q.o.length?' disabled':'')+'>送出</button><button class="go ghost" id="clr">重來</button><p class="tip">點上面排好的詞語，可以把它拿回來。</p></div>';
+ [].forEach.call(document.querySelectorAll('.pool .tile'),function(b){b.onclick=function(){S.pick.push(+b.dataset.k);renderOrder(q,head,mine)}});
+ [].forEach.call(document.querySelectorAll('.built .tile'),function(b){b.onclick=function(){S.pick.splice(+b.dataset.i,1);renderOrder(q,head,mine)}});
+ $('#clr').onclick=function(){S.pick=[];renderOrder(q,head,mine)};
+ $('#send').onclick=function(){if(S.pick.length<q.o.length){$('#msg').textContent='每個詞語都要用到。';return}send(S.pick.map(function(k){return q.o[k]}).join(''))};
 }
 function send(v){
  var c=S.ctrl,b=$('#send');b.disabled=true;b.textContent='送出中……';
