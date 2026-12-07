@@ -5,7 +5,7 @@
 <body><main><h1>即時作答牆</h1><p>每一課有自己的作答牆，請選課別：</p>
 <div id="list"></div><p style="font-size:15px;color:#5E6660">學生一律掃描作答牆上的 QR code，或打開 answer.html。</p></main>
 <script>
-var LESSONS=[{file:'wall-b4l5.html',name:'《時代華語》第四冊 第五課〈資源回收你我他〉'}];
+var LESSONS=[{file:'wall-b4l5.html',name:'《時代華語》第四冊 第五課〈資源回收你我他〉'},{file:'wall-b4l6.html',name:'《時代華語》第四冊 第六課〈看演唱會樂趣多〉'}];
 var q=location.search||'';
 document.getElementById('list').innerHTML=LESSONS.map(function(l){return '<a href="'+l.file+q+'">'+l.name+'<small>'+l.file+'</small></a>'}).join('');
 if(LESSONS.length===1&&/[?&]q=/.test(q))location.replace(LESSONS[0].file+q);

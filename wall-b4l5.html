@@ -302,6 +302,18 @@ var SETS={
   {type:'open',q:'你用回收的東西做過什麼？是認真做的，還是只是「做著玩」的？',focus:'語法：V 著玩',ex:['我用寶特瓶做過一個小花盆，只是做著玩的。','別生氣，我只是說著玩的。']},
   {type:'open',q:'給學校一個資源回收的建議，再用「這樣一來」說好處。',focus:'語法：這樣一來・學習目標 5',ex:['每層樓都放三個回收桶，這樣一來，大家就不會亂丟了。','教室裡不放垃圾桶，這樣一來，大家就會自己做好分類。']},
   {type:'scale',q:'「亂丟垃圾的人，應該被罰很多錢。」你同意嗎？',focus:'討論・學習目標 3',o:['非常不同意','不同意','還好','同意','非常同意'],note:'請兩邊各找一個人說理由：「我（不）同意，因為……」'}
+ ]},
+ B4L6:{book:'《時代華語》第四冊第六課',title:'看演唱會樂趣多',icon:'stick',qs:[
+  {type:'word',q:'說到「看表演」，你第一個想到什麼？請用一個詞回答。',focus:'暖身・學習目標 1',ex:['演唱會','京劇','歌劇','舞蹈','民謠']},
+  {type:'vote',q:'在你的國家，元旦（新年）大家最常做什麼？',focus:'學習目標 3・文化',o:['跟家人在家過','去看跨年演唱會','到外地旅行','到附近走走'],note:'臺灣的元旦通常只放一、兩天假，很多人選擇到附近走走，或去看跨年演唱會。你的國家呢？'},
+  {type:'open',q:'用「A 的 A，B 的 B」說說：下課的時候，教室裡的同學都在做什麼？',focus:'語法：A 的 A，B 的 B',ex:['大家聊天的聊天，滑手機的滑手機。','同學吃東西的吃東西，睡覺的睡覺。']},
+  {type:'open',q:'有什麼事讓你「忍不住」？有什麼東西你總是「記不住」？',focus:'語法：V 住／V 不住',ex:['看到蛋糕，我總是忍不住多吃一塊。','中文的聲調，我常常記不住。']},
+  {type:'open',q:'本來的計畫沒辦法做，你「改」做了什麼？',focus:'語法：改 V',ex:['那天下大雨，我們改在家看電影。','火車票賣完了，我只好改搭客運。']},
+  {type:'vote',q:'「每個人都跟著唱」，哪一句是對的？',focus:'語法：沒有一 M(N)＋不／沒……的',o:['現場沒有一個人不跟著一起唱的。','現場沒有一個人跟著一起唱的。','現場不有一個人不跟著一起唱的。','現場沒有人一個不跟著一起唱的。'],a:0,note:'沒有一＋M＋N＋不／沒……的：兩個否定＝全部都是。第二句的意思是「沒有人唱」；不說「不有」；「一個」要放在「人」前面。'},
+  {type:'order',q:'把詞語排成一個句子。',focus:'語法：寧願……也要……',o:['到現場看表演','我','也要','多花一點錢','寧願'],ans:'我寧願多花一點錢也要到現場看表演',note:'「寧願 A，也要 B」：為了 B（最想做的事），願意選擇 A。「也要」後面放最想做的事。'},
+  {type:'open',q:'有什麼事，你做過一次以後，就「再也不」想做了？',focus:'語法：再也＋不／沒……了',ex:['吃過一次那家店的牛肉麵，我就再也不想去了。','去過一次現場，我就再也不想看轉播了。']},
+  {type:'open',q:'要去看一場熱門演唱會，你會先做什麼準備？用「……，好……」說一說。',focus:'語法：好（Conj）',ex:['我會提早一個月買票，好買到前面的位子。','我會先把手機充好電，好拍下精彩的部分。']},
+  {type:'scale',q:'「看表演，到現場看比在家看轉播、直播好多了。」你同意嗎？',focus:'討論・學習目標 5',o:['非常不同意','不同意','還好','同意','非常同意'],note:'請兩邊各找一個人說理由：「我寧願……，也……，因為……」'}
  ]}
 };
 var LESSON='B4L5';
@@ -413,6 +425,8 @@ function drawVote(q,L,box){
 }
 function drawBin(n){
  var r=Math.min(1,n/Math.max(1,S.exp)),h=Math.round(70*r);
+ if((SETS[LESSON]||{}).icon==='stick'){var g=Math.round(78*r);
+  $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round"><rect x="46" y="12" width="28" height="86" rx="14" fill="#fff"/>'+(g?'<rect x="49" y="'+(95-g)+'" width="22" height="'+g+'" rx="11" fill="#FF3D8B" stroke="none"/>':'')+'<rect x="46" y="12" width="28" height="86" rx="14" fill="none"/><rect x="50" y="96" width="20" height="16" rx="3" fill="#1E2A23"/>'+(r>=1?'<path d="M28 30l-8-6M92 30l8-6M24 56h-10M96 56h10" fill="none" stroke="#F2B100" stroke-width="4" stroke-linecap="round"/>':'')+'</g></svg>';return}
  $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round"><path d="M22 30h76l-8 82H30z" fill="#fff"/><path d="M27 '+(112-h)+'h66l-'+(3+h*0)+' '+h+'H30z" fill="#7CC4A0" stroke="none"/><path d="M22 30h76l-8 82H30z" fill="none"/><rect x="14" y="18" width="92" height="12" rx="4" fill="#2E7D5B"/><path d="M48 18c0-10 24-10 24 0" fill="none"/></g><text x="60" y="80" text-anchor="middle" font-size="26" fill="#1E2A23">♻</text></svg>';
 }
 
