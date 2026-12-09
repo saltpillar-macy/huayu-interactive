@@ -80,7 +80,9 @@ h1.t{font-size:30px;margin:4px 0 6px}
 .mbox{background:#fff;border-radius:16px;padding:20px;width:min(460px,100%)}
 /* 作答模式：整頁剛好一個畫面（Google Sites 的嵌入框也一樣），題目區自己捲 */
 html,body{height:100%}
-body.qm{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
+body.qm{display:flex;flex-direction:column;height:100vh;height:100dvh;min-height:480px;overflow-y:auto}
+/* Google Sites 在手機上會依電腦版嵌入框的長寬比縮小高度：框太矮時不擠扁，改成在框裡上下捲（2026/12/9） */
+.short{background:#FFF0C9;border:1.5px solid #E0B44C;border-radius:10px;padding:8px 12px;font-size:14px;line-height:1.6;margin:0 0 10px}
 body.qm header{position:static;flex:none}
 body.qm .bar{padding:6px 12px;gap:8px}
 body.qm .bar b{font-size:19px}
@@ -211,7 +213,7 @@ $('#hd').textContent=LESSON.book.replace('《時代華語》','')+'〈'+LESSON.t
 var pick=0;
 function home(){
  stopTimer();qm(false);
- var h='<div class="card"><h1 class="t">每日十題</h1><p class="mute">每天 10 題，限時 10 分鐘。交出後馬上看到分數、錯的題目和正確答案。'+(CFG.form?'成績會自動交給老師。':'做完請按「複製成績」，用 LINE 傳給老師。')+'</p>'+
+ var h=shortNote()+'<div class="card"><h1 class="t">每日十題</h1><p class="mute">每天 10 題，限時 10 分鐘。交出後馬上看到分數、錯的題目和正確答案。'+(CFG.form?'成績會自動交給老師。':'做完請按「複製成績」，用 LINE 傳給老師。')+'</p>'+
  '<div class="fld"><label for="nm" style="font-weight:500">你的名字</label><input id="nm" maxlength="12" value="'+esc(ST.name)+'" placeholder="中文名字或英文名字" autocomplete="nickname"></div>'+
  '<p style="font-weight:500;margin:12px 0 0">今天做第幾天？（聽老師說）</p><div class="days">';
  for(var d=1;d<=6;d++){var r=ST.days[d],f=r&&r.first;
@@ -239,6 +241,7 @@ function begin(d){
 /* ---------- 作答 ---------- */
 var TI=0;
 function stopTimer(){clearInterval(TI);TI=0}
+function shortNote(){var inF=false;try{inF=window.self!==window.top}catch(e){inF=true}return (inF&&window.innerHeight<520)?'<p class="short">這個畫面太矮了，手機上會很擠。<b>老師：</b>請在 Google Sites 編輯畫面，把這個嵌入框往下拉長（拉成直的，高度大約是寬度的 1.5 倍）。</p>':''}
 function qm(on){document.body.classList.toggle('qm',on);$('#timer').hidden=!on;$('#sub').hidden=!on}
 function quiz(d){
  var r=ST.days[d],c=r.cur,qs=dayQs(d);
