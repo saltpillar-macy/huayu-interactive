@@ -250,6 +250,18 @@ var SETS={
   {type:'open',q:'有什麼事，你做過一次以後，就「再也不」想做了？',focus:'語法：再也＋不／沒……了',ex:['吃過一次那家店的牛肉麵，我就再也不想去了。','去過一次現場，我就再也不想看轉播了。']},
   {type:'open',q:'要去看一場熱門演唱會，你會先做什麼準備？用「……，好……」說一說。',focus:'語法：好（Conj）',ex:['我會提早一個月買票，好買到前面的位子。','我會先把手機充好電，好拍下精彩的部分。']},
   {type:'scale',q:'「看表演，到現場看比在家看轉播、直播好多了。」你同意嗎？',focus:'討論・學習目標 5',o:['非常不同意','不同意','還好','同意','非常同意'],note:'請兩邊各找一個人說理由：「我寧願……，也……，因為……」'}
+ ]},
+ B4L7:{book:'《時代華語》第四冊第七課',title:'全家自助旅遊去',icon:'suitcase',qs:[
+  {type:'word',q:'說到「旅行」，你第一個想到什麼？請用一個詞回答。',focus:'暖身・學習目標 1',ex:['機票','行李','夜景','自助旅行','海邊']},
+  {type:'open',q:'用「一 M 一 M 地」說說：你怎麼做一件需要慢慢來的事？',focus:'語法：一 M 一 M 地',ex:['我把旅行的照片一張一張地放進相簿。','我每天把生詞一個一個地念熟。']},
+  {type:'open',q:'朋友問你週末要不要一起去郊外走走。用「反正」回答。',focus:'語法：反正',ex:['好啊，反正我週末沒事。','不用開車了，反正坐捷運也很方便。']},
+  {type:'vote',q:'「每個人付自己的錢」，哪一句是對的？',focus:'語法：各 V 各的 (O)',o:['我們各付各的吧。','我們各付各吧。','我們付各付各的吧。','我們各的付各吧。'],a:0,note:'各＋V＋各的 (O)：每個人做自己的事。第二句少了「的」；第三、四句語序不對，「各」要放在動詞前面。'},
+  {type:'order',q:'把詞語排成一個句子。',focus:'語法：千萬',o:['記得','帶護照','你','要','千萬'],ans:'你千萬要記得帶護照',note:'「千萬」放在主語後、「要」前面：你千萬要……。用來提醒別人一定要注意。'},
+  {type:'vote',q:'在你的國家，全家出去旅行，通常是誰規劃行程？',focus:'學習目標 1・文化',o:['爸爸媽媽','孩子','全家一起討論','交給旅行社'],note:'在臺灣，家庭旅行大多由父母或成年人規劃，很少交給還沒成年的孩子。課文裡的永吉讓高中的孩子自己規劃路線和預算，所以有點特別。你的國家呢？'},
+  {type:'open',q:'用「照 V」說說：雖然情況不一樣了，你還是照做的事。',focus:'語法：照 V',ex:['雖然下雨了，我還是照去上課。','放假的時候，我還是照六點起床。']},
+  {type:'open',q:'朋友以為你生氣了。用「只是」解釋一下。',focus:'語法：只是',ex:['我沒生氣，只是有點累。','我只是在想事情，不是不想跟你說話。']},
+  {type:'open',q:'介紹一個地方或一個人：別看……，其實……。',focus:'語法：別看……，其實……',ex:['別看那個小鎮很小，其實景色非常美。','別看我哥哥又高又壯，其實他很怕狗。']},
+  {type:'scale',q:'「出國旅行，自助旅行比跟旅行團好。」你同意嗎？',focus:'討論・學習目標 3、4',o:['非常不同意','不同意','還好','同意','非常同意'],note:'請兩邊各找一個人說理由，盡量用本課語法，例如「反正……」「別看……，其實……」。'}
  ]}
 };
 var LESSON='B4L5';
@@ -361,6 +373,8 @@ function drawVote(q,L,box){
 }
 function drawBin(n){
  var r=Math.min(1,n/Math.max(1,S.exp)),h=Math.round(70*r);
+ if((SETS[LESSON]||{}).icon==='suitcase'){var g=Math.round(62*r);
+  $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round"><path d="M46 30v-12h28v12" fill="none"/><rect x="18" y="30" width="84" height="76" rx="10" fill="#fff"/>'+(g?'<rect x="21" y="'+(103-g)+'" width="78" height="'+g+'" rx="7" fill="#F4A259" stroke="none"/>':'')+'<rect x="18" y="30" width="84" height="76" rx="10" fill="none"/><path d="M42 30v76M78 30v76" fill="none"/><circle cx="34" cy="110" r="4" fill="#1E2A23"/><circle cx="86" cy="110" r="4" fill="#1E2A23"/></g></svg>';return}
  if((SETS[LESSON]||{}).icon==='stick'){var g=Math.round(78*r);
   $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round"><rect x="46" y="12" width="28" height="86" rx="14" fill="#fff"/>'+(g?'<rect x="49" y="'+(95-g)+'" width="22" height="'+g+'" rx="11" fill="#FF3D8B" stroke="none"/>':'')+'<rect x="46" y="12" width="28" height="86" rx="14" fill="none"/><rect x="50" y="96" width="20" height="16" rx="3" fill="#1E2A23"/>'+(r>=1?'<path d="M28 30l-8-6M92 30l8-6M24 56h-10M96 56h10" fill="none" stroke="#F2B100" stroke-width="4" stroke-linecap="round"/>':'')+'</g></svg>';return}
  $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round"><path d="M22 30h76l-8 82H30z" fill="#fff"/><path d="M27 '+(112-h)+'h66l-'+(3+h*0)+' '+h+'H30z" fill="#7CC4A0" stroke="none"/><path d="M22 30h76l-8 82H30z" fill="none"/><rect x="14" y="18" width="92" height="12" rx="4" fill="#2E7D5B"/><path d="M48 18c0-10 24-10 24 0" fill="none"/></g><text x="60" y="80" text-anchor="middle" font-size="26" fill="#1E2A23">♻</text></svg>';
