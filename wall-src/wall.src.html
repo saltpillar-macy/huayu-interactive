@@ -262,6 +262,20 @@ var SETS={
   {type:'open',q:'朋友以為你生氣了。用「只是」解釋一下。',focus:'語法：只是',ex:['我沒生氣，只是有點累。','我只是在想事情，不是不想跟你說話。']},
   {type:'open',q:'介紹一個地方或一個人：別看……，其實……。',focus:'語法：別看……，其實……',ex:['別看那個小鎮很小，其實景色非常美。','別看我哥哥又高又壯，其實他很怕狗。']},
   {type:'scale',q:'「出國旅行，自助旅行比跟旅行團好。」你同意嗎？',focus:'討論・學習目標 3、4',o:['非常不同意','不同意','還好','同意','非常同意'],note:'請兩邊各找一個人說理由，盡量用本課語法，例如「反正……」「別看……，其實……」。'}
+ ]},
+ B4L9:{book:'《時代華語》第四冊第九課',title:'放手讓孩子做自己',icon:'pencil',qs:[
+  {type:'word',q:'說到「好父母」，你第一個想到什麼？請用一個詞回答。',focus:'暖身・學習目標 3、4',ex:['支持','耐心','誇獎','陪伴','不嘮叨']},
+  {type:'open',q:'用「明明」說一件讓你不高興的事。',focus:'語法：明明',ex:['我明明說過我不吃辣，他還是點了辣的菜。','這件事明明不是我做的，為什麼大家都怪我？']},
+  {type:'vote',q:'朋友說：「這家店的菜很好吃。」哪一個回答是對的？',focus:'語法：的確',o:['是啊，這家的菜的確很好吃。','是啊，這家的菜很的確好吃。','是啊，這家的菜很好吃的確。','是啊，這家的菜的確不好吃。'],a:0,note:'「的確」表示同意對方說的，放在主語後、「很」前面。第二、三句位置不對；第四句跟「是啊」矛盾。'},
+  {type:'open',q:'朋友說：「選科系的時候，父母的意見很重要。」用「的確」回答，再補一句你的想法。',focus:'語法：的確',ex:['父母的意見的確很重要，不過最後還是得自己決定。','的確，父母比較有經驗，可是他們不一定了解我的興趣。']},
+  {type:'open',q:'給朋友一個建議，再用「免得」說原因。',focus:'語法：免得',ex:['考試前早點睡，免得第二天沒精神。','出門前再檢查一次，免得忘了帶鑰匙。']},
+  {type:'vote',q:'在你的國家，高中生選大學科系，誰的意見最重要？',focus:'學習目標 2、3・文化',o:['自己','父母','老師','考試成績'],note:'在臺灣，學生選志願大多聽父母、老師的建議，家人的影響比學校大。課文裡承俊自己決定，佳珍的父母管得很嚴。你的國家呢？'},
+  {type:'open',q:'朋友為了一件小事很難過。用「何必……呢？」勸勸他。',focus:'語法：何必……（呢）？',ex:['考試考不好沒關係，何必難過那麼久呢？','他已經道歉了，你何必還在生氣呢？']},
+  {type:'open',q:'一個好老師應該怎麼做？先說一點，再用「此外」加一點。',focus:'語法：此外',ex:['好老師要有耐心，此外，也要懂得誇獎學生。','好老師要把課教清楚，此外，還要關心學生的生活。']},
+  {type:'open',q:'用「受到……的影響」說說：誰或什麼影響了你？',focus:'語法：受到',ex:['我受到姊姊的影響，也開始學華語。','我受到一位老師的鼓勵，從那時候起就很喜歡畫畫。']},
+  {type:'order',q:'把詞語排成一個句子。',focus:'語法：受',o:['學生','很','歡迎','這位老師','受'],ans:'這位老師很受學生歡迎',note:'「受」當介詞時，前面可以加「很、非常」：很受……歡迎。「受到」前面不能加「很」。'},
+  {type:'open',q:'你們班上或你認識的人裡，誰很受大家歡迎？用「很受……歡迎／喜愛」說說為什麼。',focus:'語法：受',ex:['我們班的阿明很受大家歡迎，因為他很幽默。','我的室友很受鄰居喜愛，她常常幫大家拿包裹。']},
+  {type:'scale',q:'「嚴格的教育比鼓勵、讚美更有效。」你同意嗎？',focus:'討論・學習目標 4、5',o:['非常不同意','不同意','還好','同意','非常同意'],note:'請兩邊各找一個人說理由，盡量用本課語法，例如「何必……呢？」「此外」「受到……的影響」。'}
  ]}
 };
 var LESSON='B4L5';
@@ -373,6 +387,8 @@ function drawVote(q,L,box){
 }
 function drawBin(n){
  var r=Math.min(1,n/Math.max(1,S.exp)),h=Math.round(70*r);
+ if((SETS[LESSON]||{}).icon==='pencil'){var g=Math.round(68*r);
+  $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round"><rect x="44" y="14" width="32" height="76" rx="4" fill="#fff"/>'+(g?'<rect x="47" y="'+(88-g)+'" width="26" height="'+g+'" rx="2" fill="#F2C14E" stroke="none"/>':'')+'<rect x="44" y="14" width="32" height="76" rx="4" fill="none"/><rect x="44" y="8" width="32" height="12" rx="4" fill="#E58B8B"/><path d="M44 90l16 22l16-22z" fill="#F6D9B0"/><path d="M55 105l5 7l5-7z" fill="#1E2A23"/>'+(r>=1?'<path d="M28 30l-8-6M92 30l8-6M24 56h-10M96 56h10" fill="none" stroke="#F2B100" stroke-width="4" stroke-linecap="round"/>':'')+'</g></svg>';return}
  if((SETS[LESSON]||{}).icon==='suitcase'){var g=Math.round(62*r);
   $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round"><path d="M46 30v-12h28v12" fill="none"/><rect x="18" y="30" width="84" height="76" rx="10" fill="#fff"/>'+(g?'<rect x="21" y="'+(103-g)+'" width="78" height="'+g+'" rx="7" fill="#F4A259" stroke="none"/>':'')+'<rect x="18" y="30" width="84" height="76" rx="10" fill="none"/><path d="M42 30v76M78 30v76" fill="none"/><circle cx="34" cy="110" r="4" fill="#1E2A23"/><circle cx="86" cy="110" r="4" fill="#1E2A23"/></g></svg>';return}
  if((SETS[LESSON]||{}).icon==='stick'){var g=Math.round(78*r);
