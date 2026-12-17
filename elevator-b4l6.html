@@ -340,7 +340,7 @@ function lampHTML(){return '<span class="lampw"><span class="lt">倒數中</span
 /* ======================== 畫面 ======================== */
 const cv=$('#cv'),ctx=cv.getContext('2d');ctx.imageSmoothingEnabled=false;
 const W=320,H=180,OX=70,OY=24,OW=180,OH=156,VPX=160,VPY=86,FOC=62;
-const SC={door:0,doorT:0,fig:null,floor:20,shake:0,jump:0,win:0,ghostsIn:0,lightsLeft:5,inner:1,black:0,lobby:false,moving:false};
+const SC={crowd:[],cap:null,red:0,dead:false,door:0,doorT:0,fig:null,floor:20,shake:0,jump:0,win:0,ghostsIn:0,lightsLeft:5,inner:1,black:0,lobby:false,moving:false};
 const LIGHTS=[{z:2.6,f:1,b:false},{z:6.5,f:1,b:false},{z:10.5,f:1,b:true},{z:14.5,f:1,b:false},{z:19,f:1,b:true},{z:24,f:1,b:false}];
 function mkCanvas(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
 const WALL=mkCanvas(W,H),NOISE=[0,1,2,3].map(()=>mkCanvas(W,H)),VIG=mkCanvas(W,H);
@@ -392,7 +392,7 @@ const LOOKS={
  aili:{top:'#a0603a',pants:'#33302c',hair:'#6b3a1c',skin:'#e0bea2',long:1}
 };
 function drawFig(f,t){
- if(!f||!f.vis||f.z>27)return;const z=f.z,s=FOC/z;const Lk=LOOKS[f.look]||LOOKS.suit;let L=Math.min(1.25,lightAt(z)*1.3+.2);
+ if(!f||!f.vis||f.z>27)return;const z=f.z,s=FOC/z;const Lk=LOOKS[f.look]||LOOKS.suit;let L=Math.max(f.minL||0,Math.min(1.25,lightAt(z)*1.3+.2));
  const rv=f.rev;let jx=0;if(rv)jx=(Math.random()-.5)*.06;
  const bx=VPX+(f.x||0)*s,by=VPY+1.6*s,ph=f.walking?Math.sin(t*7):0;
  const R=(x,y,w,h,col,lit)=>{ctx.fillStyle=lit?col:sh(col,L);ctx.fillRect(Math.round(bx+(x+jx)*s),Math.round(by-(y+h)*s),Math.max(1,Math.round(w*s)),Math.max(1,Math.round(h*s)))};
@@ -414,7 +414,7 @@ function drawFig(f,t){
  if(Lk.bob&&!rv){R(hx-.03,1.48,.05,.24,Lk.hair);R(hx+.2,1.48,.05,.24,Lk.hair)}
  R(hx-.02,1.66,.26,.09,Lk.hair);
  if(Lk.cap){R(hx-.03,1.7,.28,.07,'#0b0b0b');R(hx+.1,1.69,.2,.03,'#0b0b0b')}
- if(s>18){if(rv){R(hx+.03,1.53,.06,.09,'#000',1);R(hx+.13,1.53,.06,.09,'#000',1);R(hx+.08,1.46,.06,.06+Math.abs(Math.sin(t*9))*.03,'#000',1);if(s>40){R(hx+.05,1.57,.015,.015,'#ddd',1);R(hx+.15,1.57,.015,.015,'#ddd',1)}}
+ if(s>18&&!f.back){if(rv){R(hx+.03,1.53,.06,.09,'#000',1);R(hx+.13,1.53,.06,.09,'#000',1);R(hx+.08,1.46,.06,.06+Math.abs(Math.sin(t*9))*.03,'#000',1);if(s>40){R(hx+.05,1.57,.015,.015,'#ddd',1);R(hx+.15,1.57,.015,.015,'#ddd',1)}}
   else{R(hx+.05,1.58,.03,.025,'#151515');R(hx+.14,1.58,.03,.025,'#151515')}}
 }
 function doors(o){
@@ -451,15 +451,15 @@ function jumpFace(t){
 let last=0;
 function frame(now){
  const t=now/1000,dt=Math.min(.05,t-last||0);last=t;
- LIGHTS.forEach(l=>{if(l.b){l.f=Math.random()<.12?Math.random()*.2:(Math.random()<.5?1:.85)}else{l.f+= (1-l.f)*.2;if(Math.random()<.004)l.f=.1}});
+ LIGHTS.forEach(l=>{if(SC.dead){l.f=Math.random()<.03?.5:.02;return}if(l.b){l.f=Math.random()<.12?Math.random()*.2:(Math.random()<.5?1:.85)}else{l.f+= (1-l.f)*.2;if(Math.random()<.004)l.f=.1}});
  if(SC.door!==SC.doorT){const d=SC.doorT-SC.door;SC.door+=Math.sign(d)*Math.min(Math.abs(d),dt/1.1)}
- const f=SC.fig;if(f&&f.vis&&f.tz!=null&&f.z!==f.tz){const d=f.tz-f.z;f.z+=Math.sign(d)*Math.min(Math.abs(d),dt*(f.spd||1.2));f.walking=Math.abs(d)>.02;f.stepAcc=(f.stepAcc||0)+dt;if(f.walking&&f.stepAcc>(f.rush?.12:.45)){f.stepAcc=0;SFX.step(Math.min(.5,.9/(f.z*.6+1)))}}else if(f)f.walking=false;
+ const f=SC.fig;[f].concat(SC.crowd).forEach(g=>{if(!g)return;if(g.vis&&g.tz!=null&&g.z!==g.tz){const d=g.tz-g.z;g.z+=Math.sign(d)*Math.min(Math.abs(d),dt*(g.spd||1.2));if(g.tx!=null)g.x+=(g.tx-g.x)*Math.min(1,dt*1.5);g.walking=Math.abs(d)>.02;g.stepAcc=(g.stepAcc||0)+dt;if(g.walking&&g.stepAcc>(g.rush?.12:.45)){g.stepAcc=0;if(g===f||Math.random()<.4)SFX.step(Math.min(.5,.9/(g.z*.6+1)))}}else g.walking=false});
  ctx.save();
  if(SC.shake>0){SC.shake=Math.max(0,SC.shake-dt*1.5);ctx.translate((Math.random()-.5)*8*SC.shake,(Math.random()-.5)*6*SC.shake)}
  if(SC.moving)ctx.translate(0,Math.sin(t*40)*.6);
  if(SC.jump){jumpFace(t)}else{
   corridor(t);
-  ctx.save();ctx.beginPath();ctx.rect(OX,OY,OW,OH);ctx.clip();drawFig(f,t);ctx.restore();
+  ctx.save();ctx.beginPath();ctx.rect(OX,OY,OW,OH);ctx.clip();SC.crowd.concat(f?[f]:[]).filter(g=>g&&g.vis).sort((a,b)=>b.z-a.z).forEach(g=>drawFig(g,t));ctx.restore();
   doors(SC.door);
   if(SC.win>0){windowFace(t)}
   ctx.drawImage(WALL,0,0);
@@ -470,7 +470,9 @@ function frame(now){
   if(dark>0){ctx.fillStyle='rgba(0,0,0,'+Math.min(.95,dark)+')';ctx.fillRect(0,0,W,H)}
  }
  ctx.globalAlpha=SC.jump?.6:.22;ctx.drawImage(NOISE[(Math.random()*4)|0],0,0);ctx.globalAlpha=1;ctx.drawImage(VIG,0,0);
+ if(SC.red&&!SC.jump){ctx.fillStyle='rgba(140,0,0,'+(SC.red*(.8+.2*Math.sin(t*3)))+')';ctx.fillRect(0,0,W,H)}
  if(SC.black>0){ctx.fillStyle='rgba(0,0,0,'+SC.black+')';ctx.fillRect(0,0,W,H)}
+ if(SC.cap&&!SC.jump){ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='rgba(0,0,0,.72)';ctx.fillRect(0,H-46,W,40);ctx.font='bold 15px "LXGW WenKai TC","Noto Sans TC",serif';ctx.fillStyle=SC.cap.c||'#efe9dc';ctx.fillText(SC.cap.t,W/2,H-34);ctx.font='11px "Noto Sans TC",sans-serif';ctx.fillStyle='#cfc8b8';ctx.fillText(SC.cap.s||'',W/2,H-16)}
  ctx.restore();
  if(BUZZ)BUZZ.gain.value=SC.door>.1&&!SC.lobby?.012*LIGHTS[0].f:0;
  if(SC.door>.5&&!SC.lobby&&!SC.jump&&Math.random()<dt*.9&&AC){SFX.note(TUNE[tuneI++%TUNE.length]/2,.035)}
@@ -505,7 +507,7 @@ function buildPlan(){
 }
 function setOv(html){const o=$('#ov');if(html!=null){$('#tov').classList.remove('on');$('#stage').classList.remove('home');$('main').classList.remove('homeL')}if(html==null){o.classList.remove('on');o.innerHTML='';$('#stage').classList.remove('ovon');return}o.innerHTML='<div class="ovbox">'+html+'</div>';o.classList.add('on');$('#stage').classList.add('ovon')}
 let TS=0,CFG=false;
-function titleScene(){clearInterval(TS);$('#stage').classList.add('home');$('main').classList.add('homeL');SC.door=.45;SC.doorT=.45;SC.fig={z:15,tz:null,look:'dress',vis:true,rev:false,x:.1};
+function titleScene(){clearInterval(TS);SC.crowd=[];SC.cap=null;SC.red=0;SC.dead=false;$('#stage').classList.add('home');$('main').classList.add('homeL');SC.door=.45;SC.doorT=.45;SC.fig={z:15,tz:null,look:'dress',vis:true,rev:false,x:.1};
  TS=setInterval(()=>{if(R||!SC.fig){clearInterval(TS);return}SC.black=.92;setTimeout(()=>{if(R||!SC.fig)return;const f=SC.fig;f.z=f.z>7?f.z-2.5:15;f.rev=f.z<9;f.x=(Math.random()-.5)*.8;SC.black=0},180)},3800)}
 function stopTitleScene(){clearInterval(TS);$('#stage').classList.remove('home');$('main').classList.remove('homeL');$('#tov').classList.remove('on');SC.fig=null;SC.door=0;SC.doorT=0;SC.black=0}
 function title(){
@@ -519,13 +521,13 @@ function title(){
  const pend=RES.length&&NEXTG<g&&g>1;
  $('#startB').textContent=pend?'換'+S.names[NEXTG]+'上電梯':'進入電梯';
  panel.innerHTML='<div class="home"><p class="dim" style="margin-top:0">'+S.floors+' 樓・'+(g===1?'全班一起':g+' 組輪流')+(pend?'・已完成 '+RES.length+' 組':'')+'　<button class="small" id="cfgB" aria-expanded="'+CFG+'">'+(CFG?'收起':'更改樓層和組別')+'</button>'+(pend?' <button class="small" id="restartG">從'+esc(S.names[0])+'重新開始</button>':'')+'</p><div id="cfg"'+(CFG?'':' hidden')+'>'+
-  '<p class="dim" style="margin-top:20px">從幾樓開始？（15–30 樓）</p><div class="seg" id="flSeg"><button id="flM" aria-label="少一層">－</button><button aria-pressed="true" style="min-width:96px">'+S.floors+' 樓</button><button id="flP" aria-label="多一層">＋</button></div><div class="seg" style="margin-top:8px">'+[15,20,25,30].map(f=>'<button data-fl="'+f+'" class="small">'+f+' 樓</button>').join('')+'</div>'+
+  '<p class="dim" style="margin-top:20px">從幾樓開始？（10–30 樓）</p><div class="seg" id="flSeg"><button id="flM" aria-label="少一層">－</button><button aria-pressed="true" style="min-width:96px">'+S.floors+' 樓</button><button id="flP" aria-label="多一層">＋</button></div><div class="seg" style="margin-top:8px">'+[10,15,20,25,30].map(f=>'<button data-fl="'+f+'" class="small">'+f+' 樓</button>').join('')+'</div>'+
   '<p class="dim" style="margin-top:14px">誰要搭電梯？</p><div class="seg" id="gSeg">'+[1,2,3,4,5,6].map(n=>'<button data-g="'+n+'" aria-pressed="'+(g===n)+'">'+(n===1?'全班一起':n+' 組')+'</button>').join('')+'</div>'+
   (g>1?'<div class="names">'+S.names.slice(0,g).map((n,i)=>'<input data-n="'+i+'" value="'+esc(n)+'" maxlength="8" aria-label="組名">').join('')+'</div><p class="dim">每組自己搭一趟（'+S.floors+' 樓到一樓），最後比救出的人數。</p>':'')+
   '<p class="dim" style="margin-top:18px">投影時，老師依照全班（或該組）的答案按選項。鍵盤也可以用：數字 1–4 選答案，Enter 繼續。</p></div></div>';
  $('#cfgB').onclick=()=>{CFG=!CFG;title()};
  const rg=$('#restartG');if(rg)rg.onclick=()=>{RES=[];NEXTG=0;save();title()};
- const setFl=f=>{S.floors=Math.max(15,Math.min(30,f));save();title()};$('#flM').onclick=()=>setFl(S.floors-1);$('#flP').onclick=()=>setFl(S.floors+1);document.querySelectorAll('[data-fl]').forEach(b=>b.onclick=()=>setFl(+b.dataset.fl));
+ const setFl=f=>{S.floors=Math.max(10,Math.min(30,f));save();title()};$('#flM').onclick=()=>setFl(S.floors-1);$('#flP').onclick=()=>setFl(S.floors+1);document.querySelectorAll('[data-fl]').forEach(b=>b.onclick=()=>setFl(+b.dataset.fl));
  $('#gSeg').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;S.groups=+b.dataset.g;RES=[];NEXTG=0;save();title()};
  document.querySelectorAll('.names input').forEach(inp=>inp.oninput=()=>{S.names[+inp.dataset.n]=inp.value.trim()||NAMES[+inp.dataset.n];save()});
  $('#startB').onclick=()=>{if(!pend){RES=[];NEXTG=0;save()}startRun()};
@@ -534,7 +536,8 @@ async function startRun(){
  $('main').classList.add('play');
  ac();SFX.ambient();loadVoices();stopTitleScene();
  const gi=S.groups>1?NEXTG:0;
- R={g:gi,name:S.groups>1?S.names[gi]:'全班',plan:buildPlan(),i:0,rescued:0,correct:0,asked:0,ghosts:0,saw:0,lightsLeft:S.lights||0};
+ R={g:gi,name:S.groups>1?S.names[gi]:'全班',plan:buildPlan(),i:0,rescued:0,saved:[],correct:0,asked:0,ghosts:0,saw:0,lightsLeft:S.lights||0};
+ SC.crowd=[];SC.cap=null;SC.red=0;SC.dead=false;
  SC.ghostsIn=0;SC.lightsLeft=R.lightsLeft;SC.lightsMax=S.lights||0;SC.floor=S.floors+1;SC.inner=1;SC.black=0;SC.lobby=false;SC.fig=null;SC.door=0;SC.doorT=0;
  setOv(null);hud();
  panel.innerHTML='<p class="verdict t">'+esc(R.name)+'走進了電梯。</p><p class="dim">門關上了。電梯從 '+S.floors+' 樓開始往下……</p>';
@@ -598,8 +601,9 @@ function askOral(it){
   SC.fig.tz=5.5;SC.fig.spd=.35;
  });
 }
-async function scare(){
- if(S.scare==='full'){SC.jump=1;SC.jumpT=performance.now()/1000;SC.shake=1;SFX.scream(false);setTimeout(()=>{SFX.groan();SC.shake=.6},1000);await sleep(2950);SC.jump=0;SC.shake=.4}
+async function scare(ms){
+ ms=ms||2950;
+ if(S.scare==='full'){SC.jump=1;SC.jumpT=performance.now()/1000;SC.shake=1;SFX.scream(false);setTimeout(()=>{SFX.groan();SC.shake=.6},1000);if(ms>2500)setTimeout(()=>{SFX.groan()},ms-1200);await sleep(ms);SC.jump=0;SC.shake=.4}
  else{SFX.scream(true);SC.black=.6;await sleep(400);SC.black=0}
 }
 async function ghostIn(it,why){
@@ -627,7 +631,7 @@ async function judge(it){
   if(v.ghost){f.rev=true;await sleep(350);f.rush=true;f.tz=.7;f.spd=12;await new Promise(r=>{const iv=setInterval(()=>{if(f.z<=1.1){clearInterval(iv);r()}},30)});
    await scare();f.vis=false;R.ghosts++;SC.ghostsIn=R.ghosts;if(S.lights){R.lightsLeft--;SC.lightsLeft=R.lightsLeft}hud();
    panel.innerHTML='<p class="verdict t" style="color:#e05050">'+(choice==='timeout'?'你們還沒決定，它就自己進來了……':'它不是人。')+'</p><p>「'+esc(v.line)+'」</p><p class="dim">'+esc(v.why)+'</p><p>'+(S.lights?(R.lightsLeft>0?'電梯的燈滅了一盞，還剩 '+R.lightsLeft+' 盞。':'最後一盞燈也滅了……'):'')+'</p>'}
-  else{f.tz=.8;f.spd=2.4;await sleep(1300);f.vis=false;R.rescued++;hud();SFX.relief();
+  else{f.tz=.8;f.spd=2.4;await sleep(1300);f.vis=false;R.rescued++;R.saved.push(v.look);hud();SFX.relief();
    panel.innerHTML='<p class="verdict t" style="color:#7fd29a">'+(choice==='timeout'?'他自己走了進來。還好……他是人。':'他是人。平安進電梯了！')+'</p><p>「'+esc(v.line)+'」</p><p class="dim">'+esc(v.why)+'</p><p>獲救 +1，現在一共 '+R.rescued+' 人。</p>'}
  }else{
   SC.doorT=0;SFX.door();
@@ -637,14 +641,46 @@ async function judge(it){
    panel.innerHTML='<p class="verdict t">門外傳來敲門聲……然後，安靜了。</p><p>「'+esc(v.line)+'」</p><p class="dim">他是人。'+esc(v.why)+'</p>'}
  }
 }
-function gameOver(){
- SC.inner=0;SC.black=.5;stopLamp();
- const r={name:R.name,rescued:R.rescued,correct:R.correct,asked:R.asked,floor:SC.floor,done:false};finishRun(r,'<p class="verdict t" style="color:#e05050">燈全滅了。</p><p>電梯停在 '+SC.floor+' 樓，再也不動了。</p>');
+function crowdOut(n,looks,zmin,zmax,spd){
+ const out=[];for(let k=0;k<n;k++){const col=k%5,row=Math.floor(k/5);out.push({look:looks[k]||'suit',zt:zmin+row*((zmax-zmin)/Math.max(1,Math.ceil(n/5)-1||1))+Math.random()*.4,xt:(col-2)*(SC.lobby?.9:.5)+(Math.random()-.5)*.25})}return out;
+}
+async function walkOut(n,looks,zmin,zmax,spd,gap){
+ const plan=crowdOut(n,looks,zmin,zmax,spd);
+ for(const p of plan){if(!R)return;const g={z:.9,tz:p.zt,x:0,tx:p.xt,look:p.look,vis:true,rev:false,back:true,spd:spd,minL:SC.red?.75:.5};SC.crowd.push(g);await sleep(gap)}
+}
+async function finalGhost(look,startZ){
+ const g={z:startZ,tz:null,x:0,look:look,vis:true,rev:true,rush:false};SC.fig=g;
+ await sleep(900);SC.black=.85;await sleep(160);SC.black=0;g.z=Math.max(3.5,startZ*.5);await sleep(500);
+ g.rush=true;g.tz=.6;g.spd=11;
+ await new Promise(r=>{const iv=setInterval(()=>{if(g.z<=1.05){clearInterval(iv);r()}},25)});
+ SC.cap=null;await scare(3000);g.vis=false;SC.crowd=[];
+}
+async function gameOver(){
+ stopLamp();KEYS=null;const n=R.rescued,fl=SC.floor;
+ panel.innerHTML='<p class="verdict t" style="color:#e05050">燈全滅了。</p><p class="dim">電梯停在 '+fl+' 樓……</p>';
+ SC.inner=.55;SC.red=.18;SFX.slam();SC.shake=.5;await sleep(1400);if(!R)return;
+ SC.cap={t:'燈全滅了，電梯停在 '+fl+' 樓',s:n?'救出的 '+n+' 個人推開電梯門，只能走樓梯下去……':'電梯裡只剩下你們……',c:'#ff8a80'};
+ SFX.door();SC.doorT=.7;await sleep(1600);if(!R)return;
+ if(n)await walkOut(n,R.saved,3.2,6.5,.8,420);if(!R)return;
+ await sleep(2200);if(!R)return;
+ SC.cap={t:'走廊的燈，一盞一盞滅了。',s:'黑暗裡，有東西跑過來了——',c:'#ff8a80'};SC.dead=true;SC.inner=.35;SC.crowd.forEach(g=>g.minL=.25);await sleep(1800);if(!R)return;
+ await finalGhost('host',16);if(!R)return;
+ SC.dead=false;SC.red=0;
+ const r={name:R.name,rescued:R.rescued,correct:R.correct,asked:R.asked,floor:fl,done:false};finishRun(r,'<p class="verdict t" style="color:#e05050">燈全滅了。</p><p>電梯停在 '+fl+' 樓，再也不動了。救出 <b>'+n+'</b> 人，答對 '+R.correct+' / '+R.asked+' 題。</p>');
 }
 async function arrive(){
- await ride(1);SC.lobby=true;SC.fig=null;SFX.door();SC.doorT=1;await sleep(1200);SFX.relief();
+ await ride(1);if(!R)return;SC.lobby=true;SC.fig=null;SFX.door();SC.doorT=1;await sleep(1200);SFX.relief();if(!R)return;
+ const n=R.rescued;
+ panel.innerHTML='<p class="verdict t" style="color:#7fd29a">到一樓了！</p><p class="dim">救出的人一個一個走出電梯……</p>';
+ SC.cap={t:'到一樓了！',s:n?'救出 '+n+' 人，大家終於可以回家了。':'可是……沒有救到任何人。',c:'#9fe0b0'};
+ if(n)await walkOut(n,R.saved,2.6,6,1.6,380);if(!R)return;
+ await sleep(2400);if(!R)return;
+ SC.cap={t:'……等一下。',s:R.ghosts?'電梯裡還有 '+R.ghosts+' 個「乘客」沒有走出來。':'大廳的燈，怎麼閃了一下？',c:'#ff8a80'};
+ SC.inner=.6;LIGHTS.forEach(l=>l.f=.1);SC.black=.6;await sleep(250);SC.black=0;await sleep(1500);if(!R)return;
+ await finalGhost('dress',11);if(!R)return;
+ SC.inner=1;
  const r={name:R.name,rescued:R.rescued,correct:R.correct,asked:R.asked,floor:1,done:true};
- finishRun(r,'<p class="verdict t">到一樓了。</p><p>救出 <b>'+R.rescued+'</b> 人，答對 '+R.correct+' / '+R.asked+' 題。</p>'+(R.ghosts?'<p style="color:#e05050">可是……電梯裡還有 '+R.ghosts+' 個「乘客」，一直沒有走出來。</p>':'<p>電梯裡沒有一個鬼。太厲害了！</p>'));
+ finishRun(r,'<p class="verdict t">到一樓了。</p><p>救出 <b>'+n+'</b> 人，答對 '+R.correct+' / '+R.asked+' 題。</p>'+(R.ghosts?'<p style="color:#e05050">可是……電梯裡還有 '+R.ghosts+' 個「乘客」，一直沒有走出來。</p>':'<p>電梯裡沒有一個鬼。太厲害了！</p>'));
 }
 function finishRun(r,html){
  $('main').classList.remove('play');
