@@ -291,6 +291,19 @@ var SETS={
   {type:'order',q:'把詞語排成一個句子。',focus:'語法：受',o:['學生','很','歡迎','這位老師','受'],ans:'這位老師很受學生歡迎',note:'「受」當介詞時，前面可以加「很、非常」：很受……歡迎。「受到」前面不能加「很」。'},
   {type:'open',q:'你們班上或你認識的人裡，誰很受大家歡迎？用「很受……歡迎／喜愛」說說為什麼。',focus:'語法：受',ex:['我們班的阿明很受大家歡迎，因為他很幽默。','我的室友很受鄰居喜愛，她常常幫大家拿包裹。']},
   {type:'scale',q:'「嚴格的教育比鼓勵、讚美更有效。」你同意嗎？',focus:'討論・學習目標 4、5',o:['非常不同意','不同意','還好','同意','非常同意'],note:'請兩邊各找一個人說理由，盡量用本課語法，例如「何必……呢？」「此外」「受到……的影響」。'}
+ ]},
+ B4L10:{book:'《時代華語》第四冊第十課',title:'不幸中的大幸',icon:'thermo',qs:[
+  {type:'word',q:'說到「住院」，你第一個想到什麼？請用一個詞回答。',focus:'暖身・學習目標 1',ex:['打針','無聊','醫院的飯','護理師','探病']},
+  {type:'open',q:'朋友說：「明天的面試，我好緊張！」用「大不了」安慰他。',focus:'語法：大不了',ex:['別緊張，大不了這家沒上，再找下一家。','放輕鬆，大不了明年再試一次。']},
+  {type:'order',q:'把詞語排成一個句子。',focus:'語法：替……捏一把冷汗',o:['替他','捏了一把冷汗','大家','都'],ans:'大家都替他捏了一把冷汗',note:'「替＋人」要放在「捏一把冷汗」前面，不說「捏了一把冷汗替他」。'},
+  {type:'open',q:'用「替……捏一把冷汗」說一件讓你替別人緊張的事。',focus:'語法：替……捏一把冷汗',ex:['室友考試前一天才開始念書，我真替他捏一把冷汗。','看到小孩一個人在馬路邊跑，我替他捏了一把冷汗。']},
+  {type:'vote',q:'哪一句是對的？',focus:'語法：Vs得要命',o:['這碗湯燙得要命，等一下再喝吧。','這碗湯很燙得要命，等一下再喝吧。','這碗湯得要命燙，等一下再喝吧。','這碗湯燙要命得，等一下再喝吧。'],a:0,note:'Vs 後面直接加「得要命」，前面不加「很」。'},
+  {type:'open',q:'用「Vs得要命」誇張地說說你今天的感覺。',focus:'語法：Vs得要命',ex:['今天的課太早了，我睏得要命。','中午的便當辣得要命，我喝了三杯水。']},
+  {type:'open',q:'用「照理說……，可是……」說一件跟你想的不一樣的事。',focus:'語法：照理說',ex:['照理說捷運十分鐘一班，可是我等了二十分鐘還沒來。','我睡了十個小時，照理說應該很有精神，可是還是很累。']},
+  {type:'vote',q:'在你的國家，去醫院探病最常帶什麼？',focus:'學習目標 2、4・文化',o:['水果','鮮花','紅包','什麼都不帶'],note:'在臺灣，探病常帶水果、鮮花，有時也包紅包（課文裡老許帶了紅包和水果）。送東西前最好先問清楚病人能吃什麼。你的國家呢？'},
+  {type:'open',q:'你是醫院的護理師，用「請勿……」寫一句探病須知。',focus:'語法：勿V(O)',ex:['請勿在病房內使用手機。','有感冒症狀的人，請勿進入病房。']},
+  {type:'open',q:'用「A是一回事，B又是一回事」說說健康或生病的兩件事。',focus:'語法：A是一回事，B又是一回事',ex:['知道運動對身體好是一回事，每天去運動又是一回事。','看醫生是一回事，按時吃藥又是一回事。']},
+  {type:'scale',q:'「朋友住院了，一定要去醫院探病。」你同意嗎？',focus:'討論・學習目標 3、4',o:['非常不同意','不同意','還好','同意','非常同意'],note:'請兩邊各找一個人說理由，盡量用本課語法，例如「照理說」「大不了」「A是一回事，B又是一回事」。'}
  ]}
 };
 var LESSON='B4L5';
@@ -408,6 +421,8 @@ function drawBin(n){
   $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round"><rect x="44" y="14" width="32" height="76" rx="4" fill="#fff"/>'+(g?'<rect x="47" y="'+(88-g)+'" width="26" height="'+g+'" rx="2" fill="#F2C14E" stroke="none"/>':'')+'<rect x="44" y="14" width="32" height="76" rx="4" fill="none"/><rect x="44" y="8" width="32" height="12" rx="4" fill="#E58B8B"/><path d="M44 90l16 22l16-22z" fill="#F6D9B0"/><path d="M55 105l5 7l5-7z" fill="#1E2A23"/>'+(r>=1?'<path d="M28 30l-8-6M92 30l8-6M24 56h-10M96 56h10" fill="none" stroke="#F2B100" stroke-width="4" stroke-linecap="round"/>':'')+'</g></svg>';return}
  if((SETS[LESSON]||{}).icon==='suitcase'){var g=Math.round(62*r);
   $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round"><path d="M46 30v-12h28v12" fill="none"/><rect x="18" y="30" width="84" height="76" rx="10" fill="#fff"/>'+(g?'<rect x="21" y="'+(103-g)+'" width="78" height="'+g+'" rx="7" fill="#F4A259" stroke="none"/>':'')+'<rect x="18" y="30" width="84" height="76" rx="10" fill="none"/><path d="M42 30v76M78 30v76" fill="none"/><circle cx="34" cy="110" r="4" fill="#1E2A23"/><circle cx="86" cy="110" r="4" fill="#1E2A23"/></g></svg>';return}
+  if((SETS[LESSON]||{}).icon==='thermo'){var g=Math.round(70*r);
+  $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round"><rect x="50" y="10" width="20" height="84" rx="10" fill="#fff"/><circle cx="60" cy="98" r="15" fill="#E05A4F"/>'+(g?'<rect x="54" y="'+(90-g)+'" width="12" height="'+(g+4)+'" rx="6" fill="#E05A4F" stroke="none"/>':'')+'<rect x="50" y="10" width="20" height="84" rx="10" fill="none"/><path d="M74 26h10M74 42h10M74 58h10M74 74h10" fill="none"/>'+(r>=1?'<path d="M28 30l-8-6M92 22l8-6M24 56h-10" fill="none" stroke="#F2B100" stroke-width="4" stroke-linecap="round"/>':'')+'</g></svg>';return}
  if((SETS[LESSON]||{}).icon==='stick'){var g=Math.round(78*r);
   $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round"><rect x="46" y="12" width="28" height="86" rx="14" fill="#fff"/>'+(g?'<rect x="49" y="'+(95-g)+'" width="22" height="'+g+'" rx="11" fill="#FF3D8B" stroke="none"/>':'')+'<rect x="46" y="12" width="28" height="86" rx="14" fill="none"/><rect x="50" y="96" width="20" height="16" rx="3" fill="#1E2A23"/>'+(r>=1?'<path d="M28 30l-8-6M92 30l8-6M24 56h-10M96 56h10" fill="none" stroke="#F2B100" stroke-width="4" stroke-linecap="round"/>':'')+'</g></svg>';return}
  $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round"><path d="M22 30h76l-8 82H30z" fill="#fff"/><path d="M27 '+(112-h)+'h66l-'+(3+h*0)+' '+h+'H30z" fill="#7CC4A0" stroke="none"/><path d="M22 30h76l-8 82H30z" fill="none"/><rect x="14" y="18" width="92" height="12" rx="4" fill="#2E7D5B"/><path d="M48 18c0-10 24-10 24 0" fill="none"/></g><text x="60" y="80" text-anchor="middle" font-size="26" fill="#1E2A23">♻</text></svg>';
