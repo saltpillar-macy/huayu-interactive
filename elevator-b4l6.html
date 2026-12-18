@@ -326,11 +326,12 @@ function loadVoices(){if(!SY)return;const all=SY.getVoices();const tw=all.filter
 if(SY){loadVoices();SY.onvoiceschanged=loadVoices}
 function stopSpeech(){spk++;if(SY&&(SY.speaking||SY.pending))SY.cancel()}
 let unlocked=false;
-function unlockSpeech(){if(!SY||unlocked)return;unlocked=true;try{SY.cancel();const u=new SpeechSynthesisUtterance('　');u.volume=0;u.lang='zh-TW';SY.speak(u);SY.resume()}catch(e){}}
-document.addEventListener('pointerdown',unlockSpeech,true);document.addEventListener('keydown',unlockSpeech,true);document.addEventListener('click',unlockSpeech,true);
+const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function unlockSpeech(e){if(!SY||unlocked)return;if(e&&e.type==='pointerdown'&&e.pointerType!=='mouse')return;unlocked=true;try{if(!VO.length)loadVoices();const u=new SpeechSynthesisUtterance(' ');u.lang='zh-TW';u.volume=0.01;u.rate=1;SY.speak(u);SY.resume()}catch(err){}}
+['touchend','click','keydown','pointerdown'].forEach(ev=>document.addEventListener(ev,unlockSpeech,true));
 function speak(text,g){return new Promise(res=>{const busy=SY&&(SY.speaking||SY.pending);stopSpeech();if(!SY){res(false);return}const id=spk;
  if(!VO.length)loadVoices();
- const go=()=>{if(id!==spk){res(false);return}const u=new SpeechSynthesisUtterance(plain(text));const v=g==='m'?VM:VF;if(v)u.voice=v;u.lang='zh-TW';u.volume=1;
+ const go=()=>{if(id!==spk){res(false);return}const u=new SpeechSynthesisUtterance(plain(text));const v=g==='m'?VM:VF;if(v&&!(IOS&&!v.localService))u.voice=v;u.lang='zh-TW';u.volume=1;
   const real=g==='m'&&isM(v);u.pitch=g==='m'?(real?.85:.55):1.15;u.rate=.92;let done=false,started=false;const fin=ok=>{if(done)return;done=true;res(ok)};
   u.onstart=()=>{started=true};u.onend=()=>fin(true);u.onerror=()=>fin(false);
   setTimeout(()=>{if(!started&&!(SY.speaking))fin(false)},1800);setTimeout(()=>fin(started),12000);
