@@ -752,7 +752,7 @@ async function gameOver(){
  await sleep(2200);if(!R)return;
  setCap({t:'走廊的燈，一盞一盞滅了。',s:'黑暗裡，有東西跑過來了——',c:'#ff8a80'});SC.dead=true;SC.inner=.35;SC.crowd.forEach(g=>g.minL=.25);await sleep(1800);if(!R)return;
  await finalGhost('host',16);if(!R)return;
- await deathScreen('你們錯過了\n最後一部電梯','電梯停在 '+fl+' 樓・救出 '+n+' 人');if(!R)return;
+ await deathScreen('最後一部電梯\n你錯過了嗎？','電梯停在 '+fl+' 樓・救出 '+n+' 人');if(!R)return;
  SC.dead=false;SC.red=0;
  const r={name:R.name,rescued:R.rescued,correct:R.correct,asked:R.asked,floor:fl,done:false};finishRun(r,'<p class="verdict t" style="color:#e05050">燈全滅了。</p><p>電梯停在 '+fl+' 樓，再也不動了。救出 <b>'+n+'</b> 人，答對 '+R.correct+' / '+R.asked+' 題。</p>');
 }
@@ -766,7 +766,7 @@ async function arrive(){
  setCap({t:'……等一下。',s:R.ghosts?'電梯裡還有 '+R.ghosts+' 個「乘客」沒有走出來。':'大廳的燈，怎麼閃了一下？',c:'#ff8a80'});
  SC.inner=.6;LIGHTS.forEach(l=>l.f=.1);SC.black=.6;await sleep(250);SC.black=0;await sleep(1500);if(!R)return;
  await finalGhost('dress',11);if(!R)return;
- await deathScreen('你們錯過了\n最後一部電梯','逃到一樓・救出 '+n+' 人……可是，沒有人走出大廳');if(!R)return;
+ await deathScreen('最後一部電梯\n你錯過了嗎？','逃到一樓・救出 '+n+' 人……可是，沒有人走出大廳');if(!R)return;
  SC.inner=1;
  const r={name:R.name,rescued:R.rescued,correct:R.correct,asked:R.asked,floor:1,done:true};
  finishRun(r,'<p class="verdict t">到一樓了。</p><p>救出 <b>'+n+'</b> 人，答對 '+R.correct+' / '+R.asked+' 題。</p>'+(R.ghosts?'<p style="color:#e05050">可是……電梯裡還有 '+R.ghosts+' 個「乘客」，一直沒有走出來。</p>':'<p>電梯裡沒有一個鬼。太厲害了！</p>'));
