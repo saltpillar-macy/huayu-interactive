@@ -304,6 +304,20 @@ var SETS={
   {type:'open',q:'你是醫院的護理師，用「請勿……」寫一句探病須知。',focus:'語法：勿V(O)',ex:['請勿在病房內使用手機。','有感冒症狀的人，請勿進入病房。']},
   {type:'open',q:'用「A是一回事，B又是一回事」說說健康或生病的兩件事。',focus:'語法：A是一回事，B又是一回事',ex:['知道運動對身體好是一回事，每天去運動又是一回事。','看醫生是一回事，按時吃藥又是一回事。']},
   {type:'scale',q:'「朋友住院了，一定要去醫院探病。」你同意嗎？',focus:'討論・學習目標 3、4',o:['非常不同意','不同意','還好','同意','非常同意'],note:'請兩邊各找一個人說理由，盡量用本課語法，例如「照理說」「大不了」「A是一回事，B又是一回事」。'}
+ ]},
+ B4L11:{book:'《時代華語》第四冊第十一課',title:'辦喜事，喝喜酒',icon:'cake',qs:[
+  {type:'word',q:'說到「婚禮」，你第一個想到什麼？請用一個詞回答。',focus:'暖身・學習目標 1',ex:['新娘','喜酒','紅包','戒指','浪漫']},
+  {type:'open',q:'用「看起來……，就是……」說說一個地方或東西：先說好的，再說不好的。',focus:'語法：看起來……，就是……',ex:['這家咖啡店看起來很舒服，就是位子太少了。','這件外套看起來很暖和，就是穿起來太重了。']},
+  {type:'open',q:'用「（不）把……當回事」說說你或朋友不重視的事。',focus:'語法：（不／沒）把……當回事',ex:['我室友從來不把繳房租的日子當回事，常常晚交。','我朋友不把天氣預報當回事，常常被雨淋濕。']},
+  {type:'open',q:'用「這下（子）可好了」說一件突然發生的事（變好、變糟都可以）。',focus:'語法：這下（子）可好了',ex:['電梯壞了，這下可好了，我得走到十二樓。','下個月開始放寒假，這下子可好了，我可以回國看家人了。']},
+  {type:'vote',q:'在你的國家，參加朋友的婚禮最常送什麼？',focus:'學習目標 2、3・文化',o:['紅包（錢）','禮物','花','什麼都不送'],note:'在華人社會，收到喜帖的人，不管參不參加婚禮或喜宴，通常都會包紅包表示祝福。你的國家呢？'},
+  {type:'vote',q:'哪一句是對的？',focus:'語法：V得來／V不來',o:['我跟新同事很聊得來，常常一起吃午飯。','我跟新同事很聊不來，常常一起吃午飯。','我跟新同事很得聊來，常常一起吃午飯。','我跟新同事聊得很來，常常一起吃午飯。'],a:0,note:'「V得來」表示關係好、合得來。「聊不來」跟「常常一起吃午飯」矛盾；「得」要放在 V 和「來」中間。'},
+  {type:'open',q:'用「V得來／V不來」說說你和朋友，或你吃得來、吃不來的東西。',focus:'語法：V得來／V不來',ex:['我跟我姊姊很合得來，週末常一起去逛街。','我吃不來太甜的東西，蛋糕吃一口就夠了。']},
+  {type:'order',q:'把詞語排成一個句子。',focus:'語法：看在……的分上',o:['的分上','我就答應你吧','看在','你這麼努力'],ans:'看在你這麼努力的分上，我就答應你吧',note:'看在＋原因＋的分上，後面說本來不想做、最後決定做的事。'},
+  {type:'open',q:'用「看在……的分上」說一件你本來不想做、最後還是做了的事。',focus:'語法：看在……的分上',ex:['我不太喜歡唱歌，可是看在好朋友生日的分上，還是唱了一首。','看在媽媽那麼辛苦的分上，我每天幫她洗碗。']},
+  {type:'open',q:'用「居然」說一件讓你很意外的事。',focus:'語法：居然',ex:['我第一次參加婚禮，居然在那裡遇到了高中老師。','這家小店的牛肉麵，居然比大飯店的還好吃。']},
+  {type:'open',q:'給朋友一個建議，用「為了……起見」。',focus:'語法：為了……起見',ex:['為了方便起見，我們先在網路上買好車票吧。','為了健康起見，你晚上別再喝咖啡了。']},
+  {type:'scale',q:'「婚禮辦得簡單一點比較好。」你同意嗎？',focus:'討論・學習目標 2、3',o:['非常不同意','不同意','還好','同意','非常同意'],note:'短文作者說「寧可辦得簡單自在點兒」。請同意和不同意的各說一個理由，盡量用本課語法，例如「看起來……，就是……」「為了……起見」「看在……的分上」。'}
  ]}
 };
 var LESSON='B4L5';
@@ -421,7 +435,9 @@ function drawBin(n){
   $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round"><rect x="44" y="14" width="32" height="76" rx="4" fill="#fff"/>'+(g?'<rect x="47" y="'+(88-g)+'" width="26" height="'+g+'" rx="2" fill="#F2C14E" stroke="none"/>':'')+'<rect x="44" y="14" width="32" height="76" rx="4" fill="none"/><rect x="44" y="8" width="32" height="12" rx="4" fill="#E58B8B"/><path d="M44 90l16 22l16-22z" fill="#F6D9B0"/><path d="M55 105l5 7l5-7z" fill="#1E2A23"/>'+(r>=1?'<path d="M28 30l-8-6M92 30l8-6M24 56h-10M96 56h10" fill="none" stroke="#F2B100" stroke-width="4" stroke-linecap="round"/>':'')+'</g></svg>';return}
  if((SETS[LESSON]||{}).icon==='suitcase'){var g=Math.round(62*r);
   $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round"><path d="M46 30v-12h28v12" fill="none"/><rect x="18" y="30" width="84" height="76" rx="10" fill="#fff"/>'+(g?'<rect x="21" y="'+(103-g)+'" width="78" height="'+g+'" rx="7" fill="#F4A259" stroke="none"/>':'')+'<rect x="18" y="30" width="84" height="76" rx="10" fill="none"/><path d="M42 30v76M78 30v76" fill="none"/><circle cx="34" cy="110" r="4" fill="#1E2A23"/><circle cx="86" cy="110" r="4" fill="#1E2A23"/></g></svg>';return}
-  if((SETS[LESSON]||{}).icon==='thermo'){var g=Math.round(70*r);
+   if((SETS[LESSON]||{}).icon==='cake'){var h=Math.round(78*r);
+  $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="ckc"><rect x="0" y="'+(108-h)+'" width="120" height="'+h+'"/></clipPath></defs><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round"><path d="M20 108h80v-24h-80zM30 84h60v-22h-60zM40 62h40v-20h-40z" fill="#fff"/><g clip-path="url(#ckc)" stroke="none"><path d="M20 108h80v-24h-80zM30 84h60v-22h-60zM40 62h40v-20h-40z" fill="#F4A6B8"/></g><path d="M20 108h80v-24h-80zM30 84h60v-22h-60zM40 62h40v-20h-40z" fill="none"/><path d="M60 42v-12" fill="none"/><path d="M60 30c-6-8-14 0-6 6l6 5 6-5c8-6 0-14-6-6z" fill="'+(r>=1?'#E05A4F':'#fff')+'"/>'+(r>=1?'<path d="M24 34l-8-6M96 26l8-6M20 58h-10" fill="none" stroke="#F2B100" stroke-width="4" stroke-linecap="round"/>':'')+'</g></svg>';return}
+ if((SETS[LESSON]||{}).icon==='thermo'){var g=Math.round(70*r);
   $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round"><rect x="50" y="10" width="20" height="84" rx="10" fill="#fff"/><circle cx="60" cy="98" r="15" fill="#E05A4F"/>'+(g?'<rect x="54" y="'+(90-g)+'" width="12" height="'+(g+4)+'" rx="6" fill="#E05A4F" stroke="none"/>':'')+'<rect x="50" y="10" width="20" height="84" rx="10" fill="none"/><path d="M74 26h10M74 42h10M74 58h10M74 74h10" fill="none"/>'+(r>=1?'<path d="M28 30l-8-6M92 22l8-6M24 56h-10" fill="none" stroke="#F2B100" stroke-width="4" stroke-linecap="round"/>':'')+'</g></svg>';return}
  if((SETS[LESSON]||{}).icon==='stick'){var g=Math.round(78*r);
   $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round"><rect x="46" y="12" width="28" height="86" rx="14" fill="#fff"/>'+(g?'<rect x="49" y="'+(95-g)+'" width="22" height="'+g+'" rx="11" fill="#FF3D8B" stroke="none"/>':'')+'<rect x="46" y="12" width="28" height="86" rx="14" fill="none"/><rect x="50" y="96" width="20" height="16" rx="3" fill="#1E2A23"/>'+(r>=1?'<path d="M28 30l-8-6M92 30l8-6M24 56h-10M96 56h10" fill="none" stroke="#F2B100" stroke-width="4" stroke-linecap="round"/>':'')+'</g></svg>';return}
