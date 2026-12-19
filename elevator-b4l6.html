@@ -186,6 +186,61 @@ body.zoom main{flex:1;max-width:none;width:100%;display:flex;flex-direction:colu
 @keyframes dsub{to{opacity:1}}
 @keyframes drip{to{height:var(--h)}}
 @media (prefers-reduced-motion:reduce){.death::before,.death .dt,.death .ds{animation:none;opacity:1;filter:none;transform:none}.death .drip{animation:none;height:var(--h)}}
+.cap{position:absolute;left:0;right:0;bottom:4%;z-index:3;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 14px;background:rgba(0,0,0,.74);text-align:center;line-height:1.35;pointer-events:none}
+.cap[hidden]{display:none}
+.cap b{font-family:"LXGW WenKai TC","Noto Sans TC",serif;color:#efe9dc}
+.cap span{color:#d6d0c4}
+body.proj .cap{background:rgba(0,0,0,.88)}
+body.proj .cap b{font-family:"Noto Sans TC",sans-serif;font-weight:900}
+body.proj .cap span{color:#fff;font-weight:700}
+body.proj .top .t,body.proj .top .t small{color:#fff}
+body.proj .tool{color:#fff;border:2px solid #cfcfcf;background:#000;font-weight:700}
+body.proj .tov h1{filter:none!important;text-shadow:none;animation:none;font-family:"Noto Sans TC",sans-serif;font-weight:900;color:#fff;transform:none;letter-spacing:.08em}
+body.proj .tov .tb.how{background:#000;color:#fff;border:2px solid #fff}
+body.proj .tov .tb.enter{background:#fff;color:#000;border:2px solid #fff}
+body.proj .panel{background:#f7f3ea;color:#111;border-radius:12px;padding:18px 22px;margin-top:10px}
+body.proj main.play .panel{padding:16px 20px}
+body.proj .panel .dim,body.proj .panel .lampw{color:#222;font-weight:500}
+body.proj .panel .qtext,body.proj .panel .verdict,body.proj .panel .story{font-family:"Noto Sans TC",sans-serif;font-weight:900;color:#000;letter-spacing:.02em}
+body.proj .panel .say{font-family:"Noto Sans TC",sans-serif;font-weight:700;background:#fff;color:#000;border:2px solid #111}
+body.proj .panel .say small{color:#333}
+body.proj .panel .note{font-family:"Noto Sans TC",sans-serif;font-weight:500;color:#111;background:#fffdf6;border:2px solid #111;transform:none;box-shadow:none}
+body.proj .panel .note small{color:#333;font-weight:700}
+body.proj .panel .opt{background:#fff;color:#000;border:2px solid #333;font-weight:700}
+body.proj .panel .opt b{background:#111;color:#fff}
+body.proj .panel .opt.right{background:#16703a;border-color:#16703a;color:#fff}
+body.proj .panel .opt.right b{background:#fff;color:#16703a}
+body.proj .panel .opt.wrong{background:#b3242a;border-color:#b3242a;color:#fff}
+body.proj .panel .opt.wrong b{background:#fff;color:#b3242a}
+body.proj .panel .tag{background:#111;color:#fff}
+body.proj .panel .tag.red{background:#b3242a;color:#fff}
+body.proj .panel .fb{color:#000;font-weight:500}
+body.proj .panel .fb .why{background:#e3f3e8;color:#0b3a1c;border-left-color:#16703a;font-weight:700}
+body.proj .panel .fb .bad{background:#fde6e6;color:#5c0a0a;border-left-color:#b3242a;font-weight:700}
+body.proj .panel .fb b{color:#16703a!important}
+body.proj .panel .big.in{background:#111;color:#fff}
+body.proj .panel .big.close{background:#b3242a;color:#fff}
+body.proj .panel .big.ok{background:#16703a;color:#fff}
+body.proj .panel .small{background:#fff;color:#000;border:2px solid #333;font-weight:700}
+body.proj .panel .go{background:#111;color:#fff}
+body.proj .panel .go.ghost{background:#fff;color:#000;border:2px solid #111}
+body.proj .panel .seg button{background:#fff;color:#000;border:2px solid #333;font-weight:700}
+body.proj .panel .seg button[aria-pressed=true]{background:#111;color:#fff;border-color:#111}
+body.proj .panel .names input{background:#fff;color:#000;border:2px solid #333}
+body.proj .panel .w{border-bottom-color:#b3242a}
+body.proj .panel p[style*="color:#e05050"],body.proj .panel .verdict[style*="color:#e05050"]{color:#b3242a!important}
+body.proj .panel .verdict[style*="color:#7fd29a"]{color:#16703a!important}
+body.proj .hud span{background:#000;border:2px solid #777;color:#fff;font-weight:700}
+body.proj .hud b{color:#ffd54a}
+body.proj .death .dt{filter:none!important;transform:none!important;color:#e00000;text-shadow:0 3px 0 #300;animation:dsub 1.2s ease .6s forwards}
+body.proj .death .ds{color:#fff;font-family:"Noto Sans TC",sans-serif}
+body.proj .mbox{color:#fff}
+body.proj .mbox .dim{color:#ddd}
+body.proj .panel.homeP{background:none;color:#fff;padding:14px 0 0;margin-top:0}
+body.proj .panel.homeP .dim{color:#e6e6e6;font-weight:700}
+body.proj .panel.homeP .small,body.proj .panel.homeP .seg button{background:#000;color:#fff;border:2px solid #cfcfcf}
+body.proj .panel.homeP .seg button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+body.proj .panel.homeP .names input{background:#000;color:#fff;border:2px solid #cfcfcf}
 footer{max-width:1100px;margin:auto;padding:20px max(3vw,12px) 30px;color:#6d685e;font-size:15px;border-top:1px solid var(--line)}
 @media (max-width:640px){
  body{font-size:17px}
@@ -214,6 +269,7 @@ footer{max-width:1100px;margin:auto;padding:20px max(3vw,12px) 30px;color:#6d685
  <div class="left">
  <div class="stage" id="stage">
   <canvas id="cv" width="320" height="180" aria-label="電梯和走廊的畫面"></canvas>
+  <div class="cap" id="cap" hidden><b id="capT"></b><span id="capS"></span></div>
   <div class="death" id="death" aria-live="assertive"><div class="dwrap"><div class="dt" id="dt"></div><div class="drips" id="drips"></div></div><div class="ds" id="ds"></div></div>
   <div class="ov" id="ov"></div>
  </div>
@@ -233,6 +289,7 @@ footer{max-width:1100px;margin:auto;padding:20px max(3vw,12px) 30px;color:#6d685
  <div class="fld"><span>倒數計時</span><div class="seg" id="timSeg"></div></div>
  <div class="fld"><span>電梯的燈（鬼進來一次滅一盞，全滅就停下）</span><div class="seg" id="litSeg"></div></div>
  <div class="fld"><span>恐怖程度</span><div class="seg" id="scaSeg"></div></div>
+ <div class="fld"><span>投影模式（教室大螢幕：題目區改成亮底黑字、字加粗、畫面調亮）</span><div class="seg" id="prjSeg"></div></div>
  <p class="dim">「降低驚嚇」沒有尖叫和鬼臉特寫，適合有學生很害怕的時候。點題目旁的燈可以暫停計時。</p>
  <div class="mrow"><button class="go" id="setClose" style="margin:0">完成</button></div>
 </div></div>
@@ -268,9 +325,9 @@ const KIND={voc:'生詞',gram:'語法',read:'閱讀',oral:'口說'};
 const NAMES=['第一組','第二組','第三組','第四組','第五組','第六組'];
 
 /* ======================== 狀態 ======================== */
-const S={sec:10,timer:true,lights:5,scare:'full',mute:false,groups:1,floors:30,names:NAMES.slice()};
+const S={sec:15,secV:2,timer:true,lights:5,scare:'full',mute:false,proj:false,groups:1,floors:30,names:NAMES.slice()};
 let RES=[],NEXTG=0,R=null,BUSY=false;
-try{const sv=JSON.parse(localStorage.getItem('b4l6-elevator')||'null');if(sv){Object.assign(S,sv.S||{});RES=sv.RES||[];NEXTG=sv.NEXTG||0}}catch(e){}
+try{const sv=JSON.parse(localStorage.getItem('b4l6-elevator')||'null');if(sv){Object.assign(S,sv.S||{});if(S.secV!==2){S.sec=15;S.secV=2}RES=sv.RES||[];NEXTG=sv.NEXTG||0}}catch(e){}
 function save(){try{localStorage.setItem('b4l6-elevator',JSON.stringify({S:S,RES:RES,NEXTG:NEXTG}))}catch(e){}}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -357,7 +414,7 @@ function lampHTML(){return '<span class="lampw"><span class="lt">倒數中</span
 /* ======================== 畫面 ======================== */
 const cv=$('#cv'),ctx=cv.getContext('2d');ctx.imageSmoothingEnabled=false;
 const W=320,H=180,OX=70,OY=24,OW=180,OH=156,VPX=160,VPY=86,FOC=62;
-const SC={crowd:[],cap:null,red:0,dead:false,door:0,doorT:0,fig:null,floor:20,shake:0,jump:0,win:0,ghostsIn:0,lightsLeft:5,inner:1,black:0,lobby:false,moving:false};
+const SC={crowd:[],red:0,dead:false,door:0,doorT:0,fig:null,floor:20,shake:0,jump:0,win:0,ghostsIn:0,lightsLeft:5,inner:1,black:0,lobby:false,moving:false};
 const LIGHTS=[{z:2.6,f:1,b:false},{z:6.5,f:1,b:false},{z:10.5,f:1,b:true},{z:14.5,f:1,b:false},{z:19,f:1,b:true},{z:24,f:1,b:false}];
 function mkCanvas(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
 const WALL=mkCanvas(W,H),NOISE=[0,1,2,3].map(()=>mkCanvas(W,H)),VIG=mkCanvas(W,H);
@@ -378,7 +435,7 @@ const WALL=mkCanvas(W,H),NOISE=[0,1,2,3].map(()=>mkCanvas(W,H)),VIG=mkCanvas(W,H
 })();
 const HEX={};function rgb(h){if(HEX[h])return HEX[h];const n=parseInt(h.slice(1),16);return HEX[h]=[n>>16&255,n>>8&255,n&255]}
 function sh(h,f){const c=rgb(h);return 'rgb('+Math.min(255,c[0]*f|0)+','+Math.min(255,c[1]*f|0)+','+Math.min(255,c[2]*f|0)+')'}
-function lightAt(z){let L=.05;LIGHTS.forEach(l=>{L+=.85*l.f/(1+(z-l.z)*(z-l.z)*.45)});return Math.min(1.2,L*Math.exp(-z*.075))}
+function lightAt(z){let L=.05;LIGHTS.forEach(l=>{L+=.85*l.f/(1+(z-l.z)*(z-l.z)*.45)});return S.proj?Math.min(1.35,L*Math.exp(-z*.06)*1.35+.07):Math.min(1.2,L*Math.exp(-z*.075))}
 function P(X,Y,z){return [VPX+X*FOC/z,VPY+(1.6-Y)*FOC/z]}
 function quad(a,b,c,d,col){ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.lineTo(c[0],c[1]);ctx.lineTo(d[0],d[1]);ctx.closePath();ctx.fill()}
 function corridor(t){
@@ -486,10 +543,10 @@ function frame(now){
   let dark=1-SC.inner;if(Math.random()<.02*SC.ghostsIn)dark=Math.max(dark,.7);
   if(dark>0){ctx.fillStyle='rgba(0,0,0,'+Math.min(.95,dark)+')';ctx.fillRect(0,0,W,H)}
  }
- ctx.globalAlpha=SC.jump?.6:.22;ctx.drawImage(NOISE[(Math.random()*4)|0],0,0);ctx.globalAlpha=1;ctx.drawImage(VIG,0,0);
+ ctx.globalAlpha=SC.jump?.6:(S.proj?.07:.22);ctx.drawImage(NOISE[(Math.random()*4)|0],0,0);ctx.globalAlpha=S.proj?.45:1;ctx.drawImage(VIG,0,0);ctx.globalAlpha=1;if(S.proj&&!SC.jump){ctx.globalCompositeOperation='screen';ctx.fillStyle='rgba(255,255,255,.06)';ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='source-over'}
  if(SC.red&&!SC.jump){ctx.fillStyle='rgba(140,0,0,'+(SC.red*(.8+.2*Math.sin(t*3)))+')';ctx.fillRect(0,0,W,H)}
  if(SC.black>0){ctx.fillStyle='rgba(0,0,0,'+SC.black+')';ctx.fillRect(0,0,W,H)}
- if(SC.cap&&!SC.jump){ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='rgba(0,0,0,.72)';ctx.fillRect(0,H-46,W,40);ctx.font='bold 15px "LXGW WenKai TC","Noto Sans TC",serif';ctx.fillStyle=SC.cap.c||'#efe9dc';ctx.fillText(SC.cap.t,W/2,H-34);ctx.font='11px "Noto Sans TC",sans-serif';ctx.fillStyle='#cfc8b8';ctx.fillText(SC.cap.s||'',W/2,H-16)}
+
  ctx.restore();
  if(BUZZ)BUZZ.gain.value=SC.door>.1&&!SC.lobby?.012*LIGHTS[0].f:0;
  if(SC.door>.5&&!SC.lobby&&!SC.jump&&Math.random()<dt*.9&&AC){SFX.note(TUNE[tuneI++%TUNE.length]/2,.035)}
@@ -522,12 +579,13 @@ function buildPlan(){
  const nGh=Math.round(n*.41),vs=shuf(pick(GHOSTS,'gh',nGh).map(v=>Object.assign({ghost:true},v)).concat(pick(HUMANS,'hu',n-nGh).map(v=>Object.assign({ghost:false},v))));
  slot.forEach((it,i)=>{it.v=vs[i];it.floor=S.floors-i});return slot;
 }
-function setOv(html){const o=$('#ov');if(html!=null){$('#tov').classList.remove('on');$('#stage').classList.remove('home');$('main').classList.remove('homeL')}if(html==null){o.classList.remove('on');o.innerHTML='';$('#stage').classList.remove('ovon');return}o.innerHTML='<div class="ovbox">'+html+'</div>';o.classList.add('on');$('#stage').classList.add('ovon')}
+function setOv(html){const o=$('#ov');if(html!=null){$('#tov').classList.remove('on');$('#stage').classList.remove('home');$('main').classList.remove('homeL')}if(html!=null)setCap(null);if(html==null){o.classList.remove('on');o.innerHTML='';$('#stage').classList.remove('ovon');return}o.innerHTML='<div class="ovbox">'+html+'</div>';o.classList.add('on');$('#stage').classList.add('ovon')}
 let TS=0,CFG=false;
-function titleScene(){clearInterval(TS);SC.crowd=[];SC.cap=null;SC.red=0;SC.dead=false;$('#stage').classList.add('home');$('main').classList.add('homeL');SC.door=.45;SC.doorT=.45;SC.fig={z:15,tz:null,look:'dress',vis:true,rev:false,x:.1};
+function titleScene(){clearInterval(TS);SC.crowd=[];setCap(null);SC.red=0;SC.dead=false;$('#stage').classList.add('home');$('main').classList.add('homeL');SC.door=.45;SC.doorT=.45;SC.fig={z:15,tz:null,look:'dress',vis:true,rev:false,x:.1};
  TS=setInterval(()=>{if(R||!SC.fig){clearInterval(TS);return}SC.black=.92;setTimeout(()=>{if(R||!SC.fig)return;const f=SC.fig;f.z=f.z>7?f.z-2.5:15;f.rev=f.z<9;f.x=(Math.random()-.5)*.8;SC.black=0},180)},3800)}
 function stopTitleScene(){clearInterval(TS);$('#stage').classList.remove('home');$('main').classList.remove('homeL');$('#tov').classList.remove('on');SC.fig=null;SC.door=0;SC.doorT=0;SC.black=0}
 function title(){
+ panel.classList.add('homeP');
  hideDeath();
  $('main').classList.remove('play');
  BUSY=false;stopLamp();stopSpeech();R=null;hud();titleScene();SC.lobby=false;SC.ghostsIn=0;SC.floor=S.floors;SC.inner=1;SC.black=0;SC.lightsLeft=S.lights||5;SC.lightsMax=S.lights||0;
@@ -551,11 +609,12 @@ function title(){
  $('#startB').onclick=()=>{if(!pend){RES=[];NEXTG=0;save()}startRun()};
 }
 async function startRun(){
+ panel.classList.remove('homeP');
  $('main').classList.add('play');
  ac();SFX.ambient();loadVoices();stopTitleScene();
  const gi=S.groups>1?NEXTG:0;
  R={g:gi,name:S.groups>1?S.names[gi]:'全班',plan:buildPlan(),i:0,rescued:0,saved:[],correct:0,asked:0,ghosts:0,saw:0,lightsLeft:S.lights||0};
- SC.crowd=[];SC.cap=null;SC.red=0;SC.dead=false;
+ SC.crowd=[];setCap(null);SC.red=0;SC.dead=false;
  SC.ghostsIn=0;SC.lightsLeft=R.lightsLeft;SC.lightsMax=S.lights||0;SC.floor=S.floors+1;SC.inner=1;SC.black=0;SC.lobby=false;SC.fig=null;SC.door=0;SC.doorT=0;
  setOv(null);hud();
  panel.innerHTML='<p class="verdict t">'+esc(R.name)+'走進了電梯。</p><p class="dim">門關上了。電梯從 '+S.floors+' 樓開始往下……</p>';
@@ -666,6 +725,7 @@ async function walkOut(n,looks,zmin,zmax,spd,gap){
  const plan=crowdOut(n,looks,zmin,zmax,spd);
  for(const p of plan){if(!R)return;const g={z:.9,tz:p.zt,x:0,tx:p.xt,look:p.look,vis:true,rev:false,back:true,spd:spd,minL:SC.red?.75:.5};SC.crowd.push(g);await sleep(gap)}
 }
+function setCap(c){const el=$('#cap');if(!c){el.hidden=true;return}const w=$('#stage').getBoundingClientRect().width;$('#capT').textContent=c.t;$('#capS').textContent=c.s||'';$('#capT').style.color=c.c||'';$('#capT').style.fontSize=Math.max(17,Math.round(w*.046))+'px';$('#capS').style.fontSize=Math.max(13,Math.round(w*.026))+'px';el.hidden=false}
 async function deathScreen(title,sub){
  const d=$('#death'),dr=$('#drips');$('#dt').textContent=title;$('#ds').textContent=sub;
  const box=$('#stage').getBoundingClientRect();let h='';
@@ -680,17 +740,17 @@ async function finalGhost(look,startZ){
  await sleep(900);SC.black=.85;await sleep(160);SC.black=0;g.z=Math.max(3.5,startZ*.5);await sleep(500);
  g.rush=true;g.tz=.6;g.spd=11;
  await new Promise(r=>{const iv=setInterval(()=>{if(g.z<=1.05){clearInterval(iv);r()}},25)});
- SC.cap=null;await scare(3000);g.vis=false;SC.crowd=[];
+ setCap(null);await scare(3000);g.vis=false;SC.crowd=[];
 }
 async function gameOver(){
  stopLamp();KEYS=null;const n=R.rescued,fl=SC.floor;
  panel.innerHTML='<p class="verdict t" style="color:#e05050">燈全滅了。</p><p class="dim">電梯停在 '+fl+' 樓……</p>';
  SC.inner=.55;SC.red=.18;SFX.slam();SC.shake=.5;await sleep(1400);if(!R)return;
- SC.cap={t:'燈全滅了，電梯停在 '+fl+' 樓',s:n?'救出的 '+n+' 個人推開電梯門，只能走樓梯下去……':'電梯裡只剩下你們……',c:'#ff8a80'};
+ setCap({t:'燈全滅了，電梯停在 '+fl+' 樓',s:n?'救出的 '+n+' 個人推開電梯門，只能走樓梯下去……':'電梯裡只剩下你們……',c:'#ff8a80'});
  SFX.door();SC.doorT=.7;await sleep(1600);if(!R)return;
  if(n)await walkOut(n,R.saved,3.2,6.5,.8,420);if(!R)return;
  await sleep(2200);if(!R)return;
- SC.cap={t:'走廊的燈，一盞一盞滅了。',s:'黑暗裡，有東西跑過來了——',c:'#ff8a80'};SC.dead=true;SC.inner=.35;SC.crowd.forEach(g=>g.minL=.25);await sleep(1800);if(!R)return;
+ setCap({t:'走廊的燈，一盞一盞滅了。',s:'黑暗裡，有東西跑過來了——',c:'#ff8a80'});SC.dead=true;SC.inner=.35;SC.crowd.forEach(g=>g.minL=.25);await sleep(1800);if(!R)return;
  await finalGhost('host',16);if(!R)return;
  await deathScreen('你們死了','電梯停在 '+fl+' 樓・救出 '+n+' 人');if(!R)return;
  SC.dead=false;SC.red=0;
@@ -700,10 +760,10 @@ async function arrive(){
  await ride(1);if(!R)return;SC.lobby=true;SC.fig=null;SFX.door();SC.doorT=1;await sleep(1200);SFX.relief();if(!R)return;
  const n=R.rescued;
  panel.innerHTML='<p class="verdict t" style="color:#7fd29a">到一樓了！</p><p class="dim">救出的人一個一個走出電梯……</p>';
- SC.cap={t:'到一樓了！',s:n?'救出 '+n+' 人，大家終於可以回家了。':'可是……沒有救到任何人。',c:'#9fe0b0'};
+ setCap({t:'到一樓了！',s:n?'救出 '+n+' 人，大家終於可以回家了。':'可是……沒有救到任何人。',c:'#9fe0b0'});
  if(n)await walkOut(n,R.saved,2.6,6,1.6,380);if(!R)return;
  await sleep(2400);if(!R)return;
- SC.cap={t:'……等一下。',s:R.ghosts?'電梯裡還有 '+R.ghosts+' 個「乘客」沒有走出來。':'大廳的燈，怎麼閃了一下？',c:'#ff8a80'};
+ setCap({t:'……等一下。',s:R.ghosts?'電梯裡還有 '+R.ghosts+' 個「乘客」沒有走出來。':'大廳的燈，怎麼閃了一下？',c:'#ff8a80'});
  SC.inner=.6;LIGHTS.forEach(l=>l.f=.1);SC.black=.6;await sleep(250);SC.black=0;await sleep(1500);if(!R)return;
  await finalGhost('dress',11);if(!R)return;
  await deathScreen('你們死了','逃到一樓・救出 '+n+' 人……可是，沒有人走出大廳');if(!R)return;
@@ -739,6 +799,7 @@ function renderSet(){
  segs('#timSeg',[['on','開'],['off','關']],S.timer?'on':'off',v=>{S.timer=v==='on'});
  segs('#litSeg',[[3,'3 盞'],[5,'5 盞'],[0,'不限']],S.lights,v=>{S.lights=+v});
  segs('#scaSeg',[['full','非常恐怖'],['soft','降低驚嚇']],S.scare,v=>{S.scare=v});
+ segs('#prjSeg',[['on','開'],['off','關']],S.proj?'on':'off',v=>{S.proj=v==='on';applyProj()});
 }
 function fsOn(){return !!(document.fullscreenElement||document.webkitFullscreenElement)}
 function fsLabel(){$('#fsBtn').textContent=(fsOn()||document.body.classList.contains('zoom'))?'離開全螢幕':'全螢幕'}
@@ -756,6 +817,8 @@ $('#setBtn').onclick=()=>{T.pause=true;if(T.el)T.el.classList.add('paused');rend
 $('#setClose').onclick=()=>{$('#setM').classList.remove('on');if(T.el){T.pause=false;T.el.classList.remove('paused')}if(!R)title()};
 let homeArm=0;
 $('#homeBtn').onclick=()=>{if(!R){title();return}if(Date.now()-homeArm<3000){R=null;title()}else{homeArm=Date.now();$('#homeBtn').textContent='再按一次確定';setTimeout(()=>$('#homeBtn').textContent='回到開頭',3000)}};
+function applyProj(){document.body.classList.toggle('proj',!!S.proj)}
+applyProj();
 title();
 })();
 </script>
