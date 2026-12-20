@@ -318,6 +318,20 @@ var SETS={
   {type:'open',q:'用「居然」說一件讓你很意外的事。',focus:'語法：居然',ex:['我第一次參加婚禮，居然在那裡遇到了高中老師。','這家小店的牛肉麵，居然比大飯店的還好吃。']},
   {type:'open',q:'給朋友一個建議，用「為了……起見」。',focus:'語法：為了……起見',ex:['為了方便起見，我們先在網路上買好車票吧。','為了健康起見，你晚上別再喝咖啡了。']},
   {type:'scale',q:'「婚禮辦得簡單一點比較好。」你同意嗎？',focus:'討論・學習目標 2、3',o:['非常不同意','不同意','還好','同意','非常同意'],note:'短文作者說「寧可辦得簡單自在點兒」。請同意和不同意的各說一個理由，盡量用本課語法，例如「看起來……，就是……」「為了……起見」「看在……的分上」。'}
+ ]},
+ B4L13:{book:'《時代華語》第四冊第十三課',title:'參觀機器人科技展',icon:'robot',qs:[
+  {type:'word',q:'說到「機器人」，你第一個想到什麼？請用一個詞回答。',focus:'暖身・學習目標 1',ex:['掃地','電影','方便','可怕','人工智慧']},
+  {type:'vote',q:'哪一句是對的？',focus:'語法：說什麼……也……',o:['這雙鞋太不舒服了，說什麼我也不再穿了。','這雙鞋太不舒服了，說什麼我也要再穿。','這雙鞋太不舒服了，我也說什麼不再穿了。','這雙鞋太不舒服了，說什麼我就不再穿了。'],a:0,note:'說什麼（S）也……：不管別人說什麼，都一定（不）做。「說什麼我也要再穿」前後矛盾；「說什麼」要放在「也」前面；這裡用「也」，不用「就」。'},
+  {type:'open',q:'用「說什麼……也……」說一件你一定要做或一定不做的事。',focus:'語法：說什麼……也……',ex:['我怕高，說什麼也不坐雲霄飛車。','下個月的考試，說什麼我也要考過。']},
+  {type:'open',q:'用「連……帶……」說說花了多少錢，或兩個一起做的動作。',focus:'語法：連……帶……',ex:['這次搬家連車費帶工錢一共花了五千塊。','他中文說得不好，連說帶比，店員終於聽懂了。']},
+  {type:'open',q:'給朋友一個建議，用「與其……，不如……」。',focus:'語法：與其……，不如……',ex:['與其每天熬夜念書，不如早一點起來念。','與其一直擔心考試，不如現在就開始複習。']},
+  {type:'vote',q:'在你的國家，哪一種自動化服務最常見？',focus:'學習目標 1、2・文化',o:['掃地機器人','自助結帳機','無人商店','無人駕駛巴士'],note:'臺灣已經有「無人商店」和「無人駕駛巴士」，不過到 2018 年都還在測試。你在你的國家用過哪些？'},
+  {type:'open',q:'用「是否」問一個你想知道的問題（比較正式的問法）。',focus:'語法：是否',ex:['請問這裡是否可以用信用卡付錢？','我不確定明天的課是否取消了。']},
+  {type:'open',q:'先說一句話，再用「換句話說」把意思說得更清楚。',focus:'語法：換句話說',ex:['這家店二十四小時營業，換句話說，你半夜也能來買東西。','他會說五種語言，換句話說，在很多國家工作都沒問題。']},
+  {type:'order',q:'把詞語排成一個句子。',focus:'語法：根本',o:['操作這台機器','根本','他','不會'],ans:'他根本不會操作這台機器',note:'S＋根本＋不／沒＋V：「根本」要放在「不」的前面，不說「不根本會」。'},
+  {type:'open',q:'用「根本沒……／根本不……」說一件你完全不會或完全沒做的事。',focus:'語法：根本',ex:['我根本不會騎機車，所以每天搭公車。','昨天太忙了，我根本沒空看手機。']},
+  {type:'open',q:'用「順著……」說怎麼走到一個地方，或怎麼做一件事。',focus:'語法：順著／順',ex:['順著指標走，就能找到停車場。','我們順著孩子的興趣，讓他去學畫畫。']},
+  {type:'scale',q:'「未來，機器人會取代大部分人的工作。」你同意嗎？',focus:'討論・學習目標 3、4',o:['非常不同意','不同意','還好','同意','非常同意'],note:'可晴覺得重複性高、危險的工作適合用機器，但文學、藝術沒辦法取代；短文的專家說自動化也創造了新的工作。請同意和不同意的各說一個理由，盡量用本課語法，例如「與其……不如……」「換句話說」「根本」。'}
  ]}
 };
 var LESSON='B4L5';
@@ -437,6 +451,8 @@ function drawBin(n){
   $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round"><path d="M46 30v-12h28v12" fill="none"/><rect x="18" y="30" width="84" height="76" rx="10" fill="#fff"/>'+(g?'<rect x="21" y="'+(103-g)+'" width="78" height="'+g+'" rx="7" fill="#F4A259" stroke="none"/>':'')+'<rect x="18" y="30" width="84" height="76" rx="10" fill="none"/><path d="M42 30v76M78 30v76" fill="none"/><circle cx="34" cy="110" r="4" fill="#1E2A23"/><circle cx="86" cy="110" r="4" fill="#1E2A23"/></g></svg>';return}
    if((SETS[LESSON]||{}).icon==='cake'){var h=Math.round(78*r);
   $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="ckc"><rect x="0" y="'+(108-h)+'" width="120" height="'+h+'"/></clipPath></defs><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round"><path d="M20 108h80v-24h-80zM30 84h60v-22h-60zM40 62h40v-20h-40z" fill="#fff"/><g clip-path="url(#ckc)" stroke="none"><path d="M20 108h80v-24h-80zM30 84h60v-22h-60zM40 62h40v-20h-40z" fill="#F4A6B8"/></g><path d="M20 108h80v-24h-80zM30 84h60v-22h-60zM40 62h40v-20h-40z" fill="none"/><path d="M60 42v-12" fill="none"/><path d="M60 30c-6-8-14 0-6 6l6 5 6-5c8-6 0-14-6-6z" fill="'+(r>=1?'#E05A4F':'#fff')+'"/>'+(r>=1?'<path d="M24 34l-8-6M96 26l8-6M20 58h-10" fill="none" stroke="#F2B100" stroke-width="4" stroke-linecap="round"/>':'')+'</g></svg>';return}
+   if((SETS[LESSON]||{}).icon==='robot'){var g=Math.round(44*r);
+  $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round"><path d="M60 22v-10" fill="none"/><circle cx="60" cy="10" r="5" fill="'+(r>=1?'#F2C14E':'#fff')+'"/><rect x="30" y="22" width="60" height="34" rx="9" fill="#fff"/><circle cx="47" cy="38" r="5" fill="'+(r>=1?'#2A6F97':'#1E2A23')+'"/><circle cx="73" cy="38" r="5" fill="'+(r>=1?'#2A6F97':'#1E2A23')+'"/><path d="M50 49h20" fill="none"/><rect x="24" y="62" width="72" height="48" rx="8" fill="#fff"/>'+(g?'<rect x="27" y="'+(107-g)+'" width="66" height="'+g+'" rx="5" fill="#7FB7D9" stroke="none"/>':'')+'<rect x="24" y="62" width="72" height="48" rx="8" fill="none"/><path d="M24 74h-12v24M96 74h12v24" fill="none"/><circle cx="60" cy="86" r="7" fill="none"/>'+(r>=1?'<path d="M18 30l-8-6M102 30l8-6M14 56h-10M106 56h10" fill="none" stroke="#F2B100" stroke-width="4" stroke-linecap="round"/>':'')+'</g></svg>';return}
  if((SETS[LESSON]||{}).icon==='thermo'){var g=Math.round(70*r);
   $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round"><rect x="50" y="10" width="20" height="84" rx="10" fill="#fff"/><circle cx="60" cy="98" r="15" fill="#E05A4F"/>'+(g?'<rect x="54" y="'+(90-g)+'" width="12" height="'+(g+4)+'" rx="6" fill="#E05A4F" stroke="none"/>':'')+'<rect x="50" y="10" width="20" height="84" rx="10" fill="none"/><path d="M74 26h10M74 42h10M74 58h10M74 74h10" fill="none"/>'+(r>=1?'<path d="M28 30l-8-6M92 22l8-6M24 56h-10" fill="none" stroke="#F2B100" stroke-width="4" stroke-linecap="round"/>':'')+'</g></svg>';return}
  if((SETS[LESSON]||{}).icon==='stick'){var g=Math.round(78*r);
