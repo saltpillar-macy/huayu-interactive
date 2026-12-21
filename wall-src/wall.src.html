@@ -359,6 +359,20 @@ var SETS={
   {type:'open',q:'用「竟然」說一件讓你很意外的事。',focus:'語法：竟然',ex:['我的貓竟然會自己開冰箱。','我第一次來臺灣，竟然在捷運上遇到了高中同學。']},
   {type:'open',q:'用「從此」說一個你生活上的改變。',focus:'語法：從此',ex:['我看了一部關於海洋的電影，從此不再用塑膠吸管。','我在臺灣吃了一次臭豆腐，從此每個星期都想吃。']},
   {type:'scale',q:'「古老的傳說到了現代，還是很有意義。」你同意嗎？',focus:'討論・學習目標',o:['非常不同意','不同意','還好','同意','非常同意'],note:'接短文問題第 6、7 題：請同意和不同意的同學各說一個理由。'}
+ ]},
+ B4L15:{book:'《時代華語》第四冊第十五課',title:'到臺北故宮一遊',icon:'vase',qs:[
+  {"type": "word", "q": "說到「博物館」，你第一個想到什麼？請用一個詞回答。", "focus": "暖身・學習目標 1", "ex": ["文物", "安靜", "門票"]},
+  {"type": "vote", "q": "哪一句是對的？", "focus": "語法：不到", "o": ["他來臺灣還不到半年。", "他來臺灣還不夠半年。", "他來臺灣還到不半年。", "他來臺灣不到還半年。"], "a": 0, "note": "「不到＋Nu＋M」表示達不到那個數量；「不夠」是比需要的少，不用在時間長短上。"},
+  {"type": "open", "q": "用「還不到……的程度」說一件小事。", "focus": "語法：不到", "ex": ["我只是有點兒餓，還不到要吃大餐的程度。", "外面有點兒冷，還不到要穿大衣的程度。"]},
+  {"type": "open", "q": "大家對你有什麼誤會？用「其實我並不／並沒有……」說一說。", "focus": "語法：並不／並沒（有）", "ex": ["大家以為我很會唱歌，其實我並不會唱。", "同學以為我是學霸，其實我並沒有那麼用功。"]},
+  {"type": "open", "q": "用「一一」說你一個一個做完的事。", "focus": "語法：一一", "ex": ["出門前，我把桌上的東西一一整理好。", "我每天早上先把訊息一一回覆。"]},
+  {"type": "vote", "q": "你最想去哪一種博物館？", "focus": "對話・學習目標 2", "o": ["歷史博物館", "美術館", "科學博物館", "自然博物館"], "note": "臺北故宮有北院（臺北）和南院（嘉義）；官方網站有最新的展覽資訊。"},
+  {"type": "scale", "q": "「有價值的私人文物，應該捐給博物館。」你同意嗎？", "focus": "討論・學習目標 4", "o": ["非常不同意", "不同意", "還好", "同意", "非常同意"], "note": "接下來的小辯論：選「應該捐」或「不一定」一邊說理由。"},
+  {"type": "open", "q": "用「再度」說一個你想再去一次的地方或想再做一次的事。", "focus": "語法：再度", "ex": ["去年我去了花蓮，今年暑假想再度去那裡爬山。", "那家餐廳太好吃了，我下個月一定要再度去吃。"]},
+  {"type": "open", "q": "用「每當……的時候，我就……」說你的習慣。", "focus": "語法：每當……的時候／時", "ex": ["每當考完試的時候，我就去吃一頓好的。", "每當壓力很大時，我就去跑步。"]},
+  {"type": "order", "q": "把詞語排成一個句子。", "focus": "語法：把……V得……", "o": ["感動得", "那部電影", "一直哭", "把", "大家"], "ans": "那部電影把大家感動得一直哭", "note": "「A把B＋V得＋結果」：A 在前，「把」接 B，「得」後面放結果。"},
+  {"type": "open", "q": "用「把……V得／Vs得……」說一件很誇張的事。", "focus": "語法：把……V得／Vs得＋【情況狀態短句】", "ex": ["昨天的作業把我累得十二點才睡。", "我的貓把沙發抓得破破爛爛的。"]},
+  {"type": "open", "q": "用「至」寫一句正式的告示（時間或地點）。", "focus": "語法：至", "ex": ["圖書館開放時間：週一至週五。", "有問題請至櫃台詢問。"]}
  ]}
 };
 var LESSON='B4L5';
@@ -470,6 +484,8 @@ function drawVote(q,L,box){
 }
 function drawBin(n){
  var r=Math.min(1,n/Math.max(1,S.exp)),h=Math.round(70*r);
+ if((SETS[LESSON]||{}).icon==='vase'){var hv=Math.round(92*r),VP='M48 14h24v8c0 6 22 16 22 40c0 26-14 44-34 44s-34-18-34-44c0-24 22-34 22-40z';
+  $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="vsc"><rect x="0" y="'+(108-hv)+'" width="120" height="'+hv+'"/></clipPath></defs><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round"><path d="'+VP+'" fill="#fff"/><g clip-path="url(#vsc)" stroke="none"><path d="'+VP+'" fill="#CFE3F2"/><path d="M30 62q30 14 60 0M32 82q28 12 56 0" fill="none" stroke="#2A5DA8" stroke-width="5"/><circle cx="60" cy="72" r="6" fill="#2A5DA8"/></g><path d="'+VP+'" fill="none"/><path d="M44 14h32" fill="none"/>'+(r>=1?'<path d="M20 28l-8-6M100 28l8-6M16 60h-10M104 60h10" fill="none" stroke="#F2B100" stroke-width="4" stroke-linecap="round"/>':'')+'</g></svg>';return}
  if((SETS[LESSON]||{}).icon==='mooncake'){var hh=Math.round(84*r);
   $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="mkc"><rect x="0" y="'+(102-hh)+'" width="120" height="'+hh+'"/></clipPath></defs><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round"><circle cx="60" cy="60" r="42" fill="#fff"/><g clip-path="url(#mkc)" stroke="none"><circle cx="60" cy="60" r="42" fill="#D99A4E"/></g><circle cx="60" cy="60" r="42" fill="none"/><circle cx="60" cy="60" r="26" fill="none"/><path d="M60 22v8M60 90v8M22 60h8M90 60h8M33 33l6 6M81 81l6 6M33 87l6-6M81 39l6-6" fill="none"/>'+(r>=1?'<circle cx="60" cy="60" r="12" fill="#F2A33A"/><path d="M14 22l-8-6M106 20l8-6M10 104h-8" fill="none" stroke="#F2B100" stroke-width="4" stroke-linecap="round"/>':'')+'</g></svg>';return}
  if((SETS[LESSON]||{}).icon==='cup'){var g=Math.round(54*r);
