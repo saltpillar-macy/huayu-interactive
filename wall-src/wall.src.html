@@ -346,6 +346,19 @@ var SETS={
   {type:'open',q:'用「針對……」說說一個產品、一個活動或一門課是給誰的。',focus:'語法：針對',ex:['這家健身房針對上班族，開了晚上十點以後的課。','這本雜誌是針對大學生寫的，內容都跟找工作有關。']},
   {type:'open',q:'用「有……，就有……」或「沒有……，就沒有……」說說你學中文或工作的心得。',focus:'語法：有……，就有……／沒有……，就沒有……',ex:['有興趣，就有動力。','沒有每天開口說，就沒有流利的中文。']},
   {type:'scale',q:'「年輕人應該先找穩定的工作，不要急著追夢。」你同意嗎？',focus:'討論・學習目標 2',o:['非常不同意','不同意','還好','同意','非常同意'],note:'齊柏林放下了穩定的收入去追夢；馬經理說找工作就像投資。請同意和不同意的各說一個理由，盡量用本課語法，例如「哪怕……也……」「有……就有……」「基本上」。接著進入小辯論「為了夢想，可以辭掉穩定的工作嗎？」'}
+ ]},
+ B4L14:{book:'《時代華語》第四冊第十四課',title:'做月餅，慶中秋',icon:'mooncake',qs:[
+  {type:'word',q:'說到「中秋節」，你第一個想到什麼？請用一個詞回答。',focus:'暖身・學習目標 1',ex:['月餅','月亮','烤肉']},
+  {type:'open',q:'用「還不就是……」說說你的週末通常做什麼。',focus:'語法：還不就是……',ex:['週末能做什麼？還不就是在家洗衣服、打掃？','還不就是跟朋友去喝咖啡？']},
+  {type:'vote',q:'哪一句是對的？',focus:'語法：算是／不算',o:['走路三十分鐘，不算遠。','走路三十分鐘，算不是遠。','走路三十分鐘，不遠算。','走路三十分鐘，沒算遠。'],a:0,note:'否定說「不算」，不說「算不是」「沒算」；「算是／不算」放在要說的情況前面。'},
+  {type:'open',q:'用「算是／不算」說說：你覺得自己算是早起的人嗎？',focus:'語法：算是／不算',ex:['我每天七點起床，算是早起吧。','我常常中午才起床，不算早起的人。']},
+  {type:'open',q:'想一個你要感謝的人，用「沒有……，哪裡能……呢？」說一句。',focus:'語法：沒有……，怎麼／哪裡＋有／能……（呢）？',ex:['沒有我室友，我哪裡能這麼快習慣臺灣的生活呢？','沒有爸媽的支持，我哪裡能來臺灣念書呢？']},
+  {type:'open',q:'看看教室裡或窗外，用「看樣子」說一句。',focus:'語法：看樣子',ex:['外面的人都穿外套，看樣子天氣變冷了。','老師一直看手錶，看樣子快下課了。']},
+  {type:'vote',q:'在你的國家，過節的時候全家人通常一起做什麼？',focus:'對話・文化',o:['一起吃大餐','一起拜拜或去教堂','一起出去玩','各過各的'],note:'臺灣人過中秋節常吃月餅、柚子，晚上跟家人朋友烤肉、賞月。'},
+  {type:'order',q:'把詞語排成一個句子。',focus:'語法：竟然',o:['竟然','這家店的','賣完了','蛋黃月餅'],ans:'這家店的蛋黃月餅竟然賣完了',note:'「竟然」只能放在主語後面、動詞前面（「居然」才可以放在句子最前面）。'},
+  {type:'open',q:'用「竟然」說一件讓你很意外的事。',focus:'語法：竟然',ex:['我的貓竟然會自己開冰箱。','我第一次來臺灣，竟然在捷運上遇到了高中同學。']},
+  {type:'open',q:'用「從此」說一個你生活上的改變。',focus:'語法：從此',ex:['我看了一部關於海洋的電影，從此不再用塑膠吸管。','我在臺灣吃了一次臭豆腐，從此每個星期都想吃。']},
+  {type:'scale',q:'「古老的傳說到了現代，還是很有意義。」你同意嗎？',focus:'討論・學習目標',o:['非常不同意','不同意','還好','同意','非常同意'],note:'接短文問題第 6、7 題：請同意和不同意的同學各說一個理由。'}
  ]}
 };
 var LESSON='B4L5';
@@ -457,6 +470,8 @@ function drawVote(q,L,box){
 }
 function drawBin(n){
  var r=Math.min(1,n/Math.max(1,S.exp)),h=Math.round(70*r);
+ if((SETS[LESSON]||{}).icon==='mooncake'){var hh=Math.round(84*r);
+  $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="mkc"><rect x="0" y="'+(102-hh)+'" width="120" height="'+hh+'"/></clipPath></defs><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round"><circle cx="60" cy="60" r="42" fill="#fff"/><g clip-path="url(#mkc)" stroke="none"><circle cx="60" cy="60" r="42" fill="#D99A4E"/></g><circle cx="60" cy="60" r="42" fill="none"/><circle cx="60" cy="60" r="26" fill="none"/><path d="M60 22v8M60 90v8M22 60h8M90 60h8M33 33l6 6M81 81l6 6M33 87l6-6M81 39l6-6" fill="none"/>'+(r>=1?'<circle cx="60" cy="60" r="12" fill="#F2A33A"/><path d="M14 22l-8-6M106 20l8-6M10 104h-8" fill="none" stroke="#F2B100" stroke-width="4" stroke-linecap="round"/>':'')+'</g></svg>';return}
  if((SETS[LESSON]||{}).icon==='cup'){var g=Math.round(54*r);
   $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round"><path d="M20 44h66v34c0 18-14 30-33 30s-33-12-33-30z" fill="#fff"/>'+(g?'<path d="M23 '+(105-g)+'h60v'+Math.max(0,g-24)+'c0 14-12 24-30 24s-30-10-30-24z" fill="#C98B4E" stroke="none"/>':'')+'<path d="M20 44h66v34c0 18-14 30-33 30s-33-12-33-30z" fill="none"/><path d="M86 54c14 0 16 22 0 22" fill="none"/><path d="M14 112h80" fill="none"/>'+(r>=1?'<path d="M40 34c-6-8 6-12 0-22M56 34c-6-8 6-12 0-22M72 34c-6-8 6-12 0-22" fill="none" stroke="#9AA59F" stroke-width="3" stroke-linecap="round"/>':'')+'</g></svg>';return}
  if((SETS[LESSON]||{}).icon==='pencil'){var g=Math.round(68*r);
