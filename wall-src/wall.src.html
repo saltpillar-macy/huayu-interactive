@@ -373,6 +373,20 @@ var SETS={
   {"type": "order", "q": "把詞語排成一個句子。", "focus": "語法：把……V得……", "o": ["感動得", "那部電影", "一直哭", "把", "大家"], "ans": "那部電影把大家感動得一直哭", "note": "「A把B＋V得＋結果」：A 在前，「把」接 B，「得」後面放結果。"},
   {"type": "open", "q": "用「把……V得／Vs得……」說一件很誇張的事。", "focus": "語法：把……V得／Vs得＋【情況狀態短句】", "ex": ["昨天的作業把我累得十二點才睡。", "我的貓把沙發抓得破破爛爛的。"]},
   {"type": "open", "q": "用「至」寫一句正式的告示（時間或地點）。", "focus": "語法：至", "ex": ["圖書館開放時間：週一至週五。", "有問題請至櫃台詢問。"]}
+ ]},
+ B4L16:{book:'《時代華語》第四冊第十六課',title:'看奧運，聊體育',icon:'medal',qs:[
+  {"type": "word", "q": "說到「奧運」，你第一個想到什麼？請用一個詞回答。", "focus": "暖身・學習目標 1", "ex": ["金牌", "五環", "加油"]},
+  {"type": "open", "q": "用「我向來……」介紹你的一個習慣。", "focus": "語法：向來", "ex": ["我向來不吃早餐，只喝一杯咖啡。", "我向來很會存錢，每個月都存三千塊。"]},
+  {"type": "open", "q": "有人說：「打工會影響學習。」你不同意，怎麼回答？用「話不能這麼說，……」。", "focus": "語法：話不能這麼說", "ex": ["話不能這麼說，打工的時候可以練習中文。", "話不能這麼說，我打工以後更會安排時間了。"]},
+  {"type": "order", "q": "把詞語排成一個句子。", "focus": "語法：一口氣", "o": ["三杯", "一口氣", "珍珠奶茶", "姊姊", "喝了"], "ans": "姊姊一口氣喝了三杯珍珠奶茶", "note": "「一口氣」放在主語後面、動詞前面；數量放在動詞後面。"},
+  {"type": "open", "q": "用「一口氣」說一件你一次就做完的事。", "focus": "語法：一口氣", "ex": ["昨天晚上我一口氣寫了五封信。", "我昨天一口氣洗了一個月的衣服。"]},
+  {"type": "open", "q": "提醒你的同學或室友一件事：「你再不……，就……」。", "focus": "語法：再不……就……", "ex": ["你再不倒垃圾，廚房就臭死了。", "你再不交房租，房東就要來找你了。"]},
+  {"type": "vote", "q": "在你的國家，哪一種運動最受歡迎？", "focus": "對話・學習目標 2", "o": ["足球", "籃球", "棒球", "其他"], "note": "選「其他」的人，請說說是什麼運動。在臺灣，棒球和籃球都很受歡迎。"},
+  {"type": "open", "q": "班上要辦派對，你負責什麼？用「……由我來……」說一說。", "focus": "語法：由……來……", "ex": ["音樂由我來選，我最會選歌。", "拍照由我來負責，我有一臺新相機。"]},
+  {"type": "open", "q": "用「關於……，我想問……」問同學一個問題。", "focus": "語法：關於", "ex": ["關於你的國家，我想問冬天冷不冷。", "關於這個週末，我想問大家有沒有空。"]},
+  {"type": "vote", "q": "哪一句是對的？", "focus": "語法：即使……也……", "o": ["即使沒有錢，他也很快樂。", "即使沒有錢，可是他很快樂。", "即使沒有錢，他很快樂。", "也沒有錢，即使他很快樂。"], "a": 0, "note": "「即使」後面要配「也」，「也」放在主語後面；「可是」要配「雖然」。"},
+  {"type": "open", "q": "有什麼事你一定會做？用「即使……，我也……」說一說。", "focus": "語法：即使……也……", "ex": ["即使很晚才回家，我也會先洗澡再睡。", "即使沒有人陪我，我也會去看那部電影。"]},
+  {"type": "scale", "q": "「大會讓那兩位選手參加下一場比賽，很公平。」你同意嗎？", "focus": "討論・學習目標 3、4", "o": ["非常不同意", "不同意", "還好", "同意", "非常同意"], "note": "接下來的小辯論：選「公平」或「不公平」一邊說理由。"}
  ]}
 };
 var LESSON='B4L5';
@@ -484,6 +498,8 @@ function drawVote(q,L,box){
 }
 function drawBin(n){
  var r=Math.min(1,n/Math.max(1,S.exp)),h=Math.round(70*r);
+ if((SETS[LESSON]||{}).icon==='medal'){var hm=Math.round(64*r);
+  $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="mdc"><rect x="0" y="'+(110-hm)+'" width="120" height="'+hm+'"/></clipPath></defs><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round"><path d="M34 6h20l12 38-14 6z" fill="#2A5DA8"/><path d="M86 6h-20l-12 38 14 6z" fill="#D9574B"/><circle cx="60" cy="78" r="32" fill="#fff"/><g clip-path="url(#mdc)" stroke="none"><circle cx="60" cy="78" r="32" fill="#F2C14E"/></g><circle cx="60" cy="78" r="32" fill="none"/><circle cx="60" cy="78" r="22" fill="none"/><path d="M53 70l9-6v28" fill="none" stroke-width="5" stroke-linecap="round"/>'+(r>=1?'<path d="M18 62l-9-6M102 62l9-6M14 88h-10M106 88h10" fill="none" stroke="#F2B100" stroke-width="4" stroke-linecap="round"/>':'')+'</g></svg>';return}
  if((SETS[LESSON]||{}).icon==='vase'){var hv=Math.round(92*r),VP='M48 14h24v8c0 6 22 16 22 40c0 26-14 44-34 44s-34-18-34-44c0-24 22-34 22-40z';
   $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="vsc"><rect x="0" y="'+(108-hv)+'" width="120" height="'+hv+'"/></clipPath></defs><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round"><path d="'+VP+'" fill="#fff"/><g clip-path="url(#vsc)" stroke="none"><path d="'+VP+'" fill="#CFE3F2"/><path d="M30 62q30 14 60 0M32 82q28 12 56 0" fill="none" stroke="#2A5DA8" stroke-width="5"/><circle cx="60" cy="72" r="6" fill="#2A5DA8"/></g><path d="'+VP+'" fill="none"/><path d="M44 14h32" fill="none"/>'+(r>=1?'<path d="M20 28l-8-6M100 28l8-6M16 60h-10M104 60h10" fill="none" stroke="#F2B100" stroke-width="4" stroke-linecap="round"/>':'')+'</g></svg>';return}
  if((SETS[LESSON]||{}).icon==='mooncake'){var hh=Math.round(84*r);
