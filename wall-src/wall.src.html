@@ -441,6 +441,19 @@ var SETS={
   {"type": "open", "q": "早飯吃什麼，你才吃得飽？", "focus": "語法：V 飽", "ex": ["吃兩個包子，我就吃得飽。", "只喝一杯牛奶，我吃不飽。"]},
   {"type": "order", "q": "把詞語排成一個句子。", "focus": "語法：對……有興趣", "o": ["韓國音樂", "很", "妹妹", "有興趣", "對"], "ans": "妹妹對韓國音樂很有興趣", "note": "「對＋什麼」放在「很有興趣」前面。"},
   {"type": "open", "q": "你對什麼最有興趣？用「我對……」回答。", "focus": "語法：對……有興趣", "ex": ["我對做菜很有興趣。", "我對足球很有興趣。"]}
+ ]},
+ B2L6:{book:'《時代華語》第二冊第六課',title:'我們去 KTV 唱歌吧！',icon:'mic',qs:[
+  {"type": "word", "q": "說到「KTV」，你第一個想到什麼？請用一個詞回答。", "focus": "暖身・學習目標 1", "ex": ["唱歌", "朋友", "麥克風"]},
+  {"type": "open", "q": "今天來上課以前，你做好了什麼事？用「我……好了」回答。", "focus": "語法：V 好", "ex": ["我把作業寫好了。", "我的早餐買好了。"]},
+  {"type": "open", "q": "你做錯過什麼事？用「我……錯了……」回答。", "focus": "語法：V 錯", "ex": ["我坐錯了火車。", "我叫錯了老師的名字。"]},
+  {"type": "open", "q": "小時候，誰教會你做什麼事？用「……教會我……」回答。", "focus": "語法：V 會", "ex": ["奶奶教會我包餃子。", "哥哥教會我騎機車。"]},
+  {"type": "vote", "q": "哪一句是對的？", "focus": "語法：什麼……就……什麼", "o": ["你想喝哪一杯就喝哪一杯。", "你想喝哪一杯就喝。", "你就想喝哪一杯喝哪一杯。", "你哪一杯想喝就哪一杯喝。"], "a": 0, "note": "「哪一杯」要說兩次，都放在「喝」後面。"},
+  {"type": "open", "q": "你有一百萬！用「想……什麼就……什麼」說說你的生活。", "focus": "語法：什麼……就……什麼", "ex": ["我想吃什麼就吃什麼。", "我想去哪裡就去哪裡。"]},
+  {"type": "open", "q": "同學說：「中文好難，我不想學了。」用「你會……的」回答他。", "focus": "語法：會……的", "ex": ["你會越來越好的。", "你一定會說得很流利的。"]},
+  {"type": "open", "q": "今天下課以後，你要做什麼？用「等……，我就……」回答。", "focus": "語法：等……，就……", "ex": ["等下課了，我就去買晚飯。", "等我回到家，我就洗澡。"]},
+  {"type": "vote", "q": "在你的國家，年輕人最喜歡在哪裡慶祝生日？", "focus": "對話・學習目標 2、3", "o": ["家裡", "餐廳", "KTV", "酒吧或是舞廳"], "note": "台灣的 KTV 二十四小時都能唱，也有吃到飽，很多年輕人在那裡過生日。"},
+  {"type": "open", "q": "你買過什麼很便宜的東西？用「……才……塊」回答。", "focus": "語法：才＋數量", "ex": ["我的雨傘才九十九塊。", "這杯紅茶才二十塊。"]},
+  {"type": "open", "q": "什麼事讓你很開心，或是很生氣？用「……讓我很……」回答。", "focus": "語法：讓", "ex": ["放假讓我很開心。", "排隊排很久讓我很生氣。"]}
  ]}
 };
 var LESSON='B4L5';
@@ -556,6 +569,9 @@ function drawBin(n){
   lp.forEach(function(p,i){var o=i<on,x=p[0],y=p[1];
    lh+='<path d="M'+x+' '+(y-(i<3?16:28))+'v'+(i<3?4:16)+'" fill="none"/>'+(o?'<circle cx="'+x+'" cy="'+y+'" r="20" fill="#F2C14E" opacity=".35" stroke="none"/>':'')+'<ellipse cx="'+x+'" cy="'+y+'" rx="14.5" ry="12" fill="'+(o?'#D9574B':'#fff')+'"/><path d="M'+x+' '+(y-12)+'v24M'+(x-7)+' '+(y-10)+'q-4 10 0 20M'+(x+7)+' '+(y-10)+'q4 10 0 20" fill="none" stroke-width="1.6"/><path d="M'+(x-6)+' '+(y-12)+'h12M'+(x-6)+' '+(y+12)+'h12" stroke="'+(o?'#C98A1B':'#1E2A23')+'" stroke-width="4"/><path d="M'+x+' '+(y+14)+'v8" fill="none" stroke-width="2.4"/>'});
   $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#rough)" stroke="#1E2A23" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10q56 18 112 0" fill="none"/>'+lh+(r>=1?'<path d="M41 50v8M37 54h8M79 50v8M75 54h8" stroke="#C98A1B" fill="none"/>':'')+'</g></svg>';return}
+ if((SETS[LESSON]||{}).icon==='mic'){var g=Math.round(44*r),NT=[[14,40],[96,34],[10,76],[100,72],[26,18],[88,14]],m=Math.round(6*r),nt='';
+  for(var z=0;z<m;z++)nt+='<text x="'+NT[z][0]+'" y="'+NT[z][1]+'" font-size="24" text-anchor="middle" fill="'+(z%2?'#E07A3F':'#5B3F8C')+'" stroke="none">'+(z%2?'♫':'♪')+'</text>';
+  $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="mcc"><rect x="0" y="'+(62-g)+'" width="120" height="'+(g+2)+'"/></clipPath></defs><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M50 62h20l-4 44h-12z" fill="#4A5560"/><circle cx="60" cy="42" r="22" fill="#fff"/><g clip-path="url(#mcc)" stroke="none"><circle cx="60" cy="42" r="21" fill="#E8697D"/></g><circle cx="60" cy="42" r="22" fill="none"/><path d="M42 30l36 24M42 54l36-24M39 42h42" fill="none" stroke-width="1.8"/><rect x="46" y="58" width="28" height="9" rx="4" fill="#F2B100"/>'+(r>=1?'<path d="M60 12v-8M34 22l-6-6M86 22l6-6" fill="none" stroke="#F2B100" stroke-width="4"/>':'')+'</g>'+nt+'</svg>';return}
  if((SETS[LESSON]||{}).icon==='heart'){var hh=Math.round(78*r),HP='M60 100C8 66 14 24 40 24c12 0 18 8 20 16c2-8 8-16 20-16c26 0 32 42-20 76z';
   $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="htc"><rect x="0" y="'+(101-hh)+'" width="120" height="'+hh+'"/></clipPath></defs><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="'+HP+'" fill="#fff"/><g clip-path="url(#htc)" stroke="none"><path d="'+HP+'" fill="#E8697D"/></g><path d="'+HP+'" fill="none"/><path d="M47 52v4M73 52v4M48 66q12 11 24 0" fill="none" stroke-width="4"/>'+(r>=1?'<path d="M14 26l-6-6M106 26l6-6M60 14v-8M8 62h-6M112 62h6" fill="none" stroke="#F2B100" stroke-width="4"/>':'')+'</g></svg>';return}
  if((SETS[LESSON]||{}).icon==='apartment'){var wn=Math.round(12*r),wx='';
