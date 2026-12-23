@@ -400,6 +400,20 @@ var SETS={
   {"type": "vote", "q": "朋友找你出去玩，你不能去。你會怎麼說？", "focus": "對話・學習目標 1", "o": ["說「不能去」，再說為什麼", "只說「我不能去」", "說「下次吧」", "說「我想一想」"], "note": "在台灣，大家說不能去的時候，常常會說為什麼，這樣比較客氣。"},
   {"type": "open", "q": "你回家以後，把什麼東西放在哪裡？用「我把……放在……」回答。", "focus": "語法：把……在／到", "ex": ["我把鑰匙放在門旁邊。", "我把外套放在床上。"]},
   {"type": "open", "q": "怎麼樣才能認識很多朋友？用「要……，才……」回答。", "focus": "語法：……，才……", "ex": ["要常常跟人聊天，才會有很多朋友。", "要參加活動，才能認識新朋友。"]}
+ ]},
+ B2L1:{book:'《時代華語》第二冊第一課',title:'認識新朋友',icon:'heart',qs:[
+  {"type": "word", "q": "說到「認識新朋友」，你第一個想到什麼？請用一個詞回答。", "focus": "暖身・學習目標 2", "ex": ["學校", "緊張", "網路"]},
+  {"type": "open", "q": "用「……一下」請同學幫你一個忙。", "focus": "語法：V 一下", "ex": ["你可以幫我拿一下書嗎？", "請你教我一下這個字。"]},
+  {"type": "open", "q": "朋友第一次來台灣，用「你最好……」給他一個建議。", "focus": "語法：最好", "ex": ["你最好帶一把雨傘。", "你最好先換一點兒錢。"]},
+  {"type": "open", "q": "用「不但……，也……」介紹你的國家。", "focus": "語法：不但……，也……", "ex": ["我的國家不但很大，海也很漂亮。", "我的國家不但水果多，東西也很便宜。"]},
+  {"type": "open", "q": "用「我……完，就……」說今天下課以後的事。", "focus": "語法：V 完", "ex": ["我吃完飯，就去運動。", "我買完東西，就回家。"]},
+  {"type": "vote", "q": "在你的國家，大家最常怎麼認識新朋友？", "focus": "對話・學習目標 2", "o": ["在學校", "上班的地方", "朋友介紹", "在網路上"], "note": "現在很多人在網路上認識新朋友，第一次見面最好去人多的地方。"},
+  {"type": "open", "q": "上課的時候，你喜歡坐在哪裡？用「我喜歡坐在……」回答。", "focus": "語法：V 在＋地方", "ex": ["我喜歡坐在老師前面。", "我喜歡坐在門旁邊。"]},
+  {"type": "open", "q": "你送過什麼禮物？用「我送給……」說一句話。", "focus": "語法：V 給＋人", "ex": ["我送給媽媽一條圍巾。", "我送給同學一杯咖啡。"]},
+  {"type": "open", "q": "用「我一邊……，一邊……」說一句話。", "focus": "語法：一邊……，一邊……", "ex": ["我一邊洗澡，一邊唱歌。", "我一邊打掃，一邊聽歌。"]},
+  {"type": "vote", "q": "哪一句是對的？", "focus": "語法：雖然……，可是……", "o": ["雖然他很忙，可是常常運動。", "雖然他很忙，所以常常運動。", "他很忙雖然，可是常常運動。", "可是他很忙，雖然常常運動。"], "a": 0, "note": "先說「雖然」，後面用「可是」，不用「所以」。"},
+  {"type": "open", "q": "用「雖然……，可是……」說一個你喜歡的東西。", "focus": "語法：雖然……，可是……", "ex": ["雖然咖啡很苦，可是我很喜歡喝。", "雖然這雙鞋很舊，可是很好穿。"]},
+  {"type": "open", "q": "用「……呢！」說一件讓大家覺得「真的嗎？」的事。", "focus": "語法：……呢！", "ex": ["我家有五隻貓呢！", "我去過十個國家呢！"]}
  ]}
 };
 var LESSON='B4L5';
@@ -511,6 +525,8 @@ function drawVote(q,L,box){
 }
 function drawBin(n){
  var r=Math.min(1,n/Math.max(1,S.exp)),h=Math.round(70*r);
+ if((SETS[LESSON]||{}).icon==='heart'){var hh=Math.round(78*r),HP='M60 100C8 66 14 24 40 24c12 0 18 8 20 16c2-8 8-16 20-16c26 0 32 42-20 76z';
+  $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="htc"><rect x="0" y="'+(101-hh)+'" width="120" height="'+hh+'"/></clipPath></defs><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="'+HP+'" fill="#fff"/><g clip-path="url(#htc)" stroke="none"><path d="'+HP+'" fill="#E8697D"/></g><path d="'+HP+'" fill="none"/><path d="M47 52v4M73 52v4M48 66q12 11 24 0" fill="none" stroke-width="4"/>'+(r>=1?'<path d="M14 26l-6-6M106 26l6-6M60 14v-8M8 62h-6M112 62h6" fill="none" stroke="#F2B100" stroke-width="4"/>':'')+'</g></svg>';return}
  if((SETS[LESSON]||{}).icon==='medal'){var hm=Math.round(64*r);
   $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="mdc"><rect x="0" y="'+(110-hm)+'" width="120" height="'+hm+'"/></clipPath></defs><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round"><path d="M34 6h20l12 38-14 6z" fill="#2A5DA8"/><path d="M86 6h-20l-12 38 14 6z" fill="#D9574B"/><circle cx="60" cy="78" r="32" fill="#fff"/><g clip-path="url(#mdc)" stroke="none"><circle cx="60" cy="78" r="32" fill="#F2C14E"/></g><circle cx="60" cy="78" r="32" fill="none"/><circle cx="60" cy="78" r="22" fill="none"/><path d="M53 70l9-6v28" fill="none" stroke-width="5" stroke-linecap="round"/>'+(r>=1?'<path d="M18 62l-9-6M102 62l9-6M14 88h-10M106 88h10" fill="none" stroke="#F2B100" stroke-width="4" stroke-linecap="round"/>':'')+'</g></svg>';return}
  if((SETS[LESSON]||{}).icon==='vase'){var hv=Math.round(92*r),VP='M48 14h24v8c0 6 22 16 22 40c0 26-14 44-34 44s-34-18-34-44c0-24 22-34 22-40z';
