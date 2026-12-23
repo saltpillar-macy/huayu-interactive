@@ -387,6 +387,19 @@ var SETS={
   {"type": "vote", "q": "哪一句是對的？", "focus": "語法：即使……也……", "o": ["即使沒有錢，他也很快樂。", "即使沒有錢，可是他很快樂。", "即使沒有錢，他很快樂。", "也沒有錢，即使他很快樂。"], "a": 0, "note": "「即使」後面要配「也」，「也」放在主語後面；「可是」要配「雖然」。"},
   {"type": "open", "q": "有什麼事你一定會做？用「即使……，我也……」說一說。", "focus": "語法：即使……也……", "ex": ["即使很晚才回家，我也會先洗澡再睡。", "即使沒有人陪我，我也會去看那部電影。"]},
   {"type": "scale", "q": "「大會讓那兩位選手參加下一場比賽，很公平。」你同意嗎？", "focus": "討論・學習目標 3、4", "o": ["非常不同意", "不同意", "還好", "同意", "非常同意"], "note": "接下來的小辯論：選「公平」或「不公平」一邊說理由。"}
+ ]},
+ B2L2:{book:'《時代華語》第二冊第二課',title:'我得做家事',icon:'bowls',qs:[
+  {"type": "word", "q": "說到「家事」，你第一個想到什麼？請用一個詞回答。", "focus": "暖身・學習目標 2", "ex": ["很累", "掃地", "媽媽"]},
+  {"type": "vote", "q": "哪一句是對的？", "focus": "語法：把", "o": ["弟弟沒把牛奶喝完。", "弟弟把牛奶沒喝完。", "弟弟沒喝完把牛奶。", "弟弟把沒牛奶喝完。"], "a": 0, "note": "「沒、還沒、別」都放在「把」前面。"},
+  {"type": "open", "q": "用「你可以把……嗎？」請同學做一件事。", "focus": "語法：把", "ex": ["你可以把字典借給我嗎？", "你可以把這個字念一念嗎？"]},
+  {"type": "open", "q": "用「……有多……？」問同學一個問題。", "focus": "語法：……（有）多＋Vs", "ex": ["你的包包有多重？", "你們國家的冬天有多冷？"]},
+  {"type": "open", "q": "你多久沒做什麼事了？用「我……沒……了」回答。", "focus": "語法：（多久）沒……了", "ex": ["我五天沒喝珍珠奶茶了。", "我一年沒去海邊了。"]},
+  {"type": "open", "q": "用「什麼都」、「誰都」或「哪裡都」說一句話。", "focus": "語法：什麼、誰、哪裡＋都", "ex": ["台北哪裡都有公車。", "我們班誰都喜歡唱歌。"]},
+  {"type": "open", "q": "用「我又……了」說一件最近的事。", "focus": "語法：又", "ex": ["我又忘了他的名字了。", "我昨天又去吃火鍋了。"]},
+  {"type": "open", "q": "用「……才……」說一件你覺得很晚的事。", "focus": "語法：時間＋才", "ex": ["我昨天九點才吃晚飯。", "我二十歲才會騎腳踏車。"]},
+  {"type": "vote", "q": "朋友找你出去玩，你不能去。你會怎麼說？", "focus": "對話・學習目標 1", "o": ["說「不能去」，再說為什麼", "只說「我不能去」", "說「下次吧」", "說「我想一想」"], "note": "在台灣，大家說不能去的時候，常常會說為什麼，這樣比較客氣。"},
+  {"type": "open", "q": "你回家以後，把什麼東西放在哪裡？用「我把……放在……」回答。", "focus": "語法：把……在／到", "ex": ["我把鑰匙放在門旁邊。", "我把外套放在床上。"]},
+  {"type": "open", "q": "怎麼樣才能認識很多朋友？用「要……，才……」回答。", "focus": "語法：……，才……", "ex": ["要常常跟人聊天，才會有很多朋友。", "要參加活動，才能認識新朋友。"]}
  ]}
 };
 var LESSON='B4L5';
@@ -504,6 +517,8 @@ function drawBin(n){
   $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="vsc"><rect x="0" y="'+(108-hv)+'" width="120" height="'+hv+'"/></clipPath></defs><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round"><path d="'+VP+'" fill="#fff"/><g clip-path="url(#vsc)" stroke="none"><path d="'+VP+'" fill="#CFE3F2"/><path d="M30 62q30 14 60 0M32 82q28 12 56 0" fill="none" stroke="#2A5DA8" stroke-width="5"/><circle cx="60" cy="72" r="6" fill="#2A5DA8"/></g><path d="'+VP+'" fill="none"/><path d="M44 14h32" fill="none"/>'+(r>=1?'<path d="M20 28l-8-6M100 28l8-6M16 60h-10M104 60h10" fill="none" stroke="#F2B100" stroke-width="4" stroke-linecap="round"/>':'')+'</g></svg>';return}
  if((SETS[LESSON]||{}).icon==='mooncake'){var hh=Math.round(84*r);
   $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="mkc"><rect x="0" y="'+(102-hh)+'" width="120" height="'+hh+'"/></clipPath></defs><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round"><circle cx="60" cy="60" r="42" fill="#fff"/><g clip-path="url(#mkc)" stroke="none"><circle cx="60" cy="60" r="42" fill="#D99A4E"/></g><circle cx="60" cy="60" r="42" fill="none"/><circle cx="60" cy="60" r="26" fill="none"/><path d="M60 22v8M60 90v8M22 60h8M90 60h8M33 33l6 6M81 81l6 6M33 87l6-6M81 39l6-6" fill="none"/>'+(r>=1?'<circle cx="60" cy="60" r="12" fill="#F2A33A"/><path d="M14 22l-8-6M106 20l8-6M10 104h-8" fill="none" stroke="#F2B100" stroke-width="4" stroke-linecap="round"/>':'')+'</g></svg>';return}
+ if((SETS[LESSON]||{}).icon==='bowls'){var hb=Math.round(78*r),BP='M26 30h68c-2 16-12 24-22 24h-24c-10 0-20-8-22-24zM22 54h76c-2 16-12 24-22 24h-32c-10 0-20-8-22-24zM18 78h84c-2 16-12 24-22 24h-40c-10 0-20-8-22-24z';
+  $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="bwc"><rect x="0" y="'+(104-hb)+'" width="120" height="'+hb+'"/></clipPath></defs><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round"><path d="'+BP+'" fill="#fff"/><g clip-path="url(#bwc)" stroke="none"><path d="'+BP+'" fill="#8CC8E8"/></g><path d="'+BP+'" fill="none"/><path d="M12 108h96" fill="none" stroke-linecap="round"/>'+(r>=1?'<path d="M16 22v14M9 29h14M104 14v14M97 21h14M106 46v10M101 51h10" fill="none" stroke="#F2B100" stroke-width="4" stroke-linecap="round"/>':'')+'</g></svg>';return}
  if((SETS[LESSON]||{}).icon==='cup'){var g=Math.round(54*r);
   $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round"><path d="M20 44h66v34c0 18-14 30-33 30s-33-12-33-30z" fill="#fff"/>'+(g?'<path d="M23 '+(105-g)+'h60v'+Math.max(0,g-24)+'c0 14-12 24-30 24s-30-10-30-24z" fill="#C98B4E" stroke="none"/>':'')+'<path d="M20 44h66v34c0 18-14 30-33 30s-33-12-33-30z" fill="none"/><path d="M86 54c14 0 16 22 0 22" fill="none"/><path d="M14 112h80" fill="none"/>'+(r>=1?'<path d="M40 34c-6-8 6-12 0-22M56 34c-6-8 6-12 0-22M72 34c-6-8 6-12 0-22" fill="none" stroke="#9AA59F" stroke-width="3" stroke-linecap="round"/>':'')+'</g></svg>';return}
  if((SETS[LESSON]||{}).icon==='pencil'){var g=Math.round(68*r);
