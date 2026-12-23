@@ -414,6 +414,20 @@ var SETS={
   {"type": "vote", "q": "哪一句是對的？", "focus": "語法：雖然……，可是……", "o": ["雖然他很忙，可是常常運動。", "雖然他很忙，所以常常運動。", "他很忙雖然，可是常常運動。", "可是他很忙，雖然常常運動。"], "a": 0, "note": "先說「雖然」，後面用「可是」，不用「所以」。"},
   {"type": "open", "q": "用「雖然……，可是……」說一個你喜歡的東西。", "focus": "語法：雖然……，可是……", "ex": ["雖然咖啡很苦，可是我很喜歡喝。", "雖然這雙鞋很舊，可是很好穿。"]},
   {"type": "open", "q": "用「……呢！」說一件讓大家覺得「真的嗎？」的事。", "focus": "語法：……呢！", "ex": ["我家有五隻貓呢！", "我去過十個國家呢！"]}
+ ]},
+ B2L3:{book:'《時代華語》第二冊第三課',title:'我要租房子',icon:'apartment',qs:[
+  {"type": "word", "q": "說到「租房子」，你第一個想到什麼？請用一個詞回答。", "focus": "暖身・學習目標 1", "ex": ["房租", "室友", "太貴"]},
+  {"type": "open", "q": "你在教室裡。用「……過來」或是「……進來」請同學做一件事。", "focus": "語法：趨向補語（走過來）", "ex": ["你快走過來看這張照片。", "外面很冷，快走進來。"]},
+  {"type": "vote", "q": "哪一句是對的？", "focus": "語法：趨向補語（地方放在中間）", "o": ["小鳥飛進教室來了。", "小鳥飛進來教室了。", "小鳥進飛教室來了。", "小鳥飛教室進來了。"], "a": 0, "note": "地方放在中間：飛進＋教室＋來。"},
+  {"type": "open", "q": "朋友來你家玩。用「請你把……」請他幫一個忙。", "focus": "語法：把……搬過來", "ex": ["請你把杯子拿過來。", "請你把傘放進袋子裡。"]},
+  {"type": "open", "q": "這個週末你想做什麼？用這樣的動詞回答：運動運動、整理整理……", "focus": "語法：XYXY（介紹介紹）", "ex": ["我想在家整理整理房間。", "我想去公園運動運動。"]},
+  {"type": "open", "q": "用「我的……穿起來……」說說你今天的衣服或是鞋子。", "focus": "語法：V 起來", "ex": ["我的外套穿起來很暖和。", "我的鞋子穿起來有一點兒小。"]},
+  {"type": "open", "q": "同學今天沒來上課。你可以做什麼？用「我替他……」回答。", "focus": "語法：替", "ex": ["我替他問老師問題。", "我替他拿考卷。"]},
+  {"type": "vote", "q": "在你的國家，大學生多半住在哪裡？", "focus": "對話・學習目標 1、2", "o": ["自己家", "學校的宿舍", "自己租的房子", "親戚或朋友家"], "note": "台灣的大學附近有很多房子出租，可是常常沒有廚房。"},
+  {"type": "open", "q": "你的國家有什麼好吃的東西？用「除了……，還有……」回答。", "focus": "語法：除了……，還……", "ex": ["除了壽司，還有拉麵。", "除了河粉，還有春捲。"]},
+  {"type": "order", "q": "把詞語排成一個句子。", "focus": "語法：把……V 得……", "o": ["把", "我", "寫得", "這個字", "太小了"], "ans": "我把這個字寫得太小了", "note": "「把＋東西」放在動詞前面，「得」後面說怎麼樣。"},
+  {"type": "open", "q": "用「我把……得……」說一件你做的事。", "focus": "語法：把……V 得……", "ex": ["我把菜做得太鹹了。", "我把頭髮剪得很短。"]},
+  {"type": "scale", "q": "「跟室友一起住，比一個人住好。」你同意嗎？", "focus": "討論・學習目標 1", "o": ["非常不同意", "不同意", "還好", "同意", "非常同意"], "note": "接下來的小討論：選「一個人住」或是「跟室友一起住」，說說理由。"}
  ]}
 };
 var LESSON='B4L5';
@@ -527,6 +541,9 @@ function drawBin(n){
  var r=Math.min(1,n/Math.max(1,S.exp)),h=Math.round(70*r);
  if((SETS[LESSON]||{}).icon==='heart'){var hh=Math.round(78*r),HP='M60 100C8 66 14 24 40 24c12 0 18 8 20 16c2-8 8-16 20-16c26 0 32 42-20 76z';
   $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="htc"><rect x="0" y="'+(101-hh)+'" width="120" height="'+hh+'"/></clipPath></defs><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="'+HP+'" fill="#fff"/><g clip-path="url(#htc)" stroke="none"><path d="'+HP+'" fill="#E8697D"/></g><path d="'+HP+'" fill="none"/><path d="M47 52v4M73 52v4M48 66q12 11 24 0" fill="none" stroke-width="4"/>'+(r>=1?'<path d="M14 26l-6-6M106 26l6-6M60 14v-8M8 62h-6M112 62h6" fill="none" stroke="#F2B100" stroke-width="4"/>':'')+'</g></svg>';return}
+ if((SETS[LESSON]||{}).icon==='apartment'){var wn=Math.round(12*r),wx='';
+  for(var wi=0;wi<12;wi++)wx+='<rect x="'+(33+wi%3*20)+'" y="'+(79-Math.floor(wi/3)*18)+'" width="13" height="11" fill="'+(wi<wn?'#F2C14E':'#fff')+'"/>';
+  $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round"><rect x="25" y="16" width="70" height="96" fill="#CFE3F2"/><path d="M20 16h80" stroke-width="5" stroke-linecap="round"/><rect x="53" y="95" width="14" height="17" fill="#B0713E"/><g stroke-width="2">'+wx+'</g><path d="M12 112h96" stroke-linecap="round"/>'+(r>=1?'<path d="M16 34l-9-5M104 34l9-5M14 60h-9M106 60h9" fill="none" stroke="#F2B100" stroke-width="4" stroke-linecap="round"/>':'')+'</g></svg>';return}
  if((SETS[LESSON]||{}).icon==='medal'){var hm=Math.round(64*r);
   $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="mdc"><rect x="0" y="'+(110-hm)+'" width="120" height="'+hm+'"/></clipPath></defs><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round"><path d="M34 6h20l12 38-14 6z" fill="#2A5DA8"/><path d="M86 6h-20l-12 38 14 6z" fill="#D9574B"/><circle cx="60" cy="78" r="32" fill="#fff"/><g clip-path="url(#mdc)" stroke="none"><circle cx="60" cy="78" r="32" fill="#F2C14E"/></g><circle cx="60" cy="78" r="32" fill="none"/><circle cx="60" cy="78" r="22" fill="none"/><path d="M53 70l9-6v28" fill="none" stroke-width="5" stroke-linecap="round"/>'+(r>=1?'<path d="M18 62l-9-6M102 62l9-6M14 88h-10M106 88h10" fill="none" stroke="#F2B100" stroke-width="4" stroke-linecap="round"/>':'')+'</g></svg>';return}
  if((SETS[LESSON]||{}).icon==='vase'){var hv=Math.round(92*r),VP='M48 14h24v8c0 6 22 16 22 40c0 26-14 44-34 44s-34-18-34-44c0-24 22-34 22-40z';
