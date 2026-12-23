@@ -428,6 +428,19 @@ var SETS={
   {"type": "order", "q": "把詞語排成一個句子。", "focus": "語法：把……V 得……", "o": ["把", "我", "寫得", "這個字", "太小了"], "ans": "我把這個字寫得太小了", "note": "「把＋東西」放在動詞前面，「得」後面說怎麼樣。"},
   {"type": "open", "q": "用「我把……得……」說一件你做的事。", "focus": "語法：把……V 得……", "ex": ["我把菜做得太鹹了。", "我把頭髮剪得很短。"]},
   {"type": "scale", "q": "「跟室友一起住，比一個人住好。」你同意嗎？", "focus": "討論・學習目標 1", "o": ["非常不同意", "不同意", "還好", "同意", "非常同意"], "note": "接下來的小討論：選「一個人住」或是「跟室友一起住」，說說理由。"}
+ ]},
+ B2L4:{book:'《時代華語》第二冊第四課',title:'逛夜市真有趣',icon:'lantern',qs:[
+  {"type": "word", "q": "說到「夜市」，你第一個想到什麼？請用一個詞回答。", "focus": "暖身・學習目標 1", "ex": ["小吃", "人很多", "好吃"]},
+  {"type": "open", "q": "你家附近有什麼？用「……就在我家……」說一句話。", "focus": "語法：就", "ex": ["公園就在我家旁邊。", "超市就在我家樓下。"]},
+  {"type": "open", "q": "你家附近買得到什麼？買不到什麼？", "focus": "語法：V 到", "ex": ["我家附近買得到水果。", "我家附近買不到韓國的麵。"]},
+  {"type": "open", "q": "在台灣，什麼你看得懂或是聽得懂了？", "focus": "語法：V 懂", "ex": ["我看得懂飲料店的招牌了。", "我聽得懂老師說的話了。"]},
+  {"type": "vote", "q": "在你的國家，在哪裡買東西可以殺價？", "focus": "對話・學習目標 2、3", "o": ["夜市或是市場", "小商店", "百貨公司", "哪裡都不可以"], "note": "在台灣，夜市買衣服可以殺價，小吃多半不殺價。"},
+  {"type": "open", "q": "你覺得台灣怎麼樣？用「……得不得了」或是「……極了」說一句話。", "focus": "語法：Vs 得不得了／Vs 極了", "ex": ["台灣的水果好吃極了！", "台灣的摩托車多得不得了！"]},
+  {"type": "open", "q": "在你的國家，什麼越來越多（或是越來越貴）了？", "focus": "語法：越來越……", "ex": ["房子越來越貴了。", "咖啡店越來越多了。"]},
+  {"type": "open", "q": "學生買得起什麼？買不起什麼？", "focus": "語法：V 起", "ex": ["學生吃得起便當。", "學生買不起新車。"]},
+  {"type": "open", "q": "早飯吃什麼，你才吃得飽？", "focus": "語法：V 飽", "ex": ["吃兩個包子，我就吃得飽。", "只喝一杯牛奶，我吃不飽。"]},
+  {"type": "order", "q": "把詞語排成一個句子。", "focus": "語法：對……有興趣", "o": ["韓國音樂", "很", "妹妹", "有興趣", "對"], "ans": "妹妹對韓國音樂很有興趣", "note": "「對＋什麼」放在「很有興趣」前面。"},
+  {"type": "open", "q": "你對什麼最有興趣？用「我對……」回答。", "focus": "語法：對……有興趣", "ex": ["我對做菜很有興趣。", "我對足球很有興趣。"]}
  ]}
 };
 var LESSON='B4L5';
@@ -539,6 +552,10 @@ function drawVote(q,L,box){
 }
 function drawBin(n){
  var r=Math.min(1,n/Math.max(1,S.exp)),h=Math.round(70*r);
+ if((SETS[LESSON]||{}).icon==='lantern'){var lp=[[22,30],[60,36],[98,30],[22,72],[60,78],[98,72]],on=n<=0?0:Math.max(1,Math.round(6*r)),lh='';
+  lp.forEach(function(p,i){var o=i<on,x=p[0],y=p[1];
+   lh+='<path d="M'+x+' '+(y-(i<3?16:28))+'v'+(i<3?4:16)+'" fill="none"/>'+(o?'<circle cx="'+x+'" cy="'+y+'" r="20" fill="#F2C14E" opacity=".35" stroke="none"/>':'')+'<ellipse cx="'+x+'" cy="'+y+'" rx="14.5" ry="12" fill="'+(o?'#D9574B':'#fff')+'"/><path d="M'+x+' '+(y-12)+'v24M'+(x-7)+' '+(y-10)+'q-4 10 0 20M'+(x+7)+' '+(y-10)+'q4 10 0 20" fill="none" stroke-width="1.6"/><path d="M'+(x-6)+' '+(y-12)+'h12M'+(x-6)+' '+(y+12)+'h12" stroke="'+(o?'#C98A1B':'#1E2A23')+'" stroke-width="4"/><path d="M'+x+' '+(y+14)+'v8" fill="none" stroke-width="2.4"/>'});
+  $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#rough)" stroke="#1E2A23" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10q56 18 112 0" fill="none"/>'+lh+(r>=1?'<path d="M41 50v8M37 54h8M79 50v8M75 54h8" stroke="#C98A1B" fill="none"/>':'')+'</g></svg>';return}
  if((SETS[LESSON]||{}).icon==='heart'){var hh=Math.round(78*r),HP='M60 100C8 66 14 24 40 24c12 0 18 8 20 16c2-8 8-16 20-16c26 0 32 42-20 76z';
   $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="htc"><rect x="0" y="'+(101-hh)+'" width="120" height="'+hh+'"/></clipPath></defs><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="'+HP+'" fill="#fff"/><g clip-path="url(#htc)" stroke="none"><path d="'+HP+'" fill="#E8697D"/></g><path d="'+HP+'" fill="none"/><path d="M47 52v4M73 52v4M48 66q12 11 24 0" fill="none" stroke-width="4"/>'+(r>=1?'<path d="M14 26l-6-6M106 26l6-6M60 14v-8M8 62h-6M112 62h6" fill="none" stroke="#F2B100" stroke-width="4"/>':'')+'</g></svg>';return}
  if((SETS[LESSON]||{}).icon==='apartment'){var wn=Math.round(12*r),wx='';
