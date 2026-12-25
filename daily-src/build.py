@@ -1,5 +1,5 @@
 """每日十題產生器：python3 daily-src/build.py b4l5 [--sites 輸出路徑] [--demo]
-GitHub 版（預設）不連任何表單，只有「複製成績」；--sites 產生老師自己的 Google Sites 版（連到 cfg.json 的表單）。
+GitHub 版（預設）不連任何表單，只有「複製成績」；網址帶 ?k=設定代碼 時，成績直接進那張表單（不用 Google Sites）；--sites 產生老師自己的 Google Sites 版（連到 cfg.json 的表單）。
 需要 daily-src/<課>-data.js（題庫）和 <課>-cfg.json 或 cfg.json（老師的表單）。"""
 import sys,os,json,re
 here=os.path.dirname(os.path.abspath(__file__));P=lambda f:os.path.join(here,f)
