@@ -467,6 +467,20 @@ var SETS={
   {"type": "vote", "q": "在你的國家，年輕人最喜歡在哪裡慶祝生日？", "focus": "對話・學習目標 2、3", "o": ["家裡", "餐廳", "KTV", "酒吧或是舞廳"], "note": "台灣的 KTV 二十四小時都能唱，也有吃到飽，很多年輕人在那裡過生日。"},
   {"type": "open", "q": "你買過什麼很便宜的東西？用「……才……塊」回答。", "focus": "語法：才＋數量", "ex": ["我的雨傘才九十九塊。", "這杯紅茶才二十塊。"]},
   {"type": "open", "q": "什麼事讓你很開心，或是很生氣？用「……讓我很……」回答。", "focus": "語法：讓", "ex": ["放假讓我很開心。", "排隊排很久讓我很生氣。"]}
+ ]},
+ B2L8:{book:'《時代華語》第二冊第八課',title:'請給我貼紙，我要換史努比！',icon:'stamps',qs:[
+  {"type": "word", "q": "說到「便利商店」，你第一個想到什麼？請用一個詞回答。", "focus": "暖身・學習目標 3", "ex": ["咖啡", "方便", "二十四小時"]},
+  {"type": "open", "q": "在你的國家，幾歲可以做什麼？用「滿……歲，就可以……」回答。", "focus": "語法：滿", "ex": ["滿十六歲，就可以打工。", "滿二十歲，就可以喝酒。"]},
+  {"type": "vote", "q": "哪一句是對的？", "focus": "語法：連……都……", "o": ["我很忙，連午飯都沒吃。", "我很忙，連都午飯沒吃。", "我很忙，連午飯沒都吃。", "我很忙，連午飯沒吃。"], "a": 0, "note": "順序是「連＋午飯＋都＋沒吃」，不可以少了「都」或「也」。"},
+  {"type": "open", "q": "你有多忙？用「我很忙，連……都……」說一句話。", "focus": "語法：連……都……", "ex": ["我很忙，連週末都要上班。", "我很忙，連一部電影都沒看。"]},
+  {"type": "order", "q": "把詞語排成一個句子。", "focus": "語法：像……那樣的", "o": ["那樣", "我喜歡", "溫柔的", "像奶奶", "人"], "ans": "我喜歡像奶奶那樣溫柔的人", "note": "「像奶奶那樣」放在「溫柔的人」前面。"},
+  {"type": "open", "q": "你想要什麼？用「我想要像……那樣的……」說一句話。", "focus": "語法：像……那樣的", "ex": ["我想要像你的書包那樣的書包。", "我想要像姐姐那樣長的頭髮。"]},
+  {"type": "open", "q": "今天晚上沒有網路，怎麼辦？用「我只好……」回答。", "focus": "語法：只好", "ex": ["我只好看書。", "我只好早一點兒睡覺。"]},
+  {"type": "open", "q": "來台灣以前，你做了什麼？用「為了來台灣，我……」回答。", "focus": "語法：為了", "ex": ["為了來台灣，我學了一年中文。", "為了來台灣，我打了半年的工。"]},
+  {"type": "vote", "q": "在你的國家，商店最常怎麼吸引顧客？", "focus": "對話・學習目標 1、3", "o": ["賣得比較便宜", "送小禮物", "拿貼紙換東西", "請歌星來唱歌"], "note": "台灣的便利商店常常辦「拿貼紙、送禮物」的活動。"},
+  {"type": "open", "q": "你什麼時候遲到了？用「我沒趕上……」說一句話。", "focus": "語法：V 上", "ex": ["我沒趕上最後一班捷運。", "我沒趕上飛機，只好買新的票。"]},
+  {"type": "open", "q": "你昨天幾點睡覺？為什麼？用「因為……的關係，我……」回答。", "focus": "語法：因為……的關係", "ex": ["因為韓劇的關係，我一點才睡。", "因為太累的關係，我九點就睡了。"]},
+  {"type": "scale", "q": "「為了跟上流行，多花一點兒錢沒關係。」你同意嗎？", "focus": "短文討論・學習目標 2", "o": ["非常不同意", "不同意", "還好", "同意", "非常同意"], "note": "很同意的人和很不同意的人，各請一位說說為什麼。"}
  ]}
 };
 var LESSON='B4L5';
@@ -582,6 +596,10 @@ function drawBin(n){
   lp.forEach(function(p,i){var o=i<on,x=p[0],y=p[1];
    lh+='<path d="M'+x+' '+(y-(i<3?16:28))+'v'+(i<3?4:16)+'" fill="none"/>'+(o?'<circle cx="'+x+'" cy="'+y+'" r="20" fill="#F2C14E" opacity=".35" stroke="none"/>':'')+'<ellipse cx="'+x+'" cy="'+y+'" rx="14.5" ry="12" fill="'+(o?'#D9574B':'#fff')+'"/><path d="M'+x+' '+(y-12)+'v24M'+(x-7)+' '+(y-10)+'q-4 10 0 20M'+(x+7)+' '+(y-10)+'q4 10 0 20" fill="none" stroke-width="1.6"/><path d="M'+(x-6)+' '+(y-12)+'h12M'+(x-6)+' '+(y+12)+'h12" stroke="'+(o?'#C98A1B':'#1E2A23')+'" stroke-width="4"/><path d="M'+x+' '+(y+14)+'v8" fill="none" stroke-width="2.4"/>'});
   $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#rough)" stroke="#1E2A23" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10q56 18 112 0" fill="none"/>'+lh+(r>=1?'<path d="M41 50v8M37 54h8M79 50v8M75 54h8" stroke="#C98A1B" fill="none"/>':'')+'</g></svg>';return}
+ if((SETS[LESSON]||{}).icon==='stamps'){var sn=n<=0?0:Math.max(1,Math.round(8*r)),sx='';
+  for(var z=0;z<8;z++){var x=21+26*(z%4),y=74+24*(z>>2);sx+='<circle cx="'+x+'" cy="'+y+'" r="10" fill="#fff" stroke-width="1.8" stroke-dasharray="3 3"/>'+(z<sn?'<path transform="translate('+x+' '+y+')" d="M0-9l2.7 6 6.3.6-4.8 4.2 1.5 6.4-5.7-3.3-5.7 3.3 1.5-6.4-4.8-4.2 6.3-.6z" fill="'+(z%2?'#E8697D':'#F2C14E')+'" stroke-width="1.8"/>':'')}
+  var br='<circle cx="48" cy="14" r="7"/><circle cx="72" cy="14" r="7"/><circle cx="60" cy="28" r="19"/>';
+  $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#rough)" stroke="#1E2A23" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"><g fill="'+(r>=1?'#C9843C':'#fff')+'"'+(r>=1?'':' stroke-dasharray="4 4" opacity=".55"')+'>'+br+'</g>'+(r>=1?'<ellipse cx="60" cy="34" rx="8" ry="6" fill="#F2DDB8" stroke="none"/><path d="M53 25v1M67 25v1" stroke-width="5"/><path d="M57 35q3 3 6 0" fill="none" stroke-width="2.2"/><path d="M30 18l-8-6M90 18l8-6M28 36h-9M92 36h9" stroke="#F2B100" stroke-width="4" fill="none"/>':'')+'<rect x="6" y="54" width="108" height="60" rx="7" fill="#FFF8E7"/>'+sx+'</g></svg>';return}
  if((SETS[LESSON]||{}).icon==='mic'){var g=Math.round(44*r),NT=[[14,40],[96,34],[10,76],[100,72],[26,18],[88,14]],m=Math.round(6*r),nt='';
   for(var z=0;z<m;z++)nt+='<text x="'+NT[z][0]+'" y="'+NT[z][1]+'" font-size="24" text-anchor="middle" fill="'+(z%2?'#E07A3F':'#5B3F8C')+'" stroke="none">'+(z%2?'♫':'♪')+'</text>';
   $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="mcc"><rect x="0" y="'+(62-g)+'" width="120" height="'+(g+2)+'"/></clipPath></defs><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M50 62h20l-4 44h-12z" fill="#4A5560"/><circle cx="60" cy="42" r="22" fill="#fff"/><g clip-path="url(#mcc)" stroke="none"><circle cx="60" cy="42" r="21" fill="#E8697D"/></g><circle cx="60" cy="42" r="22" fill="none"/><path d="M42 30l36 24M42 54l36-24M39 42h42" fill="none" stroke-width="1.8"/><rect x="46" y="58" width="28" height="9" rx="4" fill="#F2B100"/>'+(r>=1?'<path d="M60 12v-8M34 22l-6-6M86 22l6-6" fill="none" stroke="#F2B100" stroke-width="4"/>':'')+'</g>'+nt+'</svg>';return}
