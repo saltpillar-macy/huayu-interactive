@@ -508,6 +508,20 @@ var SETS={
   {"type": "open", "q": "有什麼事，你不管怎麼樣都要做？用「就算……，我也……」說一句話。", "focus": "語法：就算……也……", "ex": ["就算外面很冷，我也要去跑步。", "就算沒有人陪我，我也要去看演唱會。"]},
   {"type": "scale", "q": "「做自己喜歡的工作，錢少一點沒關係。」你同意嗎？", "focus": "短文討論・學習目標 3", "o": ["非常不同意", "不同意", "還好", "同意", "非常同意"], "note": "很同意的人和很不同意的人，各請一位說說為什麼。"}
  ]},
+ B2L9:{book:'《時代華語》第二冊第九課',title:'你怕考試嗎？',icon:'exam',qs:[
+  {"type": "word", "q": "說到「考試」，你第一個想到什麼？請用一個詞回答。", "focus": "暖身・學習目標 2", "ex": ["緊張", "念書", "分數"]},
+  {"type": "open", "q": "半夜了，室友還在唱歌。用「你不……嗎？」跟他說一句話。", "focus": "語法：不／沒……嗎？", "ex": ["你不累嗎？", "你明天不用上課嗎？"]},
+  {"type": "open", "q": "你們在吃到飽的餐廳，只剩十分鐘了。用「快點兒……」跟朋友說一句話。", "focus": "語法：快點兒＋V", "ex": ["快點兒去拿冰淇淋！", "快點兒吃，要關門了！"]},
+  {"type": "order", "q": "把詞語排成一個句子。", "focus": "語法：V 到", "o": ["打到", "他昨天", "晚上九點", "打球"], "ans": "他昨天打球打到晚上九點", "note": "有「球」的時候，「打」要說兩次：打球打到……。"},
+  {"type": "open", "q": "你昨天做什麼做到很晚？用「V 到……」說一句話。", "focus": "語法：V 到", "ex": ["我昨天聽音樂聽到一點。", "我昨天打工打到十一點。"]},
+  {"type": "open", "q": "你來台灣的時候，帶了什麼？用「我沒帶什麼，只帶了……」回答。", "focus": "語法：沒……什麼", "ex": ["我沒帶什麼，只帶了幾件衣服。", "我沒帶什麼，只帶了手機跟錢包。"]},
+  {"type": "open", "q": "看看你的同學和教室，用「……怎麼這麼……！」說一句話。", "focus": "語法：怎麼這麼", "ex": ["今天教室怎麼這麼安靜！", "你的字怎麼這麼漂亮！"]},
+  {"type": "vote", "q": "哪一句是對的？", "focus": "語法：V 得下／V 不下", "o": ["我太累了，吃不下飯。", "我太累了，不吃得下飯。", "我太累了，吃飯不下。", "我太累了，不吃下飯。"], "a": 0, "note": "「不」放在中間：吃＋不＋下，後面再說「飯」。"},
+  {"type": "open", "q": "你很餓的時候，吃得下多少東西？用「我吃得下……」回答。", "focus": "語法：V 得下／V 不下", "ex": ["我吃得下二十個水餃。", "我吃得下三碗飯。"]},
+  {"type": "vote", "q": "在你的國家，學生最怕什麼？", "focus": "對話・學習目標 2", "o": ["期末考", "口試", "寫報告", "寫作文"], "note": "沒有正確答案。請選不一樣的人說說為什麼。"},
+  {"type": "open", "q": "你的國家有什麼好吃的水果？用「紅紅的、甜甜的、香香的……」說一句話。", "focus": "語法：Vs Vs 的", "ex": ["芒果黃黃的、甜甜的。", "我們的西瓜大大的，很好吃。"]},
+  {"type": "scale", "q": "「沒有考試，學生就不會用功。」你同意嗎？", "focus": "短文討論・學習目標 2", "o": ["非常不同意", "不同意", "還好", "同意", "非常同意"], "note": "很同意的人和很不同意的人，各請一位說說為什麼。"}
+ ]},
  B2L10:{book:'《時代華語》第二冊第十課',title:'下課後一起去健身吧！',icon:'bottle',qs:[
   {"type": "word", "q": "說到「運動」，你第一個想到什麼？請用一個詞回答。", "focus": "暖身・學習目標 1", "ex": ["流汗", "好累", "籃球"]},
   {"type": "open", "q": "介紹一個你喜歡的東西。用「我的……不但……，而且……」說一句話。", "focus": "語法：不但……，而且……", "ex": ["我的書包不但很輕，而且可以放很多書。", "我的手機不但便宜，而且很好用。"]},
@@ -654,6 +668,9 @@ function drawBin(n){
   $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="trc"><rect x="6" y="6" width="108" height="108" rx="12"/></clipPath></defs><g filter="url(#rough)" stroke="#1E2A23" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"><g clip-path="url(#trc)"><rect x="6" y="6" width="108" height="108" fill="'+(r>=1?'#FFF3D6':'#fff')+'" stroke="none"/><circle cx="84" cy="'+sy+'" r="11" fill="'+(r>0?'#F2C14E':'#fff')+'"/>'+(r>=1?'<path d="M84 6v3M66 12l4 4M102 12l-4 4M62 26h4M102 26h5" stroke="#F2B100" stroke-width="4"/>':'')+'<path d="M2 74l28-38 20 24 16-16 34 30z" fill="#7CC4A0"/><path d="M6 72q9-6 18 0t18 0t18 0t18 0t18 0t24 0v16H6z" fill="#8FC7E8"/><path d="M2 108h116" fill="none" stroke-width="4"/><g transform="translate('+tx+' 78)"><path d="M0 0h76q20 2 24 22H0z" fill="#fff"/><path d="M0 18h99" stroke="#E07A3F" stroke-width="4" fill="none"/>'+cw+'<path d="M72 6h8q8 2 12 9H72z" fill="#7FB7D9" stroke-width="2"/><circle cx="18" cy="26" r="4.5" fill="#1E2A23"/><circle cx="76" cy="26" r="4.5" fill="#1E2A23"/></g></g><rect x="6" y="6" width="108" height="108" rx="12" fill="none"/></g></svg>';return}
  /*icon-B2L10*/ if((SETS[LESSON]||{}).icon==='bottle'){var wh=Math.round(68*r),BP='M38 44q0-8 8-8h28q8 0 8 8v62q0 8-8 8h-28q-8 0-8-8z';
   $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="btc"><rect x="0" y="'+(112-wh)+'" width="120" height="'+wh+'"/></clipPath></defs><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="'+BP+'" fill="#fff"/><g clip-path="url(#btc)" stroke="none"><path d="'+BP+'" fill="#5DA9E9"/></g><path d="'+BP+'" fill="none"/><path d="M44 36v-10h32v10z" fill="#E07A3F"/><path d="M52 26v-10h16v10z" fill="#fff"/><path d="M82 52q18 0 18 16t-18 16" fill="none" stroke-width="6"/><path d="M46 58h9M46 74h9M46 90h9" fill="none" stroke-width="2.2"/>'+(r>=1?'<path d="M22 30l-8-6M98 30l8-6M60 10v-8M24 60h-10M20 90l-8 5" fill="none" stroke="#F2B100" stroke-width="4"/>':'')+'</g></svg>';return}
+/*icon-B2L9*/ if((SETS[LESSON]||{}).icon==='exam'){var es=Math.round(100*r),el='';
+  for(var z=0;z<4;z++){var ey=52+15*z,eo=r>=(z+1)/4;el+='<path d="M52 '+ey+'h34" stroke="#B9C0C8"/>'+(eo?'<path d="M34 '+(ey-1)+'l4 5l8 -10" fill="none" stroke="#0E7C7B" stroke-width="3.4"/>':'<rect x="34" y="'+(ey-5)+'" width="10" height="10" rx="2" fill="#fff" stroke-width="1.8"/>')}
+  $('#bin').innerHTML='<svg viewBox="0 0 120 120" width="120" height="120"><g filter="url(#rough)" stroke="#3D3428" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="22" y="8" width="76" height="106" rx="5" fill="#FFFDF8"/>'+el+'</g><text x="60" y="37" font-size="27" font-weight="800" text-anchor="middle" fill="#D0342C">'+es+'</text>'+(r>=1?'<path d="M98 4l5 10l11 1l-8 8l2 11l-10 -5l-10 5l2 -11l-8 -8l11 -1z" fill="#F2B100" stroke="#3D3428" stroke-width="2"/>':'')+'</svg>';return}/*end-B2L9*/
 /*icon-B3L1*/ if((SETS[LESSON]||{}).icon==='clapper'){var cn=Math.round(5*r),cx='',CP=[[34,74],[60,68],[86,74],[46,94],[74,94]];
   for(var z=0;z<5;z++)cx+='<path transform="translate('+CP[z][0]+' '+CP[z][1]+')" d="M0-10l3 6.6 7 .7-5.3 4.7 1.6 7-6.3-3.7-6.3 3.7 1.6-7-5.3-4.7 7-.7z" fill="'+(z<cn?(z%2?'#E8697D':'#F2C14E'):'#fff')+'" stroke-width="1.8"/>';
   $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><g transform="rotate('+(r>=1?-16:0)+' 14 46)"><rect x="12" y="30" width="96" height="16" rx="3" fill="#4A5560"/><path d="M24 46l10-16h12l-10 16zM50 46l10-16h12l-10 16zM76 46l10-16h12l-10 16z" fill="#fff" stroke-width="1.8"/></g><rect x="12" y="50" width="96" height="58" rx="5" fill="#FFF8E7"/>'+cx+(r>=1?'<path d="M112 22l6-6M104 12l2-8M116 36h4" fill="none" stroke="#F2B100" stroke-width="4"/>':'')+'</g></svg>';return}/*end-B3L1*/
