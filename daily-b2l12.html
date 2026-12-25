@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日十題・《時代華語》第二冊第十二課</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='6' width='52' height='52' rx='12' fill='%23E07A3F'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-weight='700'%3E10%3C/text%3E%3C/svg%3E">
+<meta property="og:title" content="每日十題・《時代華語》第二冊第十二課〈小職員？大老闆？〉">
+<meta property="og:description" content="每天 10 題、10 分鐘，交出馬上看到分數和解說。">
+<meta property="og:image" content="https://saltpillar-macy.github.io/huayu-interactive/daily-og.png">
+<meta property="og:url" content="https://saltpillar-macy.github.io/huayu-interactive/daily-b2l12.html">
+<meta property="og:type" content="website">
+<style>
+:root{color-scheme:light;--bg:#F7F3EC;--card:#fff;--ink:#1E2A23;--mute:#5E6660;--line:#DED8CC;--accent:#D9662B;--green:#2E7D5B;--red:#B83A30;--soft:#FFF3E3}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.8 "PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #2A6F97;outline-offset:2px}
+.t{font-weight:700;letter-spacing:.05em;line-height:1.35}
+header{background:var(--card);border-bottom:3px solid var(--ink);position:sticky;top:0;z-index:20}
+.bar{max-width:760px;margin:auto;padding:8px 16px;display:flex;align-items:center;gap:10px}
+.bar b{font-size:24px;color:var(--accent);white-space:nowrap}
+.bar #hd{font-size:14px;color:var(--mute);margin-right:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.timer{flex:none}
+.timer{font-size:22px;font-weight:700;background:var(--soft);border:2px solid var(--accent);border-radius:20px;padding:0 14px;font-variant-numeric:tabular-nums}
+.timer.warn{background:#FCE3DF;border-color:var(--red);color:var(--red);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.6}}
+@media (prefers-reduced-motion:reduce){.timer.warn{animation:none}}
+main{max-width:760px;margin:auto;padding:18px 16px 60px}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:18px}
+h1.t{font-size:30px;margin:4px 0 6px}
+.mute{color:var(--mute);font-size:15px;line-height:1.7}
+.fld input{width:100%;min-height:52px;border:1.5px solid var(--ink);border-radius:12px;padding:0 14px;font-size:20px;background:#fff}
+.days{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.day{text-align:left;border:1.5px solid var(--line);border-radius:14px;background:#fff;padding:12px 14px;min-height:84px;display:flex;flex-direction:column;justify-content:space-between}
+.day b{font-size:20px}
+.day small{color:var(--mute);font-size:14px;line-height:1.5}
+.day .st{font-size:14px;font-weight:700;color:var(--green)}
+.day[aria-pressed=true]{border-color:var(--accent);border-width:3px;background:var(--soft)}
+.go{width:100%;min-height:56px;border:0;border-radius:28px;background:var(--accent);color:#fff;font-weight:700;font-size:20px;margin-top:14px}
+.go.ink{background:var(--ink)}.go.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.go:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:10px}.row .go{margin-top:12px}
+.msg{color:var(--red);font-size:16px;min-height:1.5em;margin-top:6px}
+/* 作答 */
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.dots button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:15px;padding:0}
+.dots button.done{background:#E8F3EC;border-color:var(--green)}
+.dots button[aria-current=true]{border-color:var(--accent);border-width:3px}
+.lab{font-size:14px;color:var(--accent);font-weight:700}
+.q{font-size:22px;line-height:1.7;margin:6px 0 14px;font-weight:500}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;min-height:58px;padding:12px 14px;border:1.5px solid #C9C2B4;border-radius:12px;background:#fff;font-size:19px;line-height:1.6}
+.opt b{flex:none;width:32px;height:32px;border-radius:50%;background:#EFEAE0;display:grid;place-items:center;font-size:16px;margin-top:1px}
+.opt[aria-pressed=true]{border-color:var(--accent);background:var(--soft)}
+.opt[aria-pressed=true] b{background:var(--accent);color:#fff}
+.built{min-height:64px;border:2px dashed var(--line);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.ph{color:var(--mute);font-size:16px;padding:0 6px}
+.pool{display:flex;flex-wrap:wrap;gap:8px}
+.tile{min-height:48px;padding:0 16px;border:1.5px solid var(--ink);border-radius:10px;background:#fff;font-size:19px}
+.tile.on{background:#FFE9A8}
+.tile:disabled{opacity:.25}
+.small{font-size:15px;color:var(--mute)}
+/* 成績 */
+.score{text-align:center}
+.score .big{font-size:64px;font-weight:700;line-height:1.1;color:var(--accent)}
+.score .big small{font-size:28px;color:var(--mute)}
+.sent{border-radius:10px;padding:8px 12px;margin:12px 0;font-size:16px;line-height:1.6}
+.sent.ok{background:#E8F3EC;color:#1F5E43}.sent.bad{background:#FCE3DF;color:var(--red)}
+.wrong{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;background:#fff}
+.wrong .qq{font-weight:500;line-height:1.7}
+.wrong .me{color:var(--red)}.wrong .ok{color:var(--green);font-weight:700}
+.wrong .why{background:#FFF6DE;border-left:5px solid #F2C14E;border-radius:4px;padding:6px 10px;margin-top:6px;font-size:16px;line-height:1.8}
+.fb{margin-top:12px;line-height:1.8}
+.fb .good{color:var(--green);font-weight:700}.fb .bad{color:var(--red);font-weight:700}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.on{display:flex}
+.mbox{background:#fff;border-radius:16px;padding:20px;width:min(460px,100%)}
+/* 作答模式：整頁剛好一個畫面（Google Sites 的嵌入框也一樣），題目區自己捲 */
+html,body{height:100%}
+body.qm{display:flex;flex-direction:column;height:100vh;height:100dvh;min-height:480px;overflow-y:auto}
+/* Google Sites 在手機上會依電腦版嵌入框的長寬比縮小高度：框太矮時不擠扁，改成在框裡上下捲（2026/12/9；老師不要提示框） */
+body.qm header{position:static;flex:none}
+body.qm .bar{padding:6px 12px;gap:8px}
+body.qm .bar b{font-size:19px}
+body.qm footer{display:none}
+body.qm main{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;padding:8px 12px 10px}
+body.qm .dots{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-bottom:8px;flex:none}
+body.qm .dots button{width:auto;height:32px;border-radius:9px;font-size:14px}
+body.qm .card{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 14px;border-width:1.5px}
+body.qm .lab{font-size:13px}
+body.qm .q{font-size:19px;line-height:1.55;margin:4px 0 10px}
+body.qm .opts{gap:8px}
+body.qm .opt{min-height:48px;padding:8px 12px;font-size:17px;line-height:1.5;gap:10px}
+body.qm .opt b{width:26px;height:26px;font-size:14px}
+body.qm .built{min-height:52px;margin-bottom:8px;padding:6px}
+body.qm .tile{min-height:42px;padding:0 12px;font-size:17px}
+body.qm .small{font-size:13px;margin:6px 0 0}
+body.qm .nav{display:flex;gap:8px;flex:none;margin-top:8px}
+body.qm .nav .go{margin:0;min-height:48px;font-size:17px}
+.sub{flex:none;min-height:36px;border:1.5px solid var(--ink);border-radius:18px;background:#fff;font-size:14px;font-weight:700;padding:0 12px}
+body.qm .timer{font-size:18px;padding:0 10px}
+/* 首頁在手機上也盡量一個畫面看完 */
+@media (max-width:640px){main{padding:10px 12px 16px}.card{padding:14px}h1.t{font-size:24px;margin:0 0 2px}.mute{font-size:14px;line-height:1.6;margin:0 0 8px}
+.fld input{min-height:46px;font-size:18px}.days{grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.day{min-height:64px;padding:8px;border-radius:12px}.day b{font-size:17px}.day small{font-size:12px;line-height:1.4}.day .st{font-size:12px;line-height:1.3}
+.go{min-height:50px;margin-top:10px}footer{margin:4px 0 10px;font-size:12px}}
+@media (max-width:480px){body.qm #hd{display:none}body.qm .bar b{margin-right:auto}}
+@media (min-width:700px){body.qm .q{font-size:22px}body.qm .opt{font-size:19px}}
+footer{text-align:center;font-size:13px;color:var(--mute);margin:10px 0 24px}
+@media (min-width:640px){.days{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="bar"><b class="t">每日十題</b><span id="hd"></span><span class="timer" id="timer" hidden>10:00</span><button class="sub" id="sub" hidden>交出</button></div></header>
+<main id="main"></main>
+<footer>教材設計：Macy老師・AI 協助製作<br><span id="ft"></span>・每日十題・版本 2026.12</footer>
+<div class="modal" id="askM" role="dialog" aria-modal="true"><div class="mbox"><h3 class="t" id="askT" style="margin:0 0 8px;font-size:24px"></h3><p id="askP"></p><div class="row"><button class="go ghost" id="askNo">再檢查一下</button><button class="go" id="askYes">確定交出</button></div></div></div>
+<script>
+/* B2L12 每日十題・題庫（60 題）。mc：o 的第一個是正確答案（網頁會隨機排列）。order：學生點詞卡排句子，ans 是正確句子。 */
+var LESSON={key:'B2L12',book:'《時代華語》第二冊第十二課',title:'小職員？大老闆？',
+ days:{1:'生詞一',2:'語法一',3:'對話＋生詞二',4:'生詞二＋語法二',5:'語法二＋短文',6:'考前複習'}};
+var QS=[
+{"d": 1, "p": "生詞一・填空", "q": "我們學校旁邊有兩＿＿＿小學。", "o": ["所", "份", "位", "件"], "why": "學校的量詞是「所」。「份」用在工作、資料，「位」用在人，「件」用在衣服、事情。"},
+{"d": 1, "p": "生詞一・填空", "q": "電視上有很多＿＿＿，都叫大家買東西。", "o": ["廣告", "通知", "課程", "設計"], "why": "叫大家買東西的，是「廣告」。"},
+{"d": 1, "p": "生詞一・填空", "q": "這支手機的＿＿＿很特別，是圓的。", "o": ["設計", "廣告", "想法", "會話"], "why": "說東西做成什麼樣子，用「設計」。"},
+{"d": 1, "p": "生詞一・填空", "q": "考試的時候，我聽了兩次還是不懂，我要多練習＿＿＿。", "o": ["聽力", "設計", "廣告", "通知"], "why": "聽不懂，要練習聽的能力，就是「聽力」。"},
+{"d": 1, "p": "生詞一・填空", "q": "這張表要寫名字、生日和＿＿＿，我寫「老師」。", "o": ["職業", "職員", "專業", "作業"], "why": "「老師」是一種「職業」。「職員」是在辦公室上班的人。"},
+{"d": 1, "p": "生詞一・填空", "q": "老闆很忙，所以請了一個＿＿＿幫他買咖啡、訂機票。", "o": ["助理", "經理", "教授", "顧客"], "why": "幫老闆做小事情的人，是「助理」。"},
+{"d": 1, "p": "生詞一・填空", "q": "他是公司的＿＿＿，要管二十個人。", "o": ["經理", "助理", "顧客", "服務生"], "why": "要管很多人的，是「經理」。"},
+{"d": 1, "p": "生詞一・填空", "q": "已經晚上九點了，辦公室裡還有三個人在＿＿＿。", "o": ["加班", "退休", "請假", "畢業"], "why": "下班的時間過了，還在工作，是「加班」。"},
+{"d": 1, "p": "生詞一・填空", "q": "奶奶六十歲就不工作了，＿＿＿以後開始學畫畫。", "o": ["退休", "加班", "畢業", "開會"], "why": "年紀大了，不再工作，是「退休」。"},
+{"d": 1, "p": "生詞一・填空", "q": "這件事太＿＿＿了，我們想了三天還沒有辦法。", "o": ["困難", "輕鬆", "容易", "平常"], "why": "想了三天都沒有辦法，是很「困難」的事。"},
+{"d": 2, "p": "語法一 I・填空", "q": "＿＿＿這個房間，別的房間都很乾淨。", "o": ["除了", "為了", "連", "像"], "why": "只有這個房間不乾淨，用「除了……，……都……」。"},
+{"d": 2, "p": "語法一 I・看情境", "q": "同學都去看電影了，只有小張在家。怎麼說？", "o": ["除了小張，大家都去看電影了。", "除了小張，大家還去看電影了。", "除了大家，小張都去看電影了。", "大家除了都去看電影，小張。"], "why": "不一樣的人是小張，所以小張放在「除了」後面，再說「大家都……」。"},
+{"d": 2, "p": "語法一 II・選對的句子", "q": "哪一句是對的？", "o": ["這家店的咖啡不像那家那麼貴。", "這家店的咖啡不像那家很貴。", "這家店的咖啡不像那麼貴那家。", "這家店的咖啡那麼貴不像那家。"], "why": "順序是「不像＋那家＋那麼＋貴」。這裡用「那麼」，不用「很」。"},
+{"d": 2, "p": "語法一 II・填空", "q": "昨天風很大，今天的風＿＿＿昨天那麼大。", "o": ["不像", "像", "比", "一樣"], "why": "今天的風沒有昨天大，用「不像……那麼……」。「比」的後面不說「那麼」。"},
+{"d": 2, "p": "語法一 III・填空", "q": "從八月＿＿＿，垃圾車就不來這條路了。", "o": ["起", "到", "過", "完"], "why": "「從……起」說什麼時候開始。"},
+{"d": 2, "p": "語法一 IV・填空", "q": "我＿＿＿老師借了三本書。", "o": ["向", "把", "對", "從"], "why": "「向＋人＋借」。用「從」的時候，要說「從老師那裡借」。"},
+{"d": 2, "p": "語法一 V・看情境", "q": "教室很冷。你發現窗戶沒關。怎麼說？", "o": ["窗戶沒關，難怪這麼冷。", "這麼冷，難怪窗戶沒關。", "難怪窗戶沒關，這麼冷。", "窗戶難怪沒關，這麼冷。"], "why": "先說原因（窗戶沒關），再用「難怪」說你覺得的事（這麼冷）。"},
+{"d": 2, "p": "語法一 VI・排序 A", "q": "選出正確的順序：①吃不了　②這麼多水果　③我們兩個人　④一天", "o": ["③④①②", "②①③④", "③①④②", "①②③④"], "why": "我們兩個人一天吃不了這麼多水果。"},
+{"d": 2, "p": "生詞一・填空", "q": "公司寄來一封＿＿＿，叫我下星期一去上班。", "o": ["通知", "廣告", "設計", "保險"], "why": "告訴你一件事的信，是「通知」。"},
+{"d": 2, "p": "生詞一・填空", "q": "今天我們開了三個小時的＿＿＿，每個人都說了自己的想法。", "o": ["會", "班", "課", "店"], "why": "「開會」中間可以放時間：「開三個小時的會」。"},
+{"d": 3, "p": "對話", "q": "美心的大哥想去英國學什麼？", "o": ["藝術和文化", "廣告和設計", "日語和翻譯", "哲學和歷史"], "why": "美心說，大哥對藝術、文化很有興趣。"},
+{"d": 3, "p": "對話", "q": "可欣說，工作怎麼樣，她就會想換工作？", "o": ["太無聊", "太遠", "太難", "太忙"], "why": "她覺得興趣很重要，工作太無聊，她會想換。"},
+{"d": 3, "p": "對話", "q": "美心的成績，哪一門課比較不好？", "o": ["翻譯課", "聽力課", "會話課", "日文課"], "why": "她說翻譯課比較難，聽力跟會話課的成績都不錯。"},
+{"d": 3, "p": "對話", "q": "可欣為什麼要去當王教授的助理？", "o": ["想學怎麼教日文", "想去英國念書", "想多存一點兒錢", "想學義大利文"], "why": "她想當日語老師，所以要向王教授學習。"},
+{"d": 3, "p": "對話", "q": "美心的爸爸做什麼工作？", "o": ["保險公司的經理", "貿易公司的老闆", "外語學院的教授", "鐵路局的員工"], "why": "他在保險公司當經理，管理三十多個員工。"},
+{"d": 3, "p": "生詞二・填空", "q": "我爸爸在小學＿＿＿，學生都很喜歡聽他上課。", "o": ["教書", "打工", "剪草", "存錢"], "why": "在學校給學生上課，是「教書」。"},
+{"d": 3, "p": "生詞二・填空", "q": "他在餐廳當＿＿＿，客人要點菜都找他。", "o": ["服務生", "顧客", "司機", "教授"], "why": "在餐廳幫客人點菜的人，是「服務生」。"},
+{"d": 3, "p": "語法一 III・選對的句子", "q": "哪一句是對的？", "o": ["從認識她那天起，我就很喜歡她。", "從認識她起那天，我就很喜歡她。", "從認識她那天起，就我很喜歡她。", "認識她那天從起，我就很喜歡她。"], "why": "「從」和「起」中間放時間或是一件事，「就」放在「我」後面。"},
+{"d": 3, "p": "語法一 VI・看情境", "q": "朋友請你星期六去他家，可是你要上班。怎麼說？", "o": ["對不起，我去不了。", "對不起，我去得了。", "對不起，我不了去。", "對不起，我去了。"], "why": "沒辦法去，用「去不了」。「不了」放在動詞後面。"},
+{"d": 3, "p": "語法一 III・排序 B（點詞卡）", "k": "order", "q": "點詞卡，排出正確的句子。", "tiles": ["從", "十歲那年", "起", "他就戴眼鏡了"], "ans": "從十歲那年起他就戴眼鏡了。", "why": "時間「十歲那年」放在「從」和「起」中間。"},
+{"d": 4, "p": "生詞二・填空", "q": "他每個月＿＿＿三千塊，想買一台新電腦。", "o": ["存", "剪", "種", "貼"], "why": "先不用錢，把錢留著，是「存」錢。"},
+{"d": 4, "p": "生詞二・填空", "q": "在＿＿＿，房子很少，晚上可以看到很多星星。", "o": ["鄉下", "都市", "學院", "辦公室"], "why": "房子少、環境好的地方，是「鄉下」。"},
+{"d": 4, "p": "生詞二・填空", "q": "參加朋友的婚禮，要穿＿＿＿一點兒的衣服。", "o": ["正式", "樂觀", "困難", "平常"], "why": "婚禮、開會的時候，常常穿「正式」的衣服。"},
+{"d": 4, "p": "生詞二・填空", "q": "她考得不好，可是一點兒都不難過，她真＿＿＿！", "o": ["樂觀", "正式", "緊張", "困難"], "why": "遇到不好的事也不難過，是「樂觀」的人。"},
+{"d": 4, "p": "生詞二・填空", "q": "我的發音不好，想請老師幫我＿＿＿。", "o": ["加強", "增加", "通知", "相信"], "why": "讓能力變好，用「加強」。「增加」是東西或人變多了。"},
+{"d": 4, "p": "語法二 I・填空", "q": "等我一下，我先打＿＿＿電話，馬上就來。", "o": ["個", "得", "著", "上"], "why": "很快就做好的事，可以說「打個電話」。"},
+{"d": 4, "p": "語法二 II・看情境", "q": "同事要洗很多杯子，你想幫他。怎麼說？", "o": ["我來洗吧！", "我洗來吧！", "來我洗吧！", "我自己來吧！"], "why": "想幫別人做，說「我來＋動詞」。「我自己來」是不用別人幫忙。"},
+{"d": 4, "p": "語法二 I・排序 A", "q": "選出正確的順序：①看個電影　②我想　③下課以後　④去", "o": ["③②④①", "③④②①", "①③②④", "②①④③"], "why": "下課以後，我想去看個電影。"},
+{"d": 4, "p": "對話", "q": "美心覺得當老闆怎麼樣？", "o": ["太累了", "很有意思", "很容易", "太無聊了"], "why": "她說當老闆太累了，像她爸爸常常開會、加班。"},
+{"d": 4, "p": "對話", "q": "美心的爸爸為什麼想早一點兒退休？", "o": ["體力越來越差", "想去國外留學", "想去學校教書", "公司要關門了"], "why": "他覺得體力越來越差，做不了那麼多事了。"},
+{"d": 5, "p": "語法二 II・選對的句子", "q": "哪一句是對的？", "o": ["你喝了酒，車子讓我來開。", "你喝了酒，車子來讓我開。", "你喝了酒，車子讓來我開。", "你喝了酒，讓車子我來開。"], "why": "順序是「讓＋我＋來＋開」。"},
+{"d": 5, "p": "語法二 II・填空", "q": "店員：我幫您拿吧！客人：謝謝，不重，我＿＿＿就好。", "o": ["自己來", "來自己", "自己去", "來幫忙"], "why": "不想麻煩別人，客氣地說「我自己來」。"},
+{"d": 5, "p": "語法一 I・填空", "q": "他不吃辣的。除了辣的，他什麼＿＿＿吃。", "o": ["都", "還", "才", "就"], "why": "只有辣的不吃，用「除了……，什麼都……」。「還」是多一個。"},
+{"d": 5, "p": "語法一 IV・選對的句子", "q": "哪一句是對的？", "o": ["新同學向大家介紹自己。", "新同學介紹向大家自己。", "新同學介紹自己向大家。", "新同學向介紹大家自己。"], "why": "「向＋人」放在動詞「介紹」前面。"},
+{"d": 5, "p": "語法一 VI・填空", "q": "作業太多了，今天晚上我一定寫＿＿＿。", "o": ["不了", "得了", "到了", "過了"], "why": "太多了，沒辦法寫好，用「寫不了」。"},
+{"d": 5, "p": "短文", "q": "可欣為什麼寫信給李老闆？", "o": ["想在他的花園打工", "想跟他學做生意", "想買他種的花", "想謝謝他的幫忙"], "why": "李老闆要找人種花、剪草，可欣想要這個工作。"},
+{"d": 5, "p": "短文", "q": "可欣為什麼不喜歡都市？", "o": ["生活太緊張", "東西太貴", "車子太多", "房子太小"], "why": "她說她不喜歡都市緊張的生活。"},
+{"d": 5, "p": "短文", "q": "可欣大二的時候，為什麼去當教授的助理？", "o": ["想練習說日文", "想存一點兒學費", "想認識很多植物", "想住在學校裡"], "why": "她想加強日文的會話能力。"},
+{"d": 5, "p": "短文", "q": "可欣說「我都自己來」，她想告訴李老闆什麼？", "o": ["她不怕辛苦的工作", "她沒有好朋友", "她想換一個老闆", "她家裡沒有人"], "why": "洗碗、打掃、搬重的東西，她都願意做，所以她不怕辛苦。"},
+{"d": 5, "p": "生詞二・填空", "q": "別擔心！我＿＿＿你一定考得上。", "o": ["相信", "樂觀", "通知", "加強"], "why": "覺得一定會這樣，用「相信」。"},
+{"d": 6, "p": "生詞一・填空", "q": "她大學畢業以後，還想繼續念＿＿＿。", "o": ["研究所", "通知", "想法", "貿易"], "why": "大學畢業以後繼續念書，是念「研究所」。"},
+{"d": 6, "p": "生詞一・填空", "q": "現在太晚了，這個問題明天＿＿＿吧。", "o": ["再說", "說真的", "退休", "難怪"], "why": "現在不說，以後才說，用「再說」。"},
+{"d": 6, "p": "語法一 V・填空", "q": "今天是情人節啊？＿＿＿餐廳都客滿了。", "o": ["難怪", "雖然", "為了", "只好"], "why": "現在知道原因了，不覺得奇怪，用「難怪」。"},
+{"d": 6, "p": "語法一 II・看情境", "q": "你家很小，同學家很大。怎麼說？", "o": ["我家不像他家那麼大。", "我家像他家那麼大。", "他家不像我家那麼大。", "我家不像他家比較大。"], "why": "小的是我家，所以先說「我家」。「不像」後面用「那麼」，不用「比較」。"},
+{"d": 6, "p": "語法一 V・排序 B（點詞卡）", "k": "order", "q": "點詞卡，排出正確的句子。", "tiles": ["你穿得那麼少", "難怪", "會", "感冒"], "ans": "你穿得那麼少難怪會感冒。", "why": "先說原因，再說「難怪」。"},
+{"d": 6, "p": "語法二 I・排序 B（點詞卡）", "k": "order", "q": "點詞卡，排出正確的句子。", "tiles": ["累的時候", "就", "坐下來", "喝個茶吧"], "ans": "累的時候就坐下來喝個茶吧。", "why": "「就」放在動作前面，先坐下來，再喝個茶。"},
+{"d": 6, "p": "生詞二・填空", "q": "他平常要上學，週末去便利商店＿＿＿。", "o": ["打工", "退休", "教書", "畢業"], "why": "學生有空的時候去工作，是「打工」。"},
+{"d": 6, "p": "生詞二・填空", "q": "下學期的＿＿＿太貴了，我得多打一份工。", "o": ["學費", "機會", "植物", "經驗"], "why": "念書要付的錢，是「學費」。"},
+{"d": 6, "p": "短文", "q": "可欣是什麼樣的人？", "o": ["樂觀、不怕累", "緊張、怕麻煩", "安靜、不愛說話", "聰明、愛漂亮"], "why": "她說自己很樂觀，工作到夜裡兩、三點也不害怕。"},
+{"d": 6, "p": "短文", "q": "李老闆什麼時候可以打電話給可欣？", "o": ["什麼時候都可以", "只有上班的時候", "只有週末", "只有晚上"], "why": "她說她的手機二十四小時都開著。"}
+];
+
+</script>
+<script>
+(function(){
+var CFG={"form": "", "e": {}};
+/* 設定代碼 ?k=：表單代碼＋8 個欄位代碼（姓名.課別.第幾天.分數.錯的題目.作答時間.第幾次.時間到），用「.」連起來。
+   只看這次打開的網址，不存在瀏覽器裡：公開版沒有代碼就只能「複製成績」，不會送到任何人的試算表。 */
+(function(){
+ if(CFG.form)return;
+ var m=location.search.match(/[?&]k=([\w.-]+)/);if(!m)return;
+ var p=m[1].split('.');if(p.length!==9||!/^1FA[I]pQ[\w-]{40,}$/.test(p[0])||!p.slice(1).every(function(x){return /^\d+$/.test(x)}))return;
+ CFG={form:'https://docs.google.com/forms/d/e/'+p[0]+'/formResponse',e:{}};
+ ['name','lesson','day','score','wrong','used','n','auto'].forEach(function(x,i){CFG.e[x]='entry.'+p[i+1]});
+})();
+var LIMIT=10*60*1000;
+var $=function(s){return document.querySelector(s)};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var KEY='daily_'+LESSON.key;
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}}
+var ST=load();ST.days=ST.days||{};ST.name=ST.name||'';
+QS.forEach(function(q){q.k=q.k||'mc'});
+function dayQs(d){return QS.filter(function(q){return q.d===d})}
+function shuffle(n){var a=[];for(var i=0;i<n;i++)a.push(i);for(var j=n-1;j>0;j--){var k=Math.floor(Math.random()*(j+1));var t=a[j];a[j]=a[k];a[k]=t}return a}
+var L='ABCD';
+$('#hd').textContent=LESSON.book.replace('《時代華語》','')+'〈'+LESSON.title+'〉';$('#ft').textContent=LESSON.book;
+
+/* ---------- 首頁：名字＋選天數 ---------- */
+var pick=0;
+function home(){
+ stopTimer();qm(false);
+ var h='<div class="card"><h1 class="t">每日十題</h1><p class="mute">每天 10 題，限時 10 分鐘。交出後馬上看到分數、錯的題目和正確答案。'+(CFG.form?'成績會自動交給老師。':'做完請按「複製成績」，用 LINE 傳給老師。')+'</p>'+
+ '<div class="fld"><label for="nm" style="font-weight:500">你的名字</label><input id="nm" maxlength="12" value="'+esc(ST.name)+'" placeholder="中文名字或英文名字" autocomplete="nickname"></div>'+
+ '<p style="font-weight:500;margin:12px 0 0">今天做第幾天？（聽老師說）</p><div class="days">';
+ for(var d=1;d<=6;d++){var r=ST.days[d],f=r&&r.first;
+  h+='<button class="day" data-d="'+d+'" aria-pressed="'+(pick===d)+'"><b class="t">第 '+d+' 天</b><small>'+LESSON.days[d]+'</small>'+(f?'<span class="st">已交出 '+f.score+' / 10</span>':(r&&r.cur?'<span class="st" style="color:var(--accent)">作答中</span>':''))+'</button>'}
+ h+='</div><div class="msg" id="msg"></div><button class="go" id="start">開始</button></div>';
+ $('#main').innerHTML=h;
+ [].forEach.call(document.querySelectorAll('.day'),function(b){b.onclick=function(){pick=+b.dataset.d;home();$('#nm').value=ST.name}});
+ $('#nm').oninput=function(){ST.name=this.value.trim();save()};
+ $('#start').onclick=function(){
+  ST.name=$('#nm').value.trim();save();
+  if(!ST.name){$('#msg').textContent='請先寫名字，老師才知道是誰交的。';return}
+  if(!pick){$('#msg').textContent='請選今天是第幾天。';return}
+  var r=ST.days[pick];
+  if(r&&r.cur)return quiz(pick);
+  if(r&&r.first)return result(pick,r.last||r.first,false);
+  begin(pick);
+ };
+}
+function begin(d){
+ var qs=dayQs(d),r=ST.days[d]=ST.days[d]||{n:0};
+ r.cur={start:Date.now(),i:0,ans:qs.map(function(){return null}),ord:qs.map(function(q){return q.k==='mc'?shuffle(q.o.length):shuffle(q.tiles.length)})};
+ save();quiz(d);
+}
+
+/* ---------- 作答 ---------- */
+var TI=0;
+function stopTimer(){clearInterval(TI);TI=0}
+function qm(on){document.body.classList.toggle('qm',on);$('#timer').hidden=!on;$('#sub').hidden=!on}
+function quiz(d){
+ var r=ST.days[d],c=r.cur,qs=dayQs(d);
+ qm(true);stopTimer();
+ var tick=function(){var left=c.start+LIMIT-Date.now();if(left<=0){stopTimer();$('#timer').textContent='0:00';submit(d,true);return}
+  var s=Math.ceil(left/1000);$('#timer').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');$('#timer').classList.toggle('warn',left<=60000)};
+ tick();if(!ST.days[d].cur)return;TI=setInterval(tick,500);
+ draw(d);
+}
+function draw(d){
+ var c=ST.days[d].cur,qs=dayQs(d),i=c.i,q=qs[i],a=c.ans[i];
+ var h='<div class="dots">'+qs.map(function(x,k){return '<button data-i="'+k+'" class="'+(c.ans[k]!=null?'done':'')+'" aria-current="'+(k===i)+'" aria-label="第 '+(k+1)+' 題">'+(k+1)+'</button>'}).join('')+'</div>';
+ h+='<div class="card"><div class="lab">第 '+(i+1)+' / 10 題・'+esc(q.p)+'</div><div class="q">'+esc(q.q)+'</div>';
+ if(q.k==='mc'){
+  h+='<div class="opts">'+c.ord[i].map(function(k,j){return '<button class="opt" data-k="'+k+'" aria-pressed="'+(a===k)+'"><b>'+L[j]+'</b><span>'+esc(q.o[k])+'</span></button>'}).join('')+'</div>';
+ }else{
+  var pk=a||[],used={};pk.forEach(function(k){used[k]=1});
+  h+='<div class="built">'+(pk.length?pk.map(function(k,n){return '<button class="tile on" data-n="'+n+'">'+esc(q.tiles[k])+'</button>'}).join(''):'<span class="ph">點下面的詞卡，排成一個句子</span>')+'</div>'+
+   '<div class="pool">'+c.ord[i].map(function(k){return '<button class="tile" data-t="'+k+'"'+(used[k]?' disabled':'')+'>'+esc(q.tiles[k])+'</button>'}).join('')+'</div>'+
+   '<p class="small">點上面排好的詞卡，可以把它拿回來。每個詞卡都要用到。</p>';
+ }
+ h+='</div><div class="nav"><button class="go ghost" id="prev"'+(i===0?' disabled':'')+'>← 上一題</button>'+(i<qs.length-1?'<button class="go ink" id="next">下一題 →</button>':'<button class="go" id="done">交出</button>')+'</div>';
+ $('#main').innerHTML=h;
+ [].forEach.call(document.querySelectorAll('.dots button'),function(b){b.onclick=function(){c.i=+b.dataset.i;save();draw(d)}});
+ [].forEach.call(document.querySelectorAll('.opt'),function(b){b.onclick=function(){c.ans[i]=+b.dataset.k;[].forEach.call(document.querySelectorAll('.opt'),function(o){o.setAttribute('aria-pressed',o===b)});var dt=document.querySelector('.dots button[data-i="'+i+'"]');if(dt)dt.className='done';save()}});
+ [].forEach.call(document.querySelectorAll('.pool .tile'),function(b){b.onclick=function(){var p=(c.ans[i]||[]).slice();p.push(+b.dataset.t);c.ans[i]=p;save();draw(d)}});
+ [].forEach.call(document.querySelectorAll('.built .tile'),function(b){b.onclick=function(){var p=c.ans[i].slice();p.splice(+b.dataset.n,1);c.ans[i]=p.length?p:null;save();draw(d)}});
+ $('#prev').onclick=function(){if(c.i>0){c.i--;save();draw(d)}};
+ if($('#next'))$('#next').onclick=function(){c.i++;save();draw(d)};
+ var fin=function(){
+  var miss=qs.filter(function(q,k){return !answered(q,c.ans[k])}).length;
+  ask('要交出了嗎？',miss?'還有 '+miss+' 題沒有作答，沒作答的題目會算錯。':'10 題都作答了。交出以後就不能再改。',function(){submit(d,false)});
+ };
+ if($('#done'))$('#done').onclick=fin;$('#sub').onclick=fin;
+}
+function answered(q,a){return q.k==='mc'?a!=null:!!(a&&a.length===q.tiles.length)}
+function nz(s){return String(s).replace(/[\s，。！？、,.!?]/g,'')}
+function isRight(q,a){if(q.k==='mc')return a===0;return answered(q,a)&&nz(a.map(function(k){return q.tiles[k]}).join(''))===nz(q.ans)}
+function mine(q,a){if(!answered(q,a))return null;return q.k==='mc'?q.o[a]:a.map(function(k){return q.tiles[k]}).join('')}
+
+/* ---------- 交出 ---------- */
+function submit(d,auto){
+ stopTimer();var r=ST.days[d],c=r.cur;if(!c)return;
+ var qs=dayQs(d),score=0,wrong=[];
+ qs.forEach(function(q,k){var a=c.ans[k];if(isRight(q,a))score++;else wrong.push({k:k,a:mine(q,a)})});
+ var used=Math.min(LIMIT,Date.now()-c.start);
+ r.n=(r.n||0)+1;
+ var rec={score:score,wrong:wrong,used:used,auto:auto,n:r.n,at:Date.now(),ans:c.ans,ord:c.ord,sent:null};
+ if(!r.first)r.first=rec;r.last=rec;delete r.cur;save();
+ result(d,rec,true);
+ send(d,rec);
+}
+function fmtUsed(ms){var s=Math.round(ms/1000);return Math.floor(s/60)+' 分 '+(s%60)+' 秒'}
+function wrongText(d,rec){var qs=dayQs(d);return rec.wrong.map(function(w){return '第'+(w.k+1)+'題：'+(w.a==null?'沒作答':'「'+w.a+'」')+'（答案：'+(qs[w.k].k==='mc'?qs[w.k].o[0]:qs[w.k].ans)+'）'}).join('\n')||'全對'}
+function safe(v){v=String(v);return /^[\s\d.,\/\-:+%]+$/.test(v)?'​'+v:v}
+function send(d,rec){
+ if(!CFG.form){rec.sent='copy';save();paintSent(rec);return}
+ var b=new URLSearchParams(),e=CFG.e;
+ b.append(e.name,safe(ST.name));b.append(e.lesson,LESSON.key);b.append(e.day,safe(d));b.append(e.score,safe(rec.score+' / 10'));
+ b.append(e.wrong,wrongText(d,rec));b.append(e.used,fmtUsed(rec.used));b.append(e.auto,rec.auto?'是':'否');b.append(e.n,rec.n===1?'第1次（正式）':'第'+rec.n+'次（練習）');
+ fetch(CFG.form,{method:'POST',mode:'no-cors',body:b}).then(function(){rec.sent='ok'},function(){rec.sent='bad'}).then(function(){save();paintSent(rec)});
+}
+function paintSent(rec){var el=$('#sent');if(!el)return;
+ el.className='sent '+(rec.sent==='bad'||rec.sent==='copy'?'bad':'ok');
+ el.textContent=rec.sent==='ok'?'✓ 成績已經交給老師了。':rec.sent==='bad'?'沒有送出去，可能是網路不穩。請按「複製成績」，用 LINE 傳給老師。':rec.sent==='copy'?'請按下面的「複製成績」，用 LINE 傳給老師。':'送出中……';}
+
+/* ---------- 成績頁 ---------- */
+function result(d,rec,fresh){
+ qm(false);var qs=dayQs(d);
+ var msg=rec.score>=9?'太厲害了！':rec.score>=7?'很不錯！看看下面錯的地方。':rec.score>=5?'加油！把錯的題目再看一次。':'別灰心，看完解說再練一次，一定會進步。';
+ var h='<div class="card score"><div class="mute">第 '+d+' 天・'+LESSON.days[d]+(rec.n>1?'・第 '+rec.n+' 次（練習）':'')+'</div><div class="big">'+rec.score+' <small>/ 10</small></div><div class="t" style="font-size:22px">'+msg+'</div>'+
+  '<p class="mute" style="margin:6px 0 0">作答時間 '+fmtUsed(rec.used)+(rec.auto?'・時間到，自動交出':'')+'</p><div class="sent" id="sent"></div></div>';
+ if(rec.wrong.length){
+  h+='<h2 class="t" style="font-size:24px;margin:22px 0 4px">要再看一次的題目</h2>'+rec.wrong.map(function(w){var q=qs[w.k],ok=q.k==='mc'?q.o[0]:q.ans;
+   return '<div class="wrong"><div class="lab">第 '+(w.k+1)+' 題・'+esc(q.p)+'</div><div class="qq">'+esc(q.q)+'</div>'+(q.k==='order'?'<div class="small">詞卡：'+q.tiles.map(esc).join('／')+'</div>':'')+
+    '<div class="me">你的答案：'+(w.a==null?'時間到，沒有作答':esc(w.a))+'</div><div class="ok">正確答案：'+esc(ok)+'</div><div class="why">'+esc(q.why)+'</div></div>'}).join('');
+ }else h+='<div class="card" style="margin-top:14px;text-align:center"><div class="t" style="font-size:24px">10 題全對！🎉</div></div>';
+ h+=(rec.wrong.length?'<button class="go" id="redo">答錯的再練一次（不算分）</button>':'')+
+  '<button class="go ghost" id="copy">複製成績</button><div class="msg" id="cmsg" style="color:var(--green)"></div>'+
+  '<div class="row"><button class="go ghost" id="again">再做一次（練習）</button><button class="go ink" id="back">回到首頁</button></div>';
+ $('#main').innerHTML=h;scrollTo(0,0);paintSent(rec);
+ if($('#redo'))$('#redo').onclick=function(){practice(d,rec.wrong.map(function(w){return w.k}),0,0)};
+ $('#copy').onclick=function(){var t='【每日十題】'+LESSON.key+' 第'+d+'天\n名字：'+ST.name+'\n分數：'+rec.score+' / 10\n作答時間：'+fmtUsed(rec.used)+(rec.auto?'（時間到）':'')+'\n'+(rec.n>1?'第'+rec.n+'次（練習）\n':'')+'錯的題目：\n'+wrongText(d,rec);
+  var fall=function(){$('#cmsg').textContent='請長按下面的文字複製：';var p=document.createElement('pre');p.style.whiteSpace='pre-wrap';p.textContent=t;$('#cmsg').after(p)};
+  try{navigator.clipboard.writeText(t).then(function(){$('#cmsg').textContent='已複製 ✓ 可以貼到 LINE 傳給老師。'},fall)}catch(e){fall()}};
+ $('#again').onclick=function(){ask('整天再做一次？','這一次會記成「練習」，老師那邊還是以第一次的分數為準。',function(){begin(d)},'開始')};
+ $('#back').onclick=function(){pick=d;home()};
+}
+/* 答錯的再練：馬上看對錯，不計時、不送出 */
+function practice(d,list,p,got){
+ var qs=dayQs(d);if(p>=list.length){$('#main').innerHTML='<div class="card score"><div class="t" style="font-size:26px">練習完成！</div><p>這次答對 '+got+' / '+list.length+' 題。</p></div><button class="go ink" id="back">回到首頁</button>';$('#back').onclick=function(){pick=d;home()};scrollTo(0,0);return}
+ var q=qs[list[p]],ord=q.k==='mc'?shuffle(q.o.length):shuffle(q.tiles.length),pk=[],doneQ=false;
+ var paint=function(fb){
+  var h='<div class="card"><div class="lab">再練一次 '+(p+1)+' / '+list.length+'・'+esc(q.p)+'</div><div class="q">'+esc(q.q)+'</div>';
+  if(q.k==='mc')h+='<div class="opts">'+ord.map(function(k,j){return '<button class="opt" data-k="'+k+'"'+(doneQ?' disabled':'')+'><b>'+L[j]+'</b><span>'+esc(q.o[k])+'</span></button>'}).join('')+'</div>';
+  else{var used={};pk.forEach(function(k){used[k]=1});h+='<div class="built">'+(pk.length?pk.map(function(k,n){return '<button class="tile on" data-n="'+n+'">'+esc(q.tiles[k])+'</button>'}).join(''):'<span class="ph">點下面的詞卡，排成一個句子</span>')+'</div><div class="pool">'+ord.map(function(k){return '<button class="tile" data-t="'+k+'"'+(used[k]||doneQ?' disabled':'')+'>'+esc(q.tiles[k])+'</button>'}).join('')+'</div>'+(doneQ?'':'<button class="go ink" id="chk"'+(pk.length<q.tiles.length?' disabled':'')+'>對答案</button>');}
+  h+='<div class="fb">'+(fb||'')+'</div></div>'+(doneQ?'<button class="go" id="nx">'+(p<list.length-1?'下一題 →':'看結果')+'</button>':'');
+  $('#main').innerHTML=h;
+  var fin=function(ok){doneQ=true;if(ok)got++;paint((ok?'<span class="good">答對了！</span>':'<span class="bad">還是錯了。</span>正確答案：'+esc(q.k==='mc'?q.o[0]:q.ans))+'<div class="why" style="background:#FFF6DE;border-left:5px solid #F2C14E;padding:6px 10px;margin-top:6px">'+esc(q.why)+'</div>')};
+  [].forEach.call(document.querySelectorAll('.opt'),function(b){b.onclick=function(){if(!doneQ)fin(+b.dataset.k===0)}});
+  [].forEach.call(document.querySelectorAll('.pool .tile'),function(b){b.onclick=function(){pk.push(+b.dataset.t);paint()}});
+  [].forEach.call(document.querySelectorAll('.built .tile'),function(b){b.onclick=function(){if(!doneQ){pk.splice(+b.dataset.n,1);paint()}}});
+  if($('#chk'))$('#chk').onclick=function(){fin(nz(pk.map(function(k){return q.tiles[k]}).join(''))===nz(q.ans))};
+  if($('#nx'))$('#nx').onclick=function(){practice(d,list,p+1,got)};
+ };
+ paint();scrollTo(0,0);
+}
+
+/* ---------- 對話框 ---------- */
+var askCb=null;
+function ask(t,p,cb,yes){$('#askT').textContent=t;$('#askP').textContent=p;$('#askYes').textContent=yes||'確定交出';askCb=cb;$('#askM').classList.add('on')}
+$('#askNo').onclick=function(){$('#askM').classList.remove('on')};
+$('#askYes').onclick=function(){$('#askM').classList.remove('on');if(askCb)askCb()};
+document.addEventListener('visibilitychange',function(){if(!document.hidden){for(var d in ST.days){if(ST.days[d].cur&&!TI&&$('#timer').hidden===false){quiz(+d)}}}});
+
+/* 有作答中的就直接接回去 */
+var going=0;for(var dd in ST.days){if(ST.days[dd].cur)going=+dd}
+if(going)quiz(going);else home();
+})();
+</script>
+</body>
+</html>

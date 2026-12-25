@@ -521,6 +521,19 @@ var SETS={
   {"type": "order", "q": "把詞語排成一個句子。", "focus": "語法：對……有好處", "o": ["很有", "孩子", "睡午覺", "好處", "對"], "ans": "睡午覺對孩子很有好處", "note": "先說什麼事，再說「對＋誰」，最後說「很有好處」。"},
   {"type": "open", "q": "什麼事對身體有好處或沒有好處？用「……對身體……好處」說一句話。", "focus": "語法：對……有好處", "ex": ["走路去上課對身體很有好處。", "太晚吃飯對身體沒有好處。"]},
   {"type": "scale", "q": "「想健身，一定要去健身房。」你同意嗎？", "focus": "短文討論・學習目標 2、3", "o": ["非常不同意", "不同意", "還好", "同意", "非常同意"], "note": "很同意的人和很不同意的人，各請一位說說為什麼。"}
+ ]},
+ B2L12:{book:'《時代華語》第二冊第十二課',title:'小職員？大老闆？',icon:'garden',qs:[
+  {"type": "word", "q": "說到「工作」，你第一個想到什麼？請用一個詞回答。", "focus": "暖身・學習目標 1", "ex": ["錢", "同事", "忙"]},
+  {"type": "open", "q": "說說你吃的東西。用「除了……，我什麼都……」回答。", "focus": "語法：除了……都……", "ex": ["除了紅蘿蔔，我什麼都吃。", "除了甜的東西，我什麼都愛吃。"]},
+  {"type": "open", "q": "你跟你的家人有什麼不一樣？用「我不像……那麼……」回答。", "focus": "語法：不像……那麼……", "ex": ["我不像姊姊那麼安靜。", "我不像爸爸那麼忙。"]},
+  {"type": "open", "q": "下個月，你想開始做什麼？用「從下個月起，我就要……」回答。", "focus": "語法：從……起", "ex": ["從下個月起，我就要學游泳。", "從下個月起，我就要每天走路上學。"]},
+  {"type": "open", "q": "你想向誰說謝謝？為什麼？用「我想向……說謝謝」回答。", "focus": "語法：向", "ex": ["我想向室友說謝謝，他借我腳踏車。", "我想向媽媽說謝謝，她很照顧我。"]},
+  {"type": "open", "q": "同學今天很開心，為什麼？用「……，難怪他今天很開心」回答。", "focus": "語法：難怪", "ex": ["他考了一百分，難怪他今天很開心。", "他女朋友來台灣了，難怪他今天很開心。"]},
+  {"type": "vote", "q": "哪一句是對的？", "focus": "語法：V 得了／V 不了", "o": ["東西太多，我一個人拿不了。", "東西太多，我一個人拿得不了。", "東西太多，我一個人不拿得了。", "東西太多，我一個人拿了不。"], "a": 0, "note": "沒辦法做到，用「V＋不了」。「得」和「不」只用一個。"},
+  {"type": "open", "q": "什麼事你一個人做不了？用「我一個人……不了……」回答。", "focus": "語法：V 得了／V 不了", "ex": ["我一個人吃不了一個比薩。", "我一個人搬不了冰箱。"]},
+  {"type": "vote", "q": "在你的國家，找工作的時候，什麼最重要？", "focus": "對話・學習目標 2、3", "o": ["專業能力", "工作經驗", "外語能力", "認識的人"], "note": "在台灣，很多大學生會打工，存錢，也多一點兒工作經驗。"},
+  {"type": "open", "q": "考完試以後，你想怎麼輕鬆一下？用「V 個……」回答。", "focus": "語法：V 個……", "ex": ["我想先睡個覺，再吃個冰。", "我想去海邊散個步。"]},
+  {"type": "open", "q": "全班要一起去旅行：訂房間、買車票、找餐廳……你做什麼？用「我來」回答。", "focus": "語法：……來", "ex": ["車票我來買。", "我認識很多好餐廳，餐廳讓我來找。"]}
  ]}
 };
 var LESSON='B4L5';
@@ -644,6 +657,12 @@ function drawBin(n){
 /*icon-B3L1*/ if((SETS[LESSON]||{}).icon==='clapper'){var cn=Math.round(5*r),cx='',CP=[[34,74],[60,68],[86,74],[46,94],[74,94]];
   for(var z=0;z<5;z++)cx+='<path transform="translate('+CP[z][0]+' '+CP[z][1]+')" d="M0-10l3 6.6 7 .7-5.3 4.7 1.6 7-6.3-3.7-6.3 3.7 1.6-7-5.3-4.7 7-.7z" fill="'+(z<cn?(z%2?'#E8697D':'#F2C14E'):'#fff')+'" stroke-width="1.8"/>';
   $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><g transform="rotate('+(r>=1?-16:0)+' 14 46)"><rect x="12" y="30" width="96" height="16" rx="3" fill="#4A5560"/><path d="M24 46l10-16h12l-10 16zM50 46l10-16h12l-10 16zM76 46l10-16h12l-10 16z" fill="#fff" stroke-width="1.8"/></g><rect x="12" y="50" width="96" height="58" rx="5" fill="#FFF8E7"/>'+cx+(r>=1?'<path d="M112 22l6-6M104 12l2-8M116 36h4" fill="none" stroke="#F2B100" stroke-width="4"/>':'')+'</g></svg>';return}/*end-B3L1*/
+/*icon-B2L12*/ if((SETS[LESSON]||{}).icon==='garden'){var GF=[[18,66],[39,54],[60,70],[81,52],[102,66],[30,88],[72,90]],gn=n<=0?0:Math.max(1,Math.round(7*r)),gx='',GC=['#E8697D','#F2C14E','#B48AD0','#F4A259','#E8697D','#7FB7D9','#F2C14E'];
+  GF.forEach(function(p,i){var x=p[0],y=p[1],pt='';
+   if(i<gn){for(var a=0;a<5;a++)pt+='<circle cx="'+(x+7*Math.sin(a*1.2566)).toFixed(1)+'" cy="'+(y-7*Math.cos(a*1.2566)).toFixed(1)+'" r="5.6" fill="'+GC[i]+'" stroke-width="1.6"/>';
+    gx+='<path d="M'+x+' '+(y+6)+'V108M'+x+' '+(y+22)+'q8-2 9-9M'+x+' '+(y+26)+'q-8-2-9-9" fill="none" stroke="#2E7D5B" stroke-width="3"/>'+pt+'<circle cx="'+x+'" cy="'+y+'" r="4.4" fill="#FFF3D6" stroke-width="1.6"/>'}
+   else gx+='<path d="M'+x+' 106v-10M'+x+' 98q7 0 8-6M'+x+' 98q-7 0-8-6" fill="none" stroke="#7CC4A0" stroke-width="3"/>'});
+  $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#rough)" stroke="#1E2A23" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"><circle cx="60" cy="20" r="11" fill="'+(r>=1?'#F2C14E':'#fff')+'"/>'+(r>=1?'<path d="M60 4v-2M42 20h-6M78 20h6M47 8l-4-4M73 8l4-4" stroke="#F2B100" stroke-width="4" fill="none"/>':'')+gx+'<path d="M6 106q14-6 27 0t27 0t27 0t27 0v10H6z" fill="#C9A27A"/></g></svg>';return}/*end-B2L12*/
  if((SETS[LESSON]||{}).icon==='stamps'){var sn=n<=0?0:Math.max(1,Math.round(8*r)),sx='';
   for(var z=0;z<8;z++){var x=21+26*(z%4),y=74+24*(z>>2);sx+='<circle cx="'+x+'" cy="'+y+'" r="10" fill="#fff" stroke-width="1.8" stroke-dasharray="3 3"/>'+(z<sn?'<path transform="translate('+x+' '+y+')" d="M0-9l2.7 6 6.3.6-4.8 4.2 1.5 6.4-5.7-3.3-5.7 3.3 1.5-6.4-4.8-4.2 6.3-.6z" fill="'+(z%2?'#E8697D':'#F2C14E')+'" stroke-width="1.8"/>':'')}
   var br='<circle cx="48" cy="14" r="7"/><circle cx="72" cy="14" r="7"/><circle cx="60" cy="28" r="19"/>';
