@@ -536,6 +536,19 @@ var SETS={
   {"type": "open", "q": "什麼事對身體有好處或沒有好處？用「……對身體……好處」說一句話。", "focus": "語法：對……有好處", "ex": ["走路去上課對身體很有好處。", "太晚吃飯對身體沒有好處。"]},
   {"type": "scale", "q": "「想健身，一定要去健身房。」你同意嗎？", "focus": "短文討論・學習目標 2、3", "o": ["非常不同意", "不同意", "還好", "同意", "非常同意"], "note": "很同意的人和很不同意的人，各請一位說說為什麼。"}
  ]},
+ B2L14:{book:'《時代華語》第二冊第十四課',title:'年年有「魚」',icon:'firecracker',qs:[
+  {"type": "word", "q": "說到「新年」，你第一個想到什麼？請用一個詞回答。", "focus": "暖身・學習目標 1", "ex": ["紅包", "熱鬧", "家人"]},
+  {"type": "open", "q": "你最近忘了什麼，後來又想到了？用「我忽然想起來……」回答。", "focus": "語法：想起來", "ex": ["我忽然想起來傘在咖啡店。", "我忽然想起來今天要交作業。"]},
+  {"type": "open", "q": "什麼事你一次也沒做過？用「我從來沒……過……」回答。", "focus": "語法：從來＋沒／不", "ex": ["我從來沒養過狗。", "我從來沒打過網球。"]},
+  {"type": "open", "q": "你的家鄉有什麼好玩的、好吃的？用「有……、……、……等等」回答。", "focus": "語法：例子＋等等", "ex": ["我的家鄉有海邊、老街、夜市等等。", "有春捲、牛肉湯、芒果飯等等。"]},
+  {"type": "vote", "q": "在你的國家，新年的時候，大家最常做什麼？", "focus": "對話・學習目標 1", "o": ["跟家人吃飯", "看煙火", "去旅行", "在家休息"], "note": "在台灣，除夕跟家人吃年夜飯；一月一號的前一天晚上，很多年輕人去看煙火。"},
+  {"type": "open", "q": "你什麼時候會唱歌？用「當……的時候，我就會唱歌」回答。", "focus": "語法：當……，就……", "ex": ["當我洗澡的時候，我就會唱歌。", "當朋友過生日的時候，我就會唱歌。"]},
+  {"type": "vote", "q": "哪一句是對的？", "focus": "語法：讓", "o": ["他的手機讓水弄壞了。", "他的手機讓弄壞了。", "他的手機讓水把弄壞了。", "水讓他的手機弄壞了。"], "a": 0, "note": "「S＋讓＋人／東西＋（給）＋V＋了」。「讓」的後面一定要說是誰、是什麼；「被」可以不說：他的手機被弄壞了。"},
+  {"type": "open", "q": "你的什麼東西不見了或壞了？是誰做的？用「我的……讓……了」回答。", "focus": "語法：讓", "ex": ["我的杯子讓室友打破了。", "我的筆讓同學拿去用了。"]},
+  {"type": "open", "q": "朋友要請你吃飯。什麼對你不重要？用「……無所謂，只要……就好了」回答。", "focus": "語法：無所謂", "ex": ["吃什麼無所謂，只要不辣就好了。", "貴不貴無所謂，只要好吃就好了。"]},
+  {"type": "open", "q": "看看教室。什麼東西你一個人搬得走？什麼搬不走？說一句話。", "focus": "語法：V 走", "ex": ["椅子很輕，我搬得走。", "冷氣太重了，我搬不走。"]},
+  {"type": "open", "q": "你為什麼來台灣，或是學中文？用「要不是……，我就不會……」回答。", "focus": "語法：要不是", "ex": ["要不是喜歡台灣電影，我就不會學中文。", "要不是哥哥在台灣，我就不會來這裡。"]}
+ ]},
  B2L13:{book:'《時代華語》第二冊第十三課',title:'我要買筆電',icon:'laptop',qs:[
   {"type": "word", "q": "說到「3C 產品」，你第一個想到什麼？請用一個詞回答。", "focus": "暖身・學習目標 1", "ex": ["手機", "很貴", "方便"]},
   {"type": "open", "q": "有什麼事，很累的時候你也要做？用「不管……，我都要……」回答。", "focus": "語法：不管……，都……", "ex": ["不管多累，我都要洗澡。", "不管下不下雨，我都要去游泳。"]},
@@ -731,6 +744,9 @@ function drawBin(n){
 /*icon-B3L1*/ if((SETS[LESSON]||{}).icon==='clapper'){var cn=Math.round(5*r),cx='',CP=[[34,74],[60,68],[86,74],[46,94],[74,94]];
   for(var z=0;z<5;z++)cx+='<path transform="translate('+CP[z][0]+' '+CP[z][1]+')" d="M0-10l3 6.6 7 .7-5.3 4.7 1.6 7-6.3-3.7-6.3 3.7 1.6-7-5.3-4.7 7-.7z" fill="'+(z<cn?(z%2?'#E8697D':'#F2C14E'):'#fff')+'" stroke-width="1.8"/>';
   $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><g transform="rotate('+(r>=1?-16:0)+' 14 46)"><rect x="12" y="30" width="96" height="16" rx="3" fill="#4A5560"/><path d="M24 46l10-16h12l-10 16zM50 46l10-16h12l-10 16zM76 46l10-16h12l-10 16z" fill="#fff" stroke-width="1.8"/></g><rect x="12" y="50" width="96" height="58" rx="5" fill="#FFF8E7"/>'+cx+(r>=1?'<path d="M112 22l6-6M104 12l2-8M116 36h4" fill="none" stroke="#F2B100" stroke-width="4"/>':'')+'</g></svg>';return}/*end-B3L1*/
+/*icon-B2L14*/ if((SETS[LESSON]||{}).icon==='firecracker'){var fn=n<=0?0:Math.max(1,Math.round(8*r)),fx='';
+  for(var f=0;f<8;f++){var fy=24+Math.floor(f/2)*17,fl=f%2,fg=f<fn;fx+='<g transform="translate(60 '+fy+') rotate('+(fl?155:25)+')"><rect x="2" y="-6" width="32" height="13" rx="3" fill="'+(fg?'#D94A3D':'#fff')+'" stroke-width="2"'+(fg?'':' stroke-dasharray="3 3"')+'/>'+(fg?'<rect x="2" y="-6" width="8" height="13" fill="#F2C14E" stroke-width="1.6"/>':'')+'</g>'}
+  $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#rough)" stroke="#1E2A23" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"><path d="M34 10h52M60 10v82" fill="none"/>'+fx+(r>=1?'<path d="M60 84l5 11 12-4-6 10 9 7-12 1-2 9-6-8-6 8-2-9-12-1 9-7-6-10 12 4z" fill="#F2B100"/><path d="M22 84l-8 6M98 84l8 6M24 104l-9 2M96 104l9 2" stroke="#F2B100" stroke-width="4" fill="none"/>':'<path d="M60 92v14M54 104l6 6 6-6" fill="none"/>')+'</g></svg>';return}/*end-B2L14*/
 /*icon-B2L13*/ if((SETS[LESSON]||{}).icon==='laptop'){var an=n<=0?0:Math.max(1,Math.round(6*r)),ax='',AP=[[34,34],[53,34],[72,34],[34,53],[53,53],[72,53]],AC=['#E8697D','#F2C14E','#5DA9E9','#7FBF7F','#F4A259','#9B7FC7'];
   AP.forEach(function(p,i){ax+=i<an?'<rect x="'+p[0]+'" y="'+p[1]+'" width="14" height="14" rx="4" fill="'+AC[i]+'" stroke-width="1.8"/>':'<rect x="'+p[0]+'" y="'+p[1]+'" width="14" height="14" rx="4" fill="none" stroke="#7CC4A0" stroke-width="1.8" stroke-dasharray="3 3"/>'});
   $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#rough)" stroke="#1E2A23" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"><rect x="20" y="22" width="80" height="58" rx="7" fill="'+(r>=1?'#FFF3D6':'#fff')+'"/>'+ax+'<path d="M12 84h96l6 14H6z" fill="#C9D3DA"/><path d="M50 91h20" fill="none"/>'+(r>=1?'<path d="M60 14V6M36 16l-5-7M84 16l5-7" stroke="#F2B100" stroke-width="4" fill="none"/>':'')+'</g></svg>';return}/*end-B2L13*/
