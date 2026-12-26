@@ -683,6 +683,20 @@ var SETS={
   {"type": "open", "q": "朋友第一次來臺灣生活，你想提醒他什麼？用「你得……，否則……」說一句話。", "focus": "語法：否則", "ex": ["你得準時倒垃圾，否則要等到明天。", "你得隨身帶水，否則夏天很容易中暑。"]},
   {"type": "open", "q": "你的房間、手機或書包，裝了很多什麼？用「……滿了……」說一句話。", "focus": "語法：V 滿", "ex": ["我的床上堆滿了還沒洗的衣服。", "我的手機裡存滿了吃飯的照片。"]},
   {"type": "scale", "q": "「大學生不應該辦信用卡。」你同意嗎？", "focus": "短文討論・學習目標 5", "o": ["非常不同意", "不同意", "還好", "同意", "非常同意"], "note": "很同意的人和很不同意的人，各請一位說說為什麼，再開始小辯論。"}
+ ]},
+ B4L3:{book:'《時代華語》第四冊第三課',title:'網路購物停看聽',icon:'cart',qs:[
+  {"type": "word", "q": "說到「網購」，你第一個想到什麼？請用一個詞回答。", "focus": "暖身・學習目標 1", "ex": ["便宜", "等包裹", "衣服"]},
+  {"type": "order", "q": "把詞語排成一個句子。", "focus": "語法：省得", "o": ["省得", "你把藥", "明天又忘了吃", "放在桌上"], "ans": "你把藥放在桌上，省得明天又忘了吃", "note": "先說該做的事，「省得」放在第二句最前面，後面說不想要的麻煩。"},
+  {"type": "open", "q": "你有什麼省時間、省錢的好方法？用「……，省得……」說一句話。", "focus": "語法：省得", "ex": ["我每個星期天做好五天的午餐，省得天天出去買。", "我把課表設成手機桌面，省得一直問同學。"]},
+  {"type": "open", "q": "你最常用哪個網站或 App？用「……不但……，並且……」介紹給大家。", "focus": "語法：不但……並且・學習目標 2", "ex": ["這個 App 不但可以學華語，並且可以認識臺灣朋友。", "那個網站不但送貨快，並且常常有折扣。"]},
+  {"type": "open", "q": "朋友說：「你每天都好閒喔！」你不同意。用「我哪裡……？」回答他。", "focus": "語法：哪裡／哪兒", "ex": ["我哪裡閒了？我昨天寫功課寫到半夜。", "我哪裡閒？我一個星期打三天工呢！"]},
+  {"type": "vote", "q": "哪一句是對的？", "focus": "語法：誰叫", "o": ["誰叫你不先看評價？現在後悔了吧！", "誰叫你買到好東西，大家都很高興。", "你誰叫不先看評價？現在後悔了吧！", "誰叫明天是星期天，我們不用上課。"], "a": 0, "note": "「誰叫」放在人的前面，說的是不好的結果，帶一點責備。"},
+  {"type": "open", "q": "朋友說：「我的手機又壞了！」用「誰叫你……？」開玩笑地回答他。", "focus": "語法：誰叫", "ex": ["誰叫你每次都把手機放在褲子後面？", "誰叫你洗澡的時候還要看影片？"]},
+  {"type": "vote", "q": "在你的國家，網購的東西不喜歡，可以退貨嗎？", "focus": "對話・文化・學習目標 3", "o": ["七天以內可以", "十四天以上也可以", "很難退", "我沒退過，不知道"], "note": "請不同答案的人說說自己國家的規定。也可以問：退貨的運費誰付？拆開以後還能退嗎？"},
+  {"type": "open", "q": "你學華語多久了？有什麼改變？用「……下來，我……」說一句話。", "focus": "語法：【時間】下來", "ex": ["半年下來，我已經敢自己打電話訂位了。", "三個月下來，我看得懂一半的菜單了。"]},
+  {"type": "open", "q": "你為什麼喜歡（或不喜歡）網購？用「……，再加上……，所以……」說兩個理由。", "focus": "語法：（再）加上", "ex": ["我住的地方很遠，再加上沒有車，所以我常常網購。", "照片常常不準，再加上退貨很麻煩，所以我不愛網購。"]},
+  {"type": "open", "q": "選兩個城市、兩種運動或兩家店比一比。用「各有各的……」說一句話。", "focus": "語法：各有各的 N・學習目標 4", "ex": ["臺北和臺南各有各的優點，臺北方便，臺南的東西好吃。", "游泳和跑步各有各的好處，我都喜歡。"]},
+  {"type": "scale", "q": "「網路購物比去店裡買東西更好。」你同意嗎？", "focus": "短文討論・學習目標 4", "o": ["非常不同意", "不同意", "還好", "同意", "非常同意"], "note": "很同意的人和很不同意的人，各請一位說說為什麼，再開始小辯論。"}
  ]}
 };
 var LESSON='B4L5';
@@ -845,6 +859,9 @@ function drawBin(n){
 /*icon-B4L2*/ if((SETS[LESSON]||{}).icon==='piggy'){var pn=Math.round(6*r),ps='',PP=[[44,82],[60,84],[76,82],[50,70],[68,70],[59,57]];
   for(var z=0;z<pn;z++)ps+='<circle cx="'+PP[z][0]+'" cy="'+PP[z][1]+'" r="8" fill="#F2C14E" stroke-width="2"/><path d="M'+PP[z][0]+' '+(PP[z][1]-3)+'v6" stroke-width="1.8"/>';
   $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M36 94v14h12v-10M72 98v10h12v-14" fill="#E58FA3"/><path d="M34 34l-4-16 16 8z" fill="#E58FA3"/><ellipse cx="60" cy="66" rx="44" ry="36" fill="#F7C4CF"/><ellipse cx="60" cy="70" rx="32" ry="24" fill="#FFF8F0" stroke-width="1.8"/>'+ps+'<path d="M50 32h22" stroke-width="5"/><ellipse cx="14" cy="62" rx="9" ry="11" fill="#E58FA3"/><path d="M12 59v5M17 59v5" stroke-width="2.4"/><circle cx="27" cy="50" r="2.6" fill="#1E2A23"/><path d="M103 60q12-6 8 4q-4 6-8 0" fill="none"/>'+(r>=1?'<path d="M61 24v-14M46 24l-7-10M76 24l7-10" stroke="#F2B100" stroke-width="4"/>':'')+'</g></svg>';return}/*end-B4L2*/
+/*icon-B4L3*/ if((SETS[LESSON]||{}).icon==='cart'){var pn=Math.round(6*r),ps='',PP=[[38,56,'#D9A066'],[58,56,'#8FC1A9'],[78,56,'#F2C14E'],[46,38,'#E58FA3'],[67,38,'#D9A066'],[57,20,'#8FB8DE']];
+  for(var z=0;z<pn;z++)ps+='<rect x="'+PP[z][0]+'" y="'+PP[z][1]+'" width="18" height="17" rx="2" fill="'+PP[z][2]+'" stroke-width="2.4"/><path d="M'+(PP[z][0]+9)+' '+PP[z][1]+'v17" stroke-width="1.6"/>';
+  $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">'+ps+'<path d="M8 30h14l14 58h62" fill="none" stroke-width="4"/><path d="M27 50h80l-10 28h-63z" fill="#CFE3EE" fill-opacity=".55"/><path d="M46 52l4 25M66 52v25M87 52l-4 25M31 64h71" fill="none" stroke-width="1.8"/><circle cx="46" cy="102" r="7" fill="#FFF8F0"/><circle cx="88" cy="102" r="7" fill="#FFF8F0"/>'+(r>=1?'<path d="M66 13v-9M46 18l-7-8M86 18l7-8" stroke="#F2B100" stroke-width="4"/>':'')+'</g></svg>';return}/*end-B4L3*/
  if((SETS[LESSON]||{}).icon==='stamps'){var sn=n<=0?0:Math.max(1,Math.round(8*r)),sx='';
   for(var z=0;z<8;z++){var x=21+26*(z%4),y=74+24*(z>>2);sx+='<circle cx="'+x+'" cy="'+y+'" r="10" fill="#fff" stroke-width="1.8" stroke-dasharray="3 3"/>'+(z<sn?'<path transform="translate('+x+' '+y+')" d="M0-9l2.7 6 6.3.6-4.8 4.2 1.5 6.4-5.7-3.3-5.7 3.3 1.5-6.4-4.8-4.2 6.3-.6z" fill="'+(z%2?'#E8697D':'#F2C14E')+'" stroke-width="1.8"/>':'')}
   var br='<circle cx="48" cy="14" r="7"/><circle cx="72" cy="14" r="7"/><circle cx="60" cy="28" r="19"/>';
