@@ -548,6 +548,20 @@ var SETS={
   {"type": "open", "q": "最近有什麼事，你沒想到？用「我以為……，誰知道……」回答。", "focus": "語法：誰知道", "ex": ["我以為公車上有位子，誰知道那麼多人。", "我以為那家店很貴，誰知道很便宜。"]},
   {"type": "scale", "q": "「老師應該讓學生常常考試。」你同意嗎？", "focus": "短文討論・學習目標 1", "o": ["非常不同意", "不同意", "還好", "同意", "非常同意"], "note": "很同意的人和很不同意的人，各請一位說說為什麼。"}
  ]},
+ B2L16:{book:'《時代華語》第二冊第十六課',title:'世界各國的朋友',icon:'worldfriends',qs:[
+  {"type": "word", "q": "說到你的國家，你第一個想到什麼？請用一個詞回答。", "focus": "暖身・學習目標 1", "ex": ["河粉", "海邊", "足球"]},
+  {"type": "open", "q": "你覺得台灣的什麼讓你很驚喜？用「……得很！」回答。", "focus": "語法：Vs 得很", "ex": ["台灣的水果甜得很！", "這裡的人親切得很！"]},
+  {"type": "open", "q": "下次放假，你要去哪裡玩？用「得看……」回答。", "focus": "語法：得看／要看", "ex": ["得看放幾天假。", "得看朋友有沒有空。"]},
+  {"type": "open", "q": "你的國家有什麼好吃的？用「像……什麼的」回答。", "focus": "語法：像……什麼的", "ex": ["越南有很多小吃，像河粉、春捲什麼的。", "很多，像咖哩、烤餅什麼的。"]},
+  {"type": "order", "q": "把詞語排成一個句子。", "focus": "語法：V 來 V 去", "o": ["走來走去", "一個警察", "在路口"], "ans": "一個警察在路口走來走去", "note": "先說誰，再說在哪裡，最後說「走來走去」。"},
+  {"type": "open", "q": "什麼時候你會走來走去、想來想去？說一句話。", "focus": "語法：V 來 V 去", "ex": ["等成績的時候，我在房間裡走來走去。", "我想來想去，還是決定不買了。"]},
+  {"type": "vote", "q": "世界文化日那天，你最想做什麼？", "focus": "對話・學習目標 1", "o": ["表演唱歌或跳舞", "介紹家鄉的食物", "穿傳統服裝照相", "看別人的表演"], "note": "看看哪一個最多，再請選一樣的同學坐在一起，準備後面的真實任務。"},
+  {"type": "open", "q": "你的家鄉什麼最棒？用「……都比不上」回答。", "focus": "語法：比得上／比不上", "ex": ["我家鄉的海最美，哪裡都比不上。", "我奶奶包的粽子，誰都比不上。"]},
+  {"type": "vote", "q": "哪一句是對的？", "focus": "語法：只有……，才……", "o": ["只有天氣好，才看得到那座山。", "只有天氣好，就看得到那座山。", "才天氣好，只有看得到那座山。", "天氣只有好，看得到才那座山。"], "a": 0, "note": "「只有」跟「才」一起用。說「就」的時候，前面要用「只要」。"},
+  {"type": "open", "q": "你什麼時候才會很早起床？用「只有……，才……」回答。", "focus": "語法：只有……，才……", "ex": ["只有要坐飛機，我才會很早起床。", "只有考試那天，我才會六點起床。"]},
+  {"type": "open", "q": "在台灣生活，你覺得什麼最有意思？用「對我來說，……」回答。", "focus": "語法：對……來說", "ex": ["對我來說，逛夜市最有意思。", "對我來說，坐火車旅行最有意思。"]},
+  {"type": "scale", "q": "「去別的國家，一定要吃那個國家的食物。」你同意嗎？", "focus": "短文討論・學習目標 3", "o": ["非常不同意", "不同意", "還好", "同意", "非常同意"], "note": "很同意的人和很不同意的人，各請一位說說為什麼。有人因為宗教或身體不能吃，請大家互相尊重。"}
+ ]},
  B2L14:{book:'《時代華語》第二冊第十四課',title:'年年有「魚」',icon:'firecracker',qs:[
   {"type": "word", "q": "說到「新年」，你第一個想到什麼？請用一個詞回答。", "focus": "暖身・學習目標 1", "ex": ["紅包", "熱鬧", "家人"]},
   {"type": "open", "q": "你最近忘了什麼，後來又想到了？用「我忽然想起來……」回答。", "focus": "語法：想起來", "ex": ["我忽然想起來傘在咖啡店。", "我忽然想起來今天要交作業。"]},
@@ -786,6 +800,9 @@ function drawBin(n){
 /*icon-B2L15*/ if((SETS[LESSON]||{}).icon==='sunrise'){var sy=n<=0?90:Math.round(88-50*r),sx='';
   if(n>0)for(var s=0;s<10;s++){var sa=s*Math.PI/5;if(s<Math.max(1,Math.round(10*r)))sx+='<path d="M'+(60+25*Math.cos(sa)).toFixed(1)+' '+(sy+25*Math.sin(sa)).toFixed(1)+'L'+(60+(r>=1?36:32)*Math.cos(sa)).toFixed(1)+' '+(sy+(r>=1?36:32)*Math.sin(sa)).toFixed(1)+'" stroke="#F2B100" stroke-width="4"/>'}
   $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#rough)" stroke="#1E2A23" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">'+sx+'<circle cx="60" cy="'+sy+'" r="19" fill="'+(n<=0?'#fff':r>=1?'#F2B100':'#F4A259')+'"/><path d="M6 112V92q26-18 54-6 28-14 54 4v22z" fill="#7FBF7F"/><path d="M28 104V84M20 86q8-22 16 0z" fill="#4E8A5B"/></g></svg>';return}/*end-B2L15*/
+/*icon-B2L16*/ if((SETS[LESSON]||{}).icon==='worldfriends'){var wf='',wk=n<=0?0:Math.max(1,Math.round(10*r)),wc=['#1D5FA8','#C9617F','#F2B100','#0E7C7B','#E07A3F','#8E6BB8','#7A8B3C','#D0342C','#5DA9E9','#8A6A4C'];
+  for(var w=0;w<wk;w++){wf+='<g transform="rotate('+(w*36)+' 60 60)"><path d="M50 27q0-11 10-11t10 11z" fill="'+wc[w]+'"/><circle cx="60" cy="11" r="6.5" fill="#F2C9A0"/></g>'}
+  $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#rough)" stroke="#1E2A23" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">'+wf+'<circle cx="60" cy="60" r="32" fill="'+(n<=0?'#fff':'#7FB8E6')+'"/><path d="M38 48q8-14 20-12 4 10-6 14-8 8-14-2zM60 66q12-10 22-2-2 16-14 18-10-4-8-16z" fill="'+(n<=0?'#fff':r>=1?'#4E8A5B':'#8FA048')+'"/></g></svg>';return}/*end-B2L16*/
 /*icon-B2L14*/ if((SETS[LESSON]||{}).icon==='firecracker'){var fn=n<=0?0:Math.max(1,Math.round(8*r)),fx='';
   for(var f=0;f<8;f++){var fy=24+Math.floor(f/2)*17,fl=f%2,fg=f<fn;fx+='<g transform="translate(60 '+fy+') rotate('+(fl?155:25)+')"><rect x="2" y="-6" width="32" height="13" rx="3" fill="'+(fg?'#D94A3D':'#fff')+'" stroke-width="2"'+(fg?'':' stroke-dasharray="3 3"')+'/>'+(fg?'<rect x="2" y="-6" width="8" height="13" fill="#F2C14E" stroke-width="1.6"/>':'')+'</g>'}
   $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#rough)" stroke="#1E2A23" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"><path d="M34 10h52M60 10v82" fill="none"/>'+fx+(r>=1?'<path d="M60 84l5 11 12-4-6 10 9 7-12 1-2 9-6-8-6 8-2-9-12-1 9-7-6-10 12 4z" fill="#F2B100"/><path d="M22 84l-8 6M98 84l8 6M24 104l-9 2M96 104l9 2" stroke="#F2B100" stroke-width="4" fill="none"/>':'<path d="M60 92v14M54 104l6 6 6-6" fill="none"/>')+'</g></svg>';return}/*end-B2L14*/
