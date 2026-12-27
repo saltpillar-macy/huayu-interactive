@@ -752,6 +752,19 @@ var SETS={
   {"type": "order", "q": "把詞語排成一個句子。", "focus": "語法：V／Vs 得……", "o": ["說不出", "緊張得", "話來了", "他"], "ans": "他緊張得說不出話來了", "note": "「得」放在「緊張」後面，再說緊張到什麼程度。"},
   {"type": "open", "q": "你最近怎麼樣？忙嗎？累嗎？用「……得……」說一句話。", "focus": "語法：V／Vs 得……", "ex": ["我忙得沒有時間洗衣服。", "我最近很輕鬆，每天都睡得忘了吃早餐。"]},
   {"type": "scale", "q": "「第一次出國，應該參加旅行團。」你同意嗎？", "focus": "短文討論・學習目標 8", "o": ["非常不同意", "不同意", "還好", "同意", "非常同意"], "note": "很同意的人和很不同意的人，各請一位說說為什麼，再開始小辯論。"}
+ ]},
+ B3L8:{book:'《時代華語》第三冊第八課',title:'穿著和品味',icon:'closet',qs:[
+  {"type": "word", "q": "你喜歡穿什麼樣的衣服？請用一個詞回答。", "focus": "暖身・學習目標 2", "ex": ["舒適", "簡單", "運動服"]},
+  {"type": "open", "q": "你把什麼看錯、聽錯或寫錯了？用「把……V 成……」說一句話。", "focus": "語法：把……V 成……", "ex": ["我把「大家」寫成「大象」了。", "我把同學的水看成我的，喝了一口。"]},
+  {"type": "open", "q": "什麼事，你不會改變決定？用「再……也……」說一句話。", "focus": "語法：再……也／都……", "ex": ["作業再多，我也要去跳舞。", "再晚睡，我也會早起跑步。"]},
+  {"type": "vote", "q": "哪一句是對的？", "focus": "語法：V 慣", "o": ["我吃不慣這裡的菜。", "我不吃慣這裡的菜。", "我吃這裡的菜不慣。", "我吃慣不這裡的菜。"], "a": 0, "note": "不能習慣用「V 不慣」：「不慣」放在動詞「吃」的後面，菜放在最後。"},
+  {"type": "open", "q": "在臺灣，你對什麼習慣或不習慣？用「V 慣了／V 不慣」說一句話。", "focus": "語法：V 慣", "ex": ["臺灣的椅子有點低，我坐不慣。", "夜市的東西，我已經吃慣了。"]},
+  {"type": "vote", "q": "在你的國家，大家上班的時候怎麼穿？", "focus": "對話・學習目標 2", "o": ["很正式", "很休閒", "公司給衣服穿", "每個人都不一樣"], "note": "投票以後，請選不同答案的人各說一個例子，跟臺灣比一比。"},
+  {"type": "open", "q": "你為什麼喜歡（或不喜歡）網路購物？用「……，況且……」說兩個理由。", "focus": "語法：況且", "ex": ["我喜歡網路購物，因為很方便，況且常常打折。", "我不喜歡，因為不能試穿，況且退貨很麻煩。"]},
+  {"type": "order", "q": "把詞語排成一個句子。", "focus": "語法：非……不可", "o": ["不可", "早起", "明天我", "非"], "ans": "明天我非早起不可", "note": "要做的事放在「非」和「不可」的中間：非早起不可。"},
+  {"type": "open", "q": "這個週末，你一定要做什麼？用「非……不可」說一句話。", "focus": "語法：非……不可", "ex": ["這個週末，我非打掃房間不可。", "我非把這本小說看完不可。"]},
+  {"type": "open", "q": "朋友說：「我又迷路了，我真笨！」用「畢竟」安慰他。", "focus": "語法：畢竟", "ex": ["別這麼說，畢竟你剛搬來。", "沒關係，畢竟這裡的路都很像。"]},
+  {"type": "scale", "q": "「穿名牌的人比較有品味。」你同意嗎？", "focus": "短文討論・學習目標 4", "o": ["非常不同意", "不同意", "還好", "同意", "非常同意"], "note": "很同意的人和很不同意的人，各請一位說說為什麼，再開始小辯論。"}
  ]}
 };
 var LESSON='B4L5';
@@ -926,6 +939,9 @@ function drawBin(n){
   $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">'+(r>=1?'<circle cx="94" cy="22" r="11" fill="#F2C14E"/><path d="M94 5V1M78 12l-4-3M110 12l4-3M74 24h-5M115 24h4" fill="none" stroke="#F2B100" stroke-width="4"/>':'')+wv(wy,'#9ED3EA')+'<g transform="translate(56 '+(wy-6)+') rotate(-14)"><path d="M-40 0Q-20-13 14-11Q34-9 42 0Q34 9 14 9Q-20 10-40 0z" fill="#E8697D"/><path d="M-30 0H34" fill="none" stroke="#fff" stroke-width="4"/></g>'+wv(wy+16>108?108:wy+16,'#4F8FC9')+'</g></svg>';return}/*end-B3L6*/
 /*icon-B3L7*/ if((SETS[LESSON]||{}).icon==='backpack'){var bh=Math.round(62*r),by=104-bh;
   $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="bpk"><path d="M32 104V52Q32 32 60 32Q88 32 88 52V104z"/></clipPath></defs><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">'+(r>=1?'<path d="M80 34V6L104 14L80 22" fill="#E8697D"/><path d="M16 26l-6-6M12 44H4M26 14l-3-8" fill="none" stroke="#F2B100" stroke-width="4"/>':'')+'<path d="M48 32V22Q60 12 72 22V32" fill="none" stroke-width="5"/><rect x="20" y="66" width="14" height="32" rx="6" fill="#9ED3EA"/><rect x="86" y="66" width="14" height="32" rx="6" fill="#9ED3EA"/><path d="M32 104V52Q32 32 60 32Q88 32 88 52V104z" fill="#fff"/><g clip-path="url(#bpk)"><rect x="30" y="'+by+'" width="60" height="'+bh+'" fill="#3E9C8F" stroke="none"/></g><path d="M32 104V52Q32 32 60 32Q88 32 88 52V104z" fill="none"/><path d="M32 58H88" fill="none"/><rect x="54" y="53" width="12" height="12" rx="2" fill="#F2C14E"/><rect x="42" y="76" width="36" height="22" rx="5" fill="#F4A259"/><path d="M42 83H78" fill="none"/></g></svg>';return}/*end-B3L7*/
+/*icon-B3L8*/ if((SETS[LESSON]||{}).icon==='closet'){var cs=['#E8697D','#5DA9E9','#F2C14E','#3E9C8F'],n=Math.min(4,Math.ceil(r*4)),h='';
+  for(var i=0;i<n;i++){var x=27+i*17;h+='<path d="M'+(x+7)+' 34v8" fill="none"/><path d="M'+x+' 46L'+(x+7)+' 42L'+(x+14)+' 46V'+(74+(i%2)*8)+'H'+x+'z" fill="'+cs[i]+'"/>'}
+  $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">'+(r>=1?'<path d="M10 24l-5-5M12 36H4M110 24l5-5M108 36h8" fill="none" stroke="#F2B100" stroke-width="4"/>':'')+'<rect x="18" y="16" width="84" height="92" rx="5" fill="#C98A4B"/><rect x="24" y="24" width="72" height="64" fill="#fff"/><path d="M24 34H96" fill="none"/>'+h+'<rect x="24" y="92" width="72" height="12" rx="2" fill="#E0A458"/><circle cx="60" cy="98" r="2.5" fill="#1E2A23"/><path d="M26 108v6M94 108v6" fill="none"/></g></svg>';return}/*end-B3L8*/
  if((SETS[LESSON]||{}).icon==='stamps'){var sn=n<=0?0:Math.max(1,Math.round(8*r)),sx='';
   for(var z=0;z<8;z++){var x=21+26*(z%4),y=74+24*(z>>2);sx+='<circle cx="'+x+'" cy="'+y+'" r="10" fill="#fff" stroke-width="1.8" stroke-dasharray="3 3"/>'+(z<sn?'<path transform="translate('+x+' '+y+')" d="M0-9l2.7 6 6.3.6-4.8 4.2 1.5 6.4-5.7-3.3-5.7 3.3 1.5-6.4-4.8-4.2 6.3-.6z" fill="'+(z%2?'#E8697D':'#F2C14E')+'" stroke-width="1.8"/>':'')}
   var br='<circle cx="48" cy="14" r="7"/><circle cx="72" cy="14" r="7"/><circle cx="60" cy="28" r="19"/>';
