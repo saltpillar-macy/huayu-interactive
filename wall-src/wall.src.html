@@ -805,6 +805,19 @@ var SETS={
   {"type": "open", "q": "你要怎麼做，才對得起自己？用「對得起」或「對不起」說一句話。", "focus": "語法：對得起／對不起", "ex": ["我要天天說中文，才對得起我付的學費。", "我昨天沒運動，真對不起自己。"]},
   {"type": "open", "q": "哪件事你只知道一半？用「至於」說一句話。", "focus": "語法：至於", "ex": ["我知道他有女朋友，至於她是誰，他不肯說。", "我會做炒飯，至於好不好吃，你吃吃看吧。"]},
   {"type": "scale", "q": "「網友也可以變成最好的朋友。」你同意嗎？", "focus": "短文討論・學習目標 4", "o": ["非常不同意", "不同意", "還好", "同意", "非常同意"], "note": "很同意的人和很不同意的人，各請一位說說為什麼，再開始小辯論。"}
+ ]},
+ B3L12:{book:'《時代華語》第三冊第十二課',title:'你有面試的經驗嗎？',icon:'jobbag',qs:[
+  {"type": "word", "q": "一想到「面試」，你想到什麼？請用一個詞回答。", "focus": "暖身・學習目標 1", "ex": ["緊張", "西裝", "準時"]},
+  {"type": "open", "q": "朋友說：「我好餓喔！」你怎麼回答？用「我這就……」說一句話。", "focus": "語法：這就……", "ex": ["別急，我這就去煮麵！", "我這就幫你叫外送。"]},
+  {"type": "open", "q": "你在哪方面比同學厲害？用「在……方面」說一句話。", "focus": "語法：在……方面", "ex": ["我在記名字方面很厲害，聽一次就記住了。", "我在做甜點方面還不錯。"]},
+  {"type": "order", "q": "把詞語排成一個句子。", "focus": "語法：往往", "o": ["容易生病", "睡得少的", "往往", "人"], "ans": "睡得少的人往往容易生病", "note": "「往往」放在主語（睡得少的人）後面，說經常是這樣。"},
+  {"type": "open", "q": "什麼時候你最容易忘東西？用「往往」說一句話。", "focus": "語法：往往", "ex": ["趕時間的時候，我往往會忘了帶手機。", "雨停了以後，我往往會忘了拿雨傘。"]},
+  {"type": "open", "q": "你想問老師什麼？用「有關……，我想請問……」說一句話。", "focus": "語法：有關……", "ex": ["有關下次考試，我想請問可以用鉛筆寫嗎？", "有關中秋節，我想請問大家為什麼要烤肉？"]},
+  {"type": "vote", "q": "在你的國家，面試的時候什麼最重要？", "focus": "對話・學習目標 1", "o": ["準時", "穿得整齊", "態度有禮貌", "工作經驗"], "note": "投票以後，請選不同答案的人各說一個理由，跟臺灣比一比。"},
+  {"type": "open", "q": "什麼東西很貴，或是什麼地方很遠，你還是會去買、會去？用「儘管」說一句話。", "focus": "語法：儘管", "ex": ["儘管那家牛排很貴，我還是每個月去吃一次。", "儘管花蓮很遠，我還是想再去一次。"]},
+  {"type": "vote", "q": "哪一句是對的？", "focus": "語法：不論……都……", "o": ["不論遠不遠，我都走路去。", "不論很遠，我都走路去。", "不論遠不遠，都我走路去。", "不論遠不遠，我走路都去。"], "a": 0, "note": "「不論」後面要有不同的情況（遠不遠），不能只說「很遠」；「都」放在主語（我）後面、動詞前面。"},
+  {"type": "open", "q": "什麼事你每天一定會做？用「不論……，我都……」說一句話。", "focus": "語法：不論……都……", "ex": ["不論多晚，我都會跟女朋友說晚安。", "不論忙不忙，我都會吃早餐。"]},
+  {"type": "scale", "q": "「只要喜歡這份工作，薪水低也沒關係。」你同意嗎？", "focus": "短文討論・學習目標 2", "o": ["非常不同意", "不同意", "還好", "同意", "非常同意"], "note": "很同意的人和很不同意的人，各請一位說說為什麼，再開始小辯論。"}
  ]}
 };
 var LESSON='B4L5';
@@ -991,6 +1004,9 @@ function drawBin(n){
 /*icon-B3L11*/ if((SETS[LESSON]||{}).icon==='chatshield'){var n=Math.min(4,Math.ceil(r*4)),h='';
   for(var i=0;i<n;i++){var y=26+i*17,x=i%2?52:36;h+='<rect x="'+x+'" y="'+y+'" width="32" height="12" rx="6" fill="'+(i%2?'#BFE3C0':'#F9E3A8')+'"/>'}
   $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="28" y="8" width="64" height="104" rx="11" fill="#4A5560"/><rect x="33" y="18" width="54" height="80" rx="3" fill="#fff"/><path d="M54 105h12" stroke="#fff"/>'+h+(r>=1?'<path d="M92 62q12 8 22 8q2 30 -22 42q-24 -12 -22 -42q10 0 22 -8z" fill="#5DA9E9"/><path d="M82 87l8 9l14 -17" fill="none" stroke="#fff" stroke-width="6"/><path d="M70 60l-5 -6M92 54v-9M114 60l5 -6" fill="none" stroke="#F2B100" stroke-width="4"/>':'')+'</g></svg>';return}/*end-B3L11*/
+/*icon-B3L12*/ if((SETS[LESSON]||{}).icon==='jobbag'){var n=Math.min(4,Math.ceil(r*4)),h='',c=['#F9E3A8','#BFE3C0','#F6C9CF','#fff'];
+  for(var i=n-1;i>=0;i--){var x=26+i*17,y=30-(i%2)*8;h+='<rect x="'+x+'" y="'+y+'" width="24" height="40" rx="2" fill="'+c[i]+'"/><path d="M'+(x+6)+' '+(y+9)+'h12M'+(x+6)+' '+(y+17)+'h9" stroke="#9AA5AE"/>'}
+  $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">'+h+'<path d="M46 56v-9q0 -5 5 -5h18q5 0 5 5v9" fill="none" stroke-width="5"/><rect x="14" y="55" width="92" height="52" rx="8" fill="#8B5A3C"/><path d="M14 78h92" stroke-width="3"/><rect x="53" y="72" width="14" height="13" rx="3" fill="#F4C430"/>'+(r>=1?'<path d="M96 62l5 11l12 1l-9 8l3 12l-11 -6l-11 6l3 -12l-9 -8l12 -1z" fill="#F4C430"/><path d="M80 56l-5 -6M97 50v-9M112 57l5 -6" fill="none" stroke="#F2B100" stroke-width="4"/>':'')+'</g></svg>';return}/*end-B3L12*/
  if((SETS[LESSON]||{}).icon==='stamps'){var sn=n<=0?0:Math.max(1,Math.round(8*r)),sx='';
   for(var z=0;z<8;z++){var x=21+26*(z%4),y=74+24*(z>>2);sx+='<circle cx="'+x+'" cy="'+y+'" r="10" fill="#fff" stroke-width="1.8" stroke-dasharray="3 3"/>'+(z<sn?'<path transform="translate('+x+' '+y+')" d="M0-9l2.7 6 6.3.6-4.8 4.2 1.5 6.4-5.7-3.3-5.7 3.3 1.5-6.4-4.8-4.2 6.3-.6z" fill="'+(z%2?'#E8697D':'#F2C14E')+'" stroke-width="1.8"/>':'')}
   var br='<circle cx="48" cy="14" r="7"/><circle cx="72" cy="14" r="7"/><circle cx="60" cy="28" r="19"/>';
