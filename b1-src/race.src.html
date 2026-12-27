@@ -13,8 +13,8 @@
 var L=/*DATA*/;
 (function(){
 var LIMIT=L.limit||30,LEAD=8000,T='#老師',KEY=L.key+L.id.toUpperCase()+'-',E={n:1148130402,s:1236415085,q:1304457862,a:708375012,f:471091418,u:667594529,h:1820885105,c:1559952791};
-var P=new URLSearchParams(location.search),host=P.get('host')==='1',demo=P.get('demo')==='1';function g(x){try{return localStorage.getItem(x)||''}catch(e){return ''}}function st(x,v){try{localStorage.setItem(x,v)}catch(e){}}
-var k=P.get('k')||g('b1rk');if(P.get('k'))st('b1rk',k);var kp=k.split('.'),live=!demo&&kp.length===3;
+var P=new URLSearchParams(location.search),host=!!P.get('hk')||P.get('host')==='1',demo=P.get('demo')==='1';function g(x){try{return localStorage.getItem(x)||''}catch(e){return ''}}function st(x,v){try{localStorage.setItem(x,v)}catch(e){}}
+var k=P.get('hk')||P.get('k')||g('b1rk');if(P.get('hk')||P.get('k'))st('b1rk',k);var kp=k.split('.'),live=!demo&&kp.length===3;
 var app=document.getElementById('app');
 function h(t,a,c){var e=document.createElement(t);for(var x in a||{}){if(x==='on')e.onclick=a[x];else if(x==='text')e.textContent=a[x];else e.setAttribute(x,a[x])}(c||[]).forEach(function(y){y&&e.appendChild(y)});return e}
 function zh(ts){var w=h('span',{'class':'zh'});ts.forEach(function(t){w.appendChild(h('span',{'class':'k'},[h('span',{text:t[0],'class':/＿/.test(t[0])?'b':''}),h('span',{'class':'p',text:t[1]||''})]))});return w}
