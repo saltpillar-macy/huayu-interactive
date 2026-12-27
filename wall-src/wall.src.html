@@ -739,6 +739,19 @@ var SETS={
   {"type": "open", "q": "什麼事你不想做，可是沒辦法？用「我不得不……」說一句話。", "focus": "語法：不能不／不得不", "ex": ["房租太貴了，我不得不找室友。", "電腦壞了，我不得不用手機寫功課。"]},
   {"type": "open", "q": "說一件很巧的事。用「我正要……，……就……」說一句話。", "focus": "語法：正＋V", "ex": ["我正要關電腦，老闆就傳訊息來了。", "我正要買那張票，票就賣完了。"]},
   {"type": "scale", "q": "「放假的時候，不應該回公司的訊息。」你同意嗎？", "focus": "短文討論・學習目標 7", "o": ["非常不同意", "不同意", "還好", "同意", "非常同意"], "note": "很同意的人和很不同意的人，各請一位說說為什麼，再開始小辯論。"}
+ ]},
+ B3L7:{book:'《時代華語》第三冊第七課',title:'背包客的旅行',icon:'backpack',qs:[
+  {"type": "word", "q": "你最想去哪裡旅行？請用一個詞回答。", "focus": "暖身・學習目標 1", "ex": ["冰島", "花蓮", "沙漠"]},
+  {"type": "open", "q": "什麼事發生得太快？用「我才……，就……」說一句話。", "focus": "語法：才……（，）就……", "ex": ["我才睡了三個小時，鬧鐘就響了。", "我才走了十分鐘，腳就痛了。"]},
+  {"type": "open", "q": "朋友說：「臺灣的房租好貴！」用「……是……，不過話說回來，……」回答他。", "focus": "語法：話說回來，……", "ex": ["貴是貴，不過話說回來，走路就能到捷運站。", "房租是很貴，不過話說回來，吃飯很便宜。"]},
+  {"type": "open", "q": "老師說：「我每天只睡五個小時。」用「這麼說，……」回答。", "focus": "語法：這麼說，……", "ex": ["這麼說，您一定常常喝咖啡吧？", "這麼說，您的工作很忙？"]},
+  {"type": "vote", "q": "哪一句是對的？", "focus": "語法：V 成", "o": ["我忘了帶錢，鞋子沒買成。", "我忘了帶錢，鞋子買沒成。", "我忘了帶錢，鞋子沒成買。", "我忘了帶錢，鞋子不買成。"], "a": 0, "note": "已經發生、沒有完成的事用「沒 V 成」：「沒」放在動詞「買」前面，「成」放在後面。"},
+  {"type": "open", "q": "你本來想做什麼，最後沒做成？用「沒……成」說一句話。", "focus": "語法：V 成", "ex": ["下大雨，我們的球沒打成。", "我睡過頭了，早餐沒吃成。"]},
+  {"type": "vote", "q": "在你的國家，大家最常怎麼旅行？", "focus": "對話・學習目標 4", "o": ["跟家人一起去", "參加旅行團", "跟朋友開車去", "當背包客"], "note": "投票以後，請選不同答案的人各說一個理由，跟臺灣人的旅行習慣比一比。"},
+  {"type": "open", "q": "你覺得臺灣怎麼樣？用「就……來說，……」說一句話。", "focus": "語法：就……來說", "ex": ["就安全來說，臺灣真的很好。", "就交通來說，坐捷運非常方便。"]},
+  {"type": "order", "q": "把詞語排成一個句子。", "focus": "語法：V／Vs 得……", "o": ["說不出", "緊張得", "話來了", "他"], "ans": "他緊張得說不出話來了", "note": "「得」放在「緊張」後面，再說緊張到什麼程度。"},
+  {"type": "open", "q": "你最近怎麼樣？忙嗎？累嗎？用「……得……」說一句話。", "focus": "語法：V／Vs 得……", "ex": ["我忙得沒有時間洗衣服。", "我最近很輕鬆，每天都睡得忘了吃早餐。"]},
+  {"type": "scale", "q": "「第一次出國，應該參加旅行團。」你同意嗎？", "focus": "短文討論・學習目標 8", "o": ["非常不同意", "不同意", "還好", "同意", "非常同意"], "note": "很同意的人和很不同意的人，各請一位說說為什麼，再開始小辯論。"}
  ]}
 };
 var LESSON='B4L5';
@@ -911,6 +924,8 @@ function drawBin(n){
   $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">'+cx+'<path d="M8 98h104l-8 13H16z" fill="#C98B57"/>'+(r>=1?'<path d="M36 12l-5-7M84 12l5-7M8 28l-5-5M112 28l5-5" fill="none" stroke="#F2B100" stroke-width="4"/>':'')+'</g></svg>';return}/*end-B3L5*/
 /*icon-B3L6*/ if((SETS[LESSON]||{}).icon==='surf'){var wy=96-Math.round(34*r),wv=function(y,c){return '<path d="M8 '+y+'q13-13 26 0t26 0t26 0t26 0V112H8z" fill="'+c+'"/>'};
   $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">'+(r>=1?'<circle cx="94" cy="22" r="11" fill="#F2C14E"/><path d="M94 5V1M78 12l-4-3M110 12l4-3M74 24h-5M115 24h4" fill="none" stroke="#F2B100" stroke-width="4"/>':'')+wv(wy,'#9ED3EA')+'<g transform="translate(56 '+(wy-6)+') rotate(-14)"><path d="M-40 0Q-20-13 14-11Q34-9 42 0Q34 9 14 9Q-20 10-40 0z" fill="#E8697D"/><path d="M-30 0H34" fill="none" stroke="#fff" stroke-width="4"/></g>'+wv(wy+16>108?108:wy+16,'#4F8FC9')+'</g></svg>';return}/*end-B3L6*/
+/*icon-B3L7*/ if((SETS[LESSON]||{}).icon==='backpack'){var bh=Math.round(62*r),by=104-bh;
+  $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="bpk"><path d="M32 104V52Q32 32 60 32Q88 32 88 52V104z"/></clipPath></defs><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">'+(r>=1?'<path d="M80 34V6L104 14L80 22" fill="#E8697D"/><path d="M16 26l-6-6M12 44H4M26 14l-3-8" fill="none" stroke="#F2B100" stroke-width="4"/>':'')+'<path d="M48 32V22Q60 12 72 22V32" fill="none" stroke-width="5"/><rect x="20" y="66" width="14" height="32" rx="6" fill="#9ED3EA"/><rect x="86" y="66" width="14" height="32" rx="6" fill="#9ED3EA"/><path d="M32 104V52Q32 32 60 32Q88 32 88 52V104z" fill="#fff"/><g clip-path="url(#bpk)"><rect x="30" y="'+by+'" width="60" height="'+bh+'" fill="#3E9C8F" stroke="none"/></g><path d="M32 104V52Q32 32 60 32Q88 32 88 52V104z" fill="none"/><path d="M32 58H88" fill="none"/><rect x="54" y="53" width="12" height="12" rx="2" fill="#F2C14E"/><rect x="42" y="76" width="36" height="22" rx="5" fill="#F4A259"/><path d="M42 83H78" fill="none"/></g></svg>';return}/*end-B3L7*/
  if((SETS[LESSON]||{}).icon==='stamps'){var sn=n<=0?0:Math.max(1,Math.round(8*r)),sx='';
   for(var z=0;z<8;z++){var x=21+26*(z%4),y=74+24*(z>>2);sx+='<circle cx="'+x+'" cy="'+y+'" r="10" fill="#fff" stroke-width="1.8" stroke-dasharray="3 3"/>'+(z<sn?'<path transform="translate('+x+' '+y+')" d="M0-9l2.7 6 6.3.6-4.8 4.2 1.5 6.4-5.7-3.3-5.7 3.3 1.5-6.4-4.8-4.2 6.3-.6z" fill="'+(z%2?'#E8697D':'#F2C14E')+'" stroke-width="1.8"/>':'')}
   var br='<circle cx="48" cy="14" r="7"/><circle cx="72" cy="14" r="7"/><circle cx="60" cy="28" r="19"/>';
