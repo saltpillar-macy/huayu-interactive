@@ -1,0 +1,13 @@
+幾=jǐ;點=diǎn;點鐘=diǎnzhōng;現在=xiànzài;去=qù;學校=xuéxiào;媽媽=māma;爸爸=bàba;孩子=háizi;今天=jīntiān;星期=xīngqí;月=yuè;號=hào;日=rì;早上=zǎoshàng;有=yǒu;沒=méi;沒有=méi yǒu;課=kè;圖書館=túshūguǎn;中午=zhōngwǔ;回=huí;家=jiā;回家=huí jiā;家人=jiārén;下午=xiàwǔ;上午=shàngwǔ;下課=xiàkè;上課=shàngkè;分=fēn;半=bàn
+明天=míngtiān;昨天=zuótiān;週末=zhōumò;要=yào;來=lái;啊=ā;的=de;生日=shēngrì;快樂=kuàilè;晚上=wǎnshàng;問題=wèntí;沒問題=méi wèntí;見=jiàn;再見=zàijiàn
+做=zuò;歲=suì;起床=qǐchuáng;午飯=wǔfàn;早飯=zǎofàn;晚飯=wǎnfàn;飯=fàn;做飯=zuòfàn;睡覺=shuìjiào;忙=máng;累=lèi
+一=yī;二=èr;三=sān;四=sì;五=wǔ;六=liù;七=qī;八=bā;九=jiǔ;十=shí;十一=shíyī;十二=shí'èr;十五=shíwǔ;十六=shíliù;十七=shíqī;十九=shíjiǔ;二十=èrshí;三十=sānshí;四十=sìshí;五十=wǔshí;二十三=èrshísān;二十四=èrshísì;二十五=èrshíwǔ;三十五=sānshíwǔ;四十八=sìshíbā;五十九=wǔshíjiǔ;一點=yì diǎn
+星期一=xīngqí yī;星期二=xīngqí èr;星期三=xīngqí sān;星期四=xīngqí sì;星期五=xīngqí wǔ;星期六=xīngqí liù;星期天=xīngqí tiān;星期日=xīngqí rì
+我=wǒ;你=nǐ;妳=nǐ;他=tā;她=tā;我們=wǒmen;你們=nǐmen;他們=tāmen;是=shì;不=bù;老師=lǎoshī;學生=xuéshēng;人=rén;先生=xiānshēng;太太=tàitai;小姐=xiǎojiě
+愛=ài;不客氣=bú kèqì;茶=chá;吃=chī;大家=dàjiā;好=hǎo;喝=hē;很=hěn;叫=jiào;可愛=kěài;嗎=ma;美國=Měiguó;奶茶=nǎichá;呢=ne;朋友=péngyǒu;請問=qǐngwèn;日本=Rìběn;誰=shéi;什麼=shénme;水=shuǐ;水果=shuǐguǒ;台灣=Táiwān;同學=tóngxué;謝謝=xièxie;喜歡=xǐhuān;喜=xǐ;歡=huān;新=xīn;姓=xìng;英國=Yīngguó;珍珠奶茶=zhēnzhū nǎichá
+手機=shǒujī;熱=rè;這=zhè;今年=jīnnián;中文=Zhōngwén;什麼時候=shénme shíhòu;時候=shíhòu;個=ge
+中明=Zhōngmíng;宜文=Yíwén;友美=Yǒuměi;王=Wáng;李=Lǐ;林=Lín;王大同=Wáng Dàtóng;陳美芳=Chén Měifāng;林文娟=Lín Wénjuān;例=lì;一天=yì tiān;台灣朋友=Táiwān péngyǒu
+上=shàng
+
+哪=nǎ;哪一句=nǎ yí jù;對=duì;短文=duǎnwén;對話一=duìhuà yī;沒=méi;老師家=lǎoshī jiā;朋友家=péngyǒu jiā;四十五=sìshíwǔ;四十五分=sìshíwǔ fēn
+在=zài;下=xià;天=tiān

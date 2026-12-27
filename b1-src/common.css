@@ -1,0 +1,3 @@
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:#1B2A41;background:#FAF7F0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;touch-action:manipulation}button:focus-visible,input:focus-visible{outline:3px solid #2F5D8A;outline-offset:2px}button:disabled{cursor:default}
+.zh{display:flex;flex-wrap:wrap;align-items:flex-start;line-height:1.25;row-gap:.35em}.zh .k{display:inline-flex;flex-direction:column;align-items:center;padding:0 .04em}.zh .p{font-size:.56em;color:#1E6E73;padding:0 .18em;line-height:1.25;white-space:nowrap;min-height:1.25em;font-weight:400}.zh .b{color:#C23B22}
