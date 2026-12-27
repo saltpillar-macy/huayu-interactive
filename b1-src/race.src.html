@@ -12,7 +12,7 @@
 </style></head><body><div id="app"></div><script>
 var L=/*DATA*/;
 (function(){
-var LIMIT=L.limit||30,LEAD=8000,T='#老師',KEY=L.key+L.id.toUpperCase()+'-',E={n:1148130402,s:1236415085,q:1304457862,a:708375012,f:471091418,u:667594529,h:1820885105,c:1559952791};
+var LIMIT=L.limit||30,LEAD=3000,T='#老師',KEY=L.key+L.id.toUpperCase()+'-',E={n:1148130402,s:1236415085,q:1304457862,a:708375012,f:471091418,u:667594529,h:1820885105,c:1559952791};
 var P=new URLSearchParams(location.search),host=!!P.get('hk')||P.get('host')==='1',demo=P.get('demo')==='1';function g(x){try{return localStorage.getItem(x)||''}catch(e){return ''}}function st(x,v){try{localStorage.setItem(x,v)}catch(e){}}
 var k=P.get('hk')||P.get('k')||g('b1rk');if(P.get('hk')||P.get('k'))st('b1rk',k);var kp=k.split('.'),live=!demo&&kp.length===3;
 var app=document.getElementById('app');
@@ -36,12 +36,12 @@ function phone(){var cid=g('b1cid');if(!cid){cid='c'+Math.random().toString(36).
  function next(ms){clearTimeout(timer);timer=setTimeout(poll,ms+Math.random()*600)}
  function poll(){if(busy)return;busy=true;ctrl().then(function(r){busy=false;var t=r&&+String(r[6]||'').replace('t','');if(!r||!t||Date.now()-t>10800000){next(3000);return}
    if(joined!==r[2]){S=r[2];joined=S;cur=-1;ans={};shown={};total=0;post({n:name,s:S,q:'JOIN',c:cid}).catch(function(){joined=''})}
-   var q=r[3];if(q==='LOBBY'){wait('加入了！','等老師開始　Get ready');next(2400)}
+   var q=r[3];if(q==='LOBBY'){wait('加入了！','等老師開始　Get ready');next(1200)}
    else if(q==='END'){if(cur>=0&&!shown[cur])res(cur,1);wait(total+' 分','比賽結束，看大螢幕！')}
-   else if(q[0]==='Q'){var i=+q.slice(1);if(i!==cur){if(cur>=0&&!shown[cur])res(cur,1);cur=i;prep(i,t)}else next(2000)}else if(q[0]==='R'){var z=+q.slice(1);if(z===cur&&!shown[z])res(z);else next(2400)}else next(2400)
+   else if(q[0]==='Q'){var i=+q.slice(1);if(i!==cur){if(cur>=0&&!shown[cur])res(cur,1);cur=i;prep(i,t)}else next(2000)}else if(q[0]==='R'){var z=+q.slice(1);if(z===cur&&!shown[z])res(z);else next(1000)}else next(1200)
   }).catch(function(){busy=false;next(4000)})}
- function prep(i,t){var d=t-Date.now();if(d>LEAD+4000||d<-LIMIT*1000)d=0;var dead=t+LIMIT*1000;if(Math.abs(t-Date.now())>LEAD+4000)dead=Date.now()+LIMIT*1000;if(dead-Date.now()<1500){wait('等下一題','Wait for the next question');next(2400);return}wait('看大螢幕','第 '+(i+1)+' 題　Look at the screen');setTimeout(function(){ask(i,dead)},Math.max(0,d))}
- function ask(i,dead){var q=L.qs[i],od=order(S,i),b0=dead-LIMIT*1000,bar=h('i'),done=false,iv;
+ function prep(i,t){var d=t-Date.now();if(d>12000||d<-LIMIT*1000)d=0;var dead=t+LIMIT*1000;if(Math.abs(t-Date.now())>12000)dead=Date.now()+LIMIT*1000;if(dead-Date.now()<1500){wait('等下一題','Wait for the next question');next(2400);return}wait('看大螢幕','第 '+(i+1)+' 題　Look at the screen');setTimeout(function(){ask(i,dead)},Math.max(0,d))}
+ function ask(i,dead){var q=L.qs[i],od=order(S,i),b0=Math.min(Math.max(dead-LIMIT*1000,Date.now()),dead-LIMIT*1000+4000),bar=h('i'),done=false,iv;
   var bs=od.map(function(j,n){return h('button',{'class':'c'+n,on:function(){if(done)return;done=true;clearInterval(iv);var t=Math.max(0,(Date.now()-b0)/1000);bs.forEach(function(x){x.disabled=true});bs[n].className+=' me';ans[i]={j:j,t:t};var tryN=0;(function send(){post({n:name,s:S,q:'Q'+i,a:'ABCD'[n]+j,u:t.toFixed(1)+'s',c:cid}).catch(function(){if(tryN++<3)setTimeout(send,1200)})})();lab.textContent='送出了，看大螢幕';next(2200);clearTimeout(fb);fb=setTimeout(function(){if(cur===i&&!shown[i])res(i)},Math.max(1500,dead-Date.now()+5000))}},[h('b',{text:'ABCD'[n]}),opt(q,j)])}),lab=h('span',{text:'第 '+(i+1)+' 題'});
   draw('ph',[h('div',{'class':'top'},[lab,h('span',{text:name})]),h('div',{'class':'tm'},[bar]),h('div',{'class':'ab'},bs)]);
   iv=setInterval(function(){var l=dead-Date.now();bar.style.width=Math.max(0,l/LIMIT/10)+'%';if(l<=0){clearInterval(iv);if(!done){done=true;res(i)}}},200)}
