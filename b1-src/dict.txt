@@ -11,3 +11,11 @@
 
 哪=nǎ;哪一句=nǎ yí jù;對=duì;短文=duǎnwén;對話一=duìhuà yī;沒=méi;老師家=lǎoshī jiā;朋友家=péngyǒu jiā;四十五=sìshíwǔ;四十五分=sìshíwǔ fēn
 在=zài;下=xià;天=tiān
+
+買=mǎi;禮物=lǐwù;想=xiǎng;想要=xiǎng yào;送=sòng;看=kàn;書=shū;看書=kànshū;兩=liǎng;本=běn;英文=Yīngwén;一些=yìxiē;花=huā;朵=duǒ;和=hé;大=dà;小=xiǎo;蛋糕=dàngāo;蛋=dàn;一起=yìqǐ
+一個=yí ge;一本=yì běn;一朵=yì duǒ;一枝=yì zhī;一種=yì zhǒng;一件=yí jiàn;一塊=yí kuài;一句=yí jù;生日禮物=shēngrì lǐwù
+那=nà;種=zhǒng;鉛筆=qiānbǐ;筆=bǐ;怎麼樣=zěnmeyàng;東西=dōngxi;枝=zhī;塊=kuài;錢=qián;元=yuán;便宜=piányí;貴=guì;顏色=yánsè;紅色=hóngsè;紅=hóng;白色=báisè;白=bái;都=dōu;好看=hǎokàn;常=cháng;常常=chángcháng;穿=chuān;衣服=yīfu;件=jiàn;漂亮=piàoliàng
+請=qǐng;玩=wán;這些=zhèxiē;那些=nàxiē;點心=diǎnxīn;甜點=tiándiǎn;甜=tián;開心=kāixīn;哪些=nǎxiē
+知道=zhīdào;同學家=tóngxué jiā;二月=èryuè;三十五=sānshíwǔ;八十=bāshí;九十=jiǔshí;六十=liùshí;七十=qīshí;百=bǎi;你好=nǐ hǎo;名字=míngzi
+班=bān;舊=jiù;書店=shūdiàn;電視=diànshì;綠茶=lǜchá;烏龍茶=wūlóngchá;黃色=huángsè;綠色=lǜsè;藍色=lánsè;黑色=hēisè;好喝=hǎohē;好吃=hǎochī;不太=bú tài;杯子=bēizi;介紹=jièshào;裡=lǐ;給=gěi;色=sè
+她們=tāmen
