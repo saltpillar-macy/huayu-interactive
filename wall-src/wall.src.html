@@ -725,6 +725,20 @@ var SETS={
   {"type": "open", "q": "介紹一個很厲害的人。用「他……，甚至……」說一句話。", "focus": "語法：甚至", "ex": ["他會修電腦、修車，甚至會蓋房子。", "她每天跑步，甚至生日那天也去跑。"]},
   {"type": "open", "q": "你的國家哪裡最好玩？用「……以北／以南／以東／以西」說一句話。", "focus": "語法：以＋方向", "ex": ["巴黎以南有很多漂亮的小鎮。", "大阪以西有很多溫泉。"]},
   {"type": "scale", "q": "「颱風天，公司和學校都應該放假。」你同意嗎？", "focus": "短文討論・學習目標 4", "o": ["非常不同意", "不同意", "還好", "同意", "非常同意"], "note": "很同意的人和很不同意的人，各請一位說說為什麼，再開始小辯論。"}
+ ]},
+ B3L6:{book:'《時代華語》第三冊第六課',title:'休閒新生活',icon:'surf',qs:[
+  {"type": "word", "q": "說到「放假」，你第一個想到什麼？請用一個詞回答。", "focus": "暖身・學習目標 1", "ex": ["睡覺", "旅行", "海灘"]},
+  {"type": "open", "q": "學中文難嗎？用「……倒是……，可是……」回答。", "focus": "語法：……倒是……，可是……", "ex": ["難倒是很難，可是很有意思。", "有意思倒是有意思，可是漢字太多了。"]},
+  {"type": "order", "q": "把詞語排成一個句子。", "focus": "語法：X 分之 Y", "o": ["存起來了", "三分之一的", "我把", "薪水"], "ans": "我把三分之一的薪水存起來了", "note": "「三分之一的」放在「薪水」前面。"},
+  {"type": "open", "q": "你的錢都花在哪裡？用「……分之……」說一句話。", "focus": "語法：X 分之 Y", "ex": ["我三分之一的錢都花在吃飯上。", "我百分之五十的錢都拿來交房租。"]},
+  {"type": "open", "q": "來臺灣以後，你學會了什麼？用「我總算……了」說一句話。", "focus": "語法：總算", "ex": ["我總算敢用中文打電話了。", "我總算記住倒垃圾的時間了。"]},
+  {"type": "open", "q": "朋友說：「我不想一個人吃飯。」用「既然……，就……」回答他。", "focus": "語法：既然……，就……", "ex": ["既然你不想一個人吃，就跟我們一起去吧。", "既然這樣，我就陪你吃吧。"]},
+  {"type": "vote", "q": "在你的國家，年輕人放假最常做什麼？", "focus": "對話・學習目標 3", "o": ["在家上網", "跟朋友吃飯", "去戶外運動", "去酒吧或夜店"], "note": "投票以後，請大家用「X 分之 Y」說說全班的結果，跟臺灣青少年的調查比一比。"},
+  {"type": "open", "q": "你認識的人裡面，誰最特別？用「在我認識的人中，……」說一句話。", "focus": "語法：在……中", "ex": ["在我認識的人中，我奶奶最幽默。", "在我認識的人中，小林最會講故事。"]},
+  {"type": "vote", "q": "哪一句是對的？", "focus": "語法：不得不", "o": ["沒有公車了，我不得不坐計程車。", "沒有公車了，我不得坐不計程車。", "沒有公車了，我得不不坐計程車。", "沒有公車了，不得不我坐計程車。"], "a": 0, "note": "「不得不」是一個詞，不能分開，放在「我」的後面、動詞「坐」的前面。"},
+  {"type": "open", "q": "什麼事你不想做，可是沒辦法？用「我不得不……」說一句話。", "focus": "語法：不能不／不得不", "ex": ["房租太貴了，我不得不找室友。", "電腦壞了，我不得不用手機寫功課。"]},
+  {"type": "open", "q": "說一件很巧的事。用「我正要……，……就……」說一句話。", "focus": "語法：正＋V", "ex": ["我正要關電腦，老闆就傳訊息來了。", "我正要買那張票，票就賣完了。"]},
+  {"type": "scale", "q": "「放假的時候，不應該回公司的訊息。」你同意嗎？", "focus": "短文討論・學習目標 7", "o": ["非常不同意", "不同意", "還好", "同意", "非常同意"], "note": "很同意的人和很不同意的人，各請一位說說為什麼，再開始小辯論。"}
  ]}
 };
 var LESSON='B4L5';
@@ -895,6 +909,8 @@ function drawBin(n){
 /*icon-B3L5*/ if((SETS[LESSON]||{}).icon==='candles'){var cn=Math.round(5*r),cx='',CP=[[22,58],[41,46],[60,36],[79,46],[98,58]],CC=['#5DA9E9','#E8697D','#7FBF7F','#E07A3F','#A98BD0'];
   for(var z=0;z<5;z++){var X=CP[z][0],Y=CP[z][1];cx+='<rect x="'+(X-7)+'" y="'+Y+'" width="14" height="'+(98-Y)+'" rx="2" fill="'+(z<cn?CC[z]:'#fff')+'" stroke-width="2.2"/><path d="M'+X+' '+Y+'v-5" fill="none" stroke-width="2.2"/>'+(z<cn?'<path d="M'+X+' '+(Y-25)+'q9 12 0 20q-9-8 0-20z" fill="#F2C14E" stroke-width="2"/>':'')}
   $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">'+cx+'<path d="M8 98h104l-8 13H16z" fill="#C98B57"/>'+(r>=1?'<path d="M36 12l-5-7M84 12l5-7M8 28l-5-5M112 28l5-5" fill="none" stroke="#F2B100" stroke-width="4"/>':'')+'</g></svg>';return}/*end-B3L5*/
+/*icon-B3L6*/ if((SETS[LESSON]||{}).icon==='surf'){var wy=96-Math.round(34*r),wv=function(y,c){return '<path d="M8 '+y+'q13-13 26 0t26 0t26 0t26 0V112H8z" fill="'+c+'"/>'};
+  $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#rough)" stroke="#1E2A23" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">'+(r>=1?'<circle cx="94" cy="22" r="11" fill="#F2C14E"/><path d="M94 5V1M78 12l-4-3M110 12l4-3M74 24h-5M115 24h4" fill="none" stroke="#F2B100" stroke-width="4"/>':'')+wv(wy,'#9ED3EA')+'<g transform="translate(56 '+(wy-6)+') rotate(-14)"><path d="M-40 0Q-20-13 14-11Q34-9 42 0Q34 9 14 9Q-20 10-40 0z" fill="#E8697D"/><path d="M-30 0H34" fill="none" stroke="#fff" stroke-width="4"/></g>'+wv(wy+16>108?108:wy+16,'#4F8FC9')+'</g></svg>';return}/*end-B3L6*/
  if((SETS[LESSON]||{}).icon==='stamps'){var sn=n<=0?0:Math.max(1,Math.round(8*r)),sx='';
   for(var z=0;z<8;z++){var x=21+26*(z%4),y=74+24*(z>>2);sx+='<circle cx="'+x+'" cy="'+y+'" r="10" fill="#fff" stroke-width="1.8" stroke-dasharray="3 3"/>'+(z<sn?'<path transform="translate('+x+' '+y+')" d="M0-9l2.7 6 6.3.6-4.8 4.2 1.5 6.4-5.7-3.3-5.7 3.3 1.5-6.4-4.8-4.2 6.3-.6z" fill="'+(z%2?'#E8697D':'#F2C14E')+'" stroke-width="1.8"/>':'')}
   var br='<circle cx="48" cy="14" r="7"/><circle cx="72" cy="14" r="7"/><circle cx="60" cy="28" r="19"/>';
