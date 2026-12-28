@@ -16,7 +16,7 @@ var F='https://docs.google.com/forms/d/e/',E={name:1148130402,lesson:1236415085,
 var app=document.getElementById('app'),k='';function g(x){try{return localStorage.getItem(x)||''}catch(e){return ''}}function st(x,v){try{localStorage.setItem(x,v)}catch(e){}}
 var m=location.search.match(/[?&]k=([\w-]+)/);if(m){k=m[1];st('b1k',k)}else k=g('b1k');
 function h(t,a,c){var e=document.createElement(t);for(var x in a||{}){if(x==='on')e.onclick=a[x];else if(x==='text')e.textContent=a[x];else e.setAttribute(x,a[x])}(c||[]).forEach(function(y){y&&e.appendChild(y)});return e}
-function zh(ts){var w=h('span',{'class':'zh'});ts.forEach(function(t){w.appendChild(h('span',{'class':'k'},[h('span',{text:t[0],'class':/＿/.test(t[0])?'b':''}),h('span',{'class':'p',text:t[1]||''})]))});return w}
+function zh(ts){var any=ts.some(function(t){return t[1]}),w=h('span',{'class':'zh'});ts.forEach(function(t){w.appendChild(h('span',{'class':'k'},[h('span',{text:t[0],'class':/＿/.test(t[0])?'b':''}),any?h('span',{'class':'p',text:t[1]||''}):null]))});return w}
 function mix(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 var TP={tone:'選對的聲調　Choose the correct tones',py:'選對的拼音　Choose the correct pinyin',hz:'選對的漢字　Choose the characters',cl:'選一個詞　Choose the best word',gr:'選對的　Choose the correct answer'};
 var name=g('b1name'),cls=g('b1cls'),qs,i,an,t0,tries;
