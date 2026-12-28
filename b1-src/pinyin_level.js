@@ -15,7 +15,7 @@ const W = {
 };
 const COUNT = [24, 40, 55, 53, 59, 55, 58, 58, 54]; // 索引上的詞數，自我檢查用
 // 同一個詞的其他寫法
-const ALT = { 4: '一點兒 每天', 5: '姊姊 電視機 後 裡 前 上 外 下 沒有空 哪兒 那兒 這兒 晒太陽', 3: '常常 看書', 6: '有的時候 有一點兒', 7: '超市' };
+const ALT = { 0: '妳們 她們', 4: '一點兒 每天', 5: '姊姊 電視機 後 裡 前 上 外 下 沒有空 哪兒 那兒 這兒 晒太陽', 3: '常常 看書', 6: '有的時候 有一點兒', 7: '超市' };
 const NAMES = new Set('中明 友美 宜文 國安 小美 小明 小芳 大衛 友成 漢思 李 王 林 陳 黃老師 李小姐 李先生 李老師 王老師 王先生 林小姐'.split(' '));
 const L = {}; for (const [k, s] of [...Object.entries(W), ...Object.entries(ALT)]) s.split(' ').forEach(w => (L[w] = L[w] || new Set()).add(+k));
 for (const k in W) if (W[k].split(' ').length !== COUNT[k]) throw new Error(`第 ${k} 課詞數不對：${W[k].split(' ').length}≠${COUNT[k]}`);
@@ -35,6 +35,7 @@ const AMB = {
   啊: (t, i) => { const b = back(t, i, none); return !b || /[：:「]$/.test(b.trim()) || STOP.test(b) ? 2 : 3; },
   幾: (t, i) => sentenceQ(t, i) ? 2 : 6,
   了: (t, i) => { for (let j = i - 1; j >= 0 && !STOP.test(t[j].h); j--) if (t[j].h === '太') return 4; return 7; },
+  跟: (t, i) => { for (let j = i + 1; j < t.length && !STOP.test(t[j].h); j++) if (/^(一起|去|來|說|說話|看|吃|喝|玩|買|學|住|見面)$/.test(t[j].h)) return 8; return 5; }, // 連接詞第 5 課、介詞第 8 課
   吧: (t, i) => sentenceQ(t, i) ? 8 : 5,
 };
 const seen = new Set(); // 沒有列在索引裡、照規則判斷的詞（製作時看一次）
