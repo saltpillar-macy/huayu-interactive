@@ -18,7 +18,7 @@ var P=new URLSearchParams(location.search),host=!!P.get('hk')||P.get('host')==='
 var k=P.get('hk')||P.get('k')||g('b1rk');if(P.get('hk')||P.get('k'))st('b1rk',k);var kp=k.split('.'),live=!demo&&kp.length===3;
 var app=document.getElementById('app');
 function h(t,a,c){var e=document.createElement(t);for(var x in a||{}){if(x==='on')e.onclick=a[x];else if(x==='text')e.textContent=a[x];else e.setAttribute(x,a[x])}(c||[]).forEach(function(y){y&&e.appendChild(y)});return e}
-function zh(ts){var w=h('span',{'class':'zh'});ts.forEach(function(t){w.appendChild(h('span',{'class':'k'},[h('span',{text:t[0],'class':/＿/.test(t[0])?'b':''}),h('span',{'class':'p',text:t[1]||''})]))});return w}
+function zh(ts){var any=ts.some(function(t){return t[1]}),w=h('span',{'class':'zh'});ts.forEach(function(t){w.appendChild(h('span',{'class':'k'},[h('span',{text:t[0],'class':/＿/.test(t[0])?'b':''}),any?h('span',{'class':'p',text:t[1]||''}):null]))});return w}
 function draw(c,x){app.className=c;app.textContent='';x.forEach(function(e){e&&app.appendChild(e)})}
 /* 傳資料：表單寫入、試算表讀取；demo 用瀏覽器儲存 */
 function mk(){try{return JSON.parse(localStorage.getItem('b1mock')||'[]')}catch(e){return []}}

@@ -15,7 +15,7 @@ const W = {
 };
 const COUNT = [24, 40, 55, 53, 59, 55, 58, 58, 54]; // 索引上的詞數，自我檢查用
 // 同一個詞的其他寫法
-const ALT = { 0: '妳們 她們', 4: '一點兒 每天', 5: '姊姊 電視機 後 裡 前 上 外 下 沒有空 哪兒 那兒 這兒 晒太陽', 3: '常常 看書', 6: '有的時候 有一點兒', 7: '超市' };
+const ALT = { 0: '妳們 她們', 1: '喜 歡', 14: '國家', 4: '一點兒 每天', 5: '姊姊 電視機 後 裡 前 上 外 下 沒有空 哪兒 那兒 這兒 晒太陽', 3: '常常 看書', 6: '有的時候 有一點兒', 7: '超市' };
 const NAMES = new Set('中明 友美 宜文 國安 小美 小明 小芳 大衛 友成 漢思 李 王 林 陳 黃老師 李小姐 李先生 李老師 王老師 王先生 林小姐'.split(' '));
 const L = {}; for (const [k, s] of [...Object.entries(W), ...Object.entries(ALT)]) s.split(' ').forEach(w => (L[w] = L[w] || new Set()).add(+k));
 for (const k in W) if (W[k].split(' ').length !== COUNT[k]) throw new Error(`第 ${k} 課詞數不對：${W[k].split(' ').length}≠${COUNT[k]}`);
@@ -26,14 +26,15 @@ const VS = new Set('熱 冷 餓 渴 累 忙 貴 便宜 大 小 多 少 漂亮 �
 const back = (t, i, skip) => { let j = i - 1; while (j >= 0 && (skip.test(t[j].h) || !t[j].h.trim())) j--; return t[j] ? t[j].h : ''; };
 const none = /^$/, sentenceQ = (t, i) => { for (let j = i; j < t.length; j++) { if (/？/.test(t[j].h)) return true; if (/[。！]/.test(t[j].h)) return false; } return false; };
 const AMB = {
-  點: (t, i) => NUM.test(back(t, i, none)) || /^(半|多)$/.test(t[i + 1] ? t[i + 1].h : '') ? 2 : 4,
+  上: (t, i) => t[i + 1] && /^(中文|英文|日文|課|什麼)$/.test(t[i + 1].h) ? 2 : 5, // 上中文課（第 2 課）、桌子上（第 5 課）
+  點: (t, i) => /^＿/.test(back(t, i, none)) || NUM.test(back(t, i, none)) || /^(半|多)$/.test(t[i + 1] ? t[i + 1].h : '') ? 2 : 4,
   一點: (t, i) => /^(上午|下午|早上|晚上|中午|現在)$/.test(back(t, i, none)) || /^(半|多|鐘)/.test(t[i + 1] ? t[i + 1].h : '') ? 2 : 4,
   家: (t, i) => { const b = back(t, i, none); return DET.test(b) || NUM.test(b) ? 4 : 2; },
   好: (t, i) => t[i + 1] && VS.has(t[i + 1].h) ? 4 : 1,
   有: (t, i) => PLACE.has(back(t, i, /^(沒|都|也|只)$/)) ? 5 : 2,
   沒有: (t, i) => PLACE.has(back(t, i, /^(都|也)$/)) ? 5 : 2,
   啊: (t, i) => { const b = back(t, i, none); return !b || /[：:「]$/.test(b.trim()) || STOP.test(b) ? 2 : 3; },
-  幾: (t, i) => sentenceQ(t, i) ? 2 : 6,
+  幾: (t, i) => t.slice(i).some(x => /[。！]/.test(x.h)) && !sentenceQ(t, i) ? 6 : 2,
   了: (t, i) => { for (let j = i - 1; j >= 0 && !STOP.test(t[j].h); j--) if (t[j].h === '太') return 4; return 7; },
   跟: (t, i) => { for (let j = i + 1; j < t.length && !STOP.test(t[j].h); j++) if (/^(一起|去|來|說|說話|看|吃|喝|玩|買|學|住|見面)$/.test(t[j].h)) return 8; return 5; }, // 連接詞第 5 課、介詞第 8 課
   吧: (t, i) => sentenceQ(t, i) ? 8 : 5,
