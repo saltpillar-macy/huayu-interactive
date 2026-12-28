@@ -854,6 +854,18 @@ var SETS={
   {"type": "open", "q": "你要辦生日派對。寫一句通知，請朋友帶三樣東西。用「……、……及……」。", "focus": "語法：……及……", "ex": ["請大家帶飲料、水果及一個小禮物。", "參加派對的人，請準備一首歌、一個笑話及好心情。"]},
   {"type": "open", "q": "介紹你的一個好朋友。先說兩個特點，再用「總之」說結論。", "focus": "語法：總而言之，……／總之，……", "ex": ["他會做菜，也很愛乾淨。總之，他是最好的室友！", "她很忙，常常忘了回訊息。總之，找她得有耐心。"]},
   {"type": "scale", "q": "「參觀古蹟應該免費。」你同意嗎？", "focus": "短文討論・學習目標 3", "o": ["非常不同意", "不同意", "還好", "同意", "非常同意"], "note": "很同意的人和很不同意的人，各請一位說說為什麼，再開始小辯論。"}
+ ]},
+ B3L16:{book:'《時代華語》第三冊第十六課',title:'愛惜食物從你我做起',icon:'lovefridge',qs:[
+  {"type": "word", "q": "你的冰箱裡，最常放到壞掉的是什麼？請用一個詞回答。", "focus": "暖身・學習目標 1", "ex": ["牛奶", "青菜", "水果"]},
+  {"type": "open", "q": "你把手機當作什麼？用「把……當作……」說一句話。", "focus": "語法：當作", "ex": ["我把手機當作字典。", "我把手機當作好朋友，去哪裡都帶著。"]},
+  {"type": "vote", "q": "哪一句是對的？", "focus": "語法：至少", "o": ["我一天至少喝一杯咖啡。", "我一天喝一杯咖啡至少。", "我一天喝咖啡至少一杯了。", "我一天至少一杯喝咖啡。"], "a": 0, "note": "「至少」放在動詞（喝）前面，後面說數量（一杯）。"},
+  {"type": "open", "q": "你覺得一個好老闆至少要做到什麼？用「至少」說一句話。", "focus": "語法：至少", "ex": ["好老闆至少要讓員工準時下班。", "好老闆至少要記得員工的名字。"]},
+  {"type": "vote", "q": "這些快過期、但是還能吃的食物打六折，你會買嗎？", "focus": "對話・學習目標 1", "o": ["會，今天就吃完", "會，不過只買麵包", "看是什麼食物", "不會，我不敢吃"], "note": "投票以後，請選不同答案的人各說一個理由；沒有標準答案。"},
+  {"type": "open", "q": "你的房東要漲房租。請你幫他用「由於……，因此……」寫一句正式的通知。", "focus": "語法：由於……，（因此）……", "ex": ["由於水電費越來越貴，因此下個月房租漲五百塊。", "由於房間都換了新冷氣，因此明年房租要調高。"]},
+  {"type": "order", "q": "把詞語排成一個句子。", "focus": "語法：使得", "o": ["都睡不著", "使得", "半夜的音樂太吵", "我們全家"], "ans": "半夜的音樂太吵使得我們全家都睡不著", "note": "先說原因（音樂太吵），再說「使得＋人＋結果」。"},
+  {"type": "open", "q": "網路突然斷了，你不能上網。用「於是」說說你後來做了什麼。", "focus": "語法：於是", "ex": ["網路斷了，於是我早早就去睡覺了。", "網路斷了，於是我跟室友聊了一個晚上。"]},
+  {"type": "open", "q": "為了愛惜食物，你明天就能做的一件事是什麼？", "focus": "短文討論・學習目標 2", "ex": ["我明天只買吃得完的東西。", "我把吃不完的麵包送給室友。"]},
+  {"type": "scale", "q": "「拿了食物卻沒吃完的人，應該多付錢。」你同意嗎？", "focus": "短文討論・學習目標 1", "o": ["非常不同意", "不同意", "還好", "同意", "非常同意"], "note": "很同意的人和很不同意的人，各請一位說說為什麼，再開始寫短文。"}
  ]}
 };
 var LESSON='B4L5';
@@ -1054,6 +1066,11 @@ function drawBin(n){
   for(var i=0;i<5;i++){var y=88-i*14,on=i<n;for(var j=0;j<4;j++){var o=i%2?-9:0,x=Math.max(24,24+j*18+o),w=Math.min(96,24+(j+1)*18+o)-x;if(i%2&&j==3)w=96-x;h+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="14" fill="'+(on?(j+i)%2?'#C2453A':'#D9635A':'#F3EFE6')+'" stroke-width="'+(on?2.5:1.2)+'"/>'}}
   if(e)h+='<path d="M20 32v-12h14v7h12v-7h28v7h12v-7h14v12z" fill="#C2453A"/><path d="M60 20v-16l18 6l-18 6" fill="#F2B100"/><path d="M50 102v-18a10 10 0 0 1 20 0v18z" fill="#5A3E2B"/><rect x="32" y="50" width="12" height="14" fill="#BFE0F5"/><rect x="76" y="50" width="12" height="14" fill="#BFE0F5"/>';
   $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#rough)" stroke="#1E2A23" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">'+(e?'<circle cx="102" cy="26" r="13" fill="#F4A259" stroke="none"/><path d="M102 6v-3M118 14l2 -2M119 30h1" stroke="#F2B100" stroke-width="4"/>':'')+h+'<path d="M8 103h104" stroke-width="5" stroke="#7A8B3C"/></g></svg>';return}/*end-B3L15*/
+/*icon-B3L16*/ if((SETS[LESSON]||{}).icon==='lovefridge'){var n=Math.min(6,Math.ceil(r*6)),e=r>=1,h='',o=function(i,s){return '<g opacity="'+(i<n?1:.12)+'">'+s+'</g>'};
+  h+='<rect x="18" y="12" width="58" height="92" rx="7" fill="#DCE8F0"/><rect x="24" y="18" width="46" height="80" rx="3" fill="'+(e?'#FFF4C2':'#FFFFFF')+'"/><path d="M24 45h46M24 72h46"/>';
+  h+=o(0,'<path d="M28 96v-14h15v14z" fill="#FFF"/><path d="M28 82l3 -5h9l3 5" fill="#7FB8E6"/>')+o(1,'<path d="M49 96q-5 -14 8 -15q13 1 9 15z" fill="#E0A458"/>')+o(2,'<circle cx="35" cy="63" r="7" fill="#D0342C"/><path d="M35 56v-4" />')+o(3,'<path d="M50 70q-3 -18 6 -21q9 3 7 21z" fill="#F4C430"/><path d="M50 70q-1 -9 -5 -11M63 70q1 -9 5 -11" stroke="#3E8E4A"/>')+o(4,'<path d="M27 33h18q-1 10 -9 10q-8 0 -9 -10z" fill="#C2541B"/>')+o(5,'<rect x="50" y="29" width="16" height="14" rx="3" fill="#7FBF7F"/>');
+  h+='<path d="M76 12l28 8v76l-28 8z" fill="#EAF2F8"/><path d="M82 28v14" stroke-width="4"/>'+(e?'<path d="M93 66q-10 -8 -8 -15q4 -6 8 1q5 -6 8 1q1 7 -8 13z" fill="#D0342C"/>':'');
+  $('#bin').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#rough)" stroke="#1E2A23" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round">'+(e?'<path d="M47 6v-3M12 20l-5 -3M10 50h-6" stroke="#F2B100" stroke-width="4"/>':'')+h+'<path d="M8 108h104" stroke-width="5" stroke="#7A8B3C"/></g></svg>';return}/*end-B3L16*/
  if((SETS[LESSON]||{}).icon==='stamps'){var sn=n<=0?0:Math.max(1,Math.round(8*r)),sx='';
   for(var z=0;z<8;z++){var x=21+26*(z%4),y=74+24*(z>>2);sx+='<circle cx="'+x+'" cy="'+y+'" r="10" fill="#fff" stroke-width="1.8" stroke-dasharray="3 3"/>'+(z<sn?'<path transform="translate('+x+' '+y+')" d="M0-9l2.7 6 6.3.6-4.8 4.2 1.5 6.4-5.7-3.3-5.7 3.3 1.5-6.4-4.8-4.2 6.3-.6z" fill="'+(z%2?'#E8697D':'#F2C14E')+'" stroke-width="1.8"/>':'')}
   var br='<circle cx="48" cy="14" r="7"/><circle cx="72" cy="14" r="7"/><circle cx="60" cy="28" r="19"/>';
