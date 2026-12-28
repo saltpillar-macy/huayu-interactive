@@ -24,5 +24,5 @@
 
 吧=ba;幫=bāng;冰淇淋=bīngqílín;不錯=búcuò;床=chuáng;窗戶=chuānghù;廚房=chúfáng;電視機=diànshìjī;弟弟=dìdi;棟=dòng;房間=fángjiān;房子=fángzi;哥哥=gēge;跟=gēn;狗=gǒu;後面=hòumiàn;後=hòu;家具=jiājù;間=jiān;姐姐=jiějie;姊姊=jiějie;咖啡廳=kāfēitīng;可是=kěshì;客廳=kètīng;裡面=lǐmiàn;貓=māo;沒空=méikòng;沒有空=méi yǒukòng;妹妹=mèimei;門=mén;哪裡=nǎlǐ;哪兒=nǎr;那裡=nàlǐ;那兒=nàr;鳥=niǎo;旁邊=pángbiān;前面=qiánmiàn;前=qián;錢包=qiánbāo;巧克力=qiǎokèlì;沙發=shāfā;曬太陽=shài tàiyáng;曬=shài;上面=shàngmiàn;台=tái;太陽=tàiyáng;聽=tīng;外面=wàimiàn;外=wài;下面=xiàmiàn;下午茶=xiàwǔ chá;音樂=yīnyuè;椅子=yǐzi;有空=yǒukòng;再=zài;張=zhāng;這裡=zhèlǐ;這兒=zhèr;隻=zhī;桌子=zhuōzi;一間=yì jiān;一張=yì zhāng;一棟=yí dòng;一台=yì tái;一隻=yì zhī;小籠包=xiǎolóngbāo;洗手間=xǐshǒujiān
 妳們=nǐmen
-對話二=duìhuà èr;小籠包=xiǎolóngbāo;冰箱=bīngxiāng;媽=mā;花店=huādiàn;早餐店=zǎocāndiàn;畫=huà;這個=zhè ge;那個=nà ge;高=Gāo;小狗=xiǎogǒu;客人=kèrén;背包=bēibāo
+對話二=duìhuà èr;小籠包=xiǎolóngbāo;冰箱=bīngxiāng;媽=mā;花店=huādiàn;早餐店=zǎocāndiàn;畫=huà;這個=zhè ge;那個=nà ge;高=gāo;小狗=xiǎogǒu;客人=kèrén;背包=bēibāo
 近=jìn;遠=yuǎn;球=qiú;小美=Xiǎoměi;小明=Xiǎomíng;好玩=hǎowán;地方=dìfāng;箱子=xiāngzi
