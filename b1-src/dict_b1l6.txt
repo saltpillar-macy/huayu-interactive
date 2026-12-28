@@ -1,0 +1,5 @@
+
+棒球=bàngqiú;比賽=bǐsài;部=bù;唱歌=chànggē;唱=chàng;打=dǎ;得=de;電腦=diànnǎo;電影=diànyǐng;電影院=diànyǐngyuàn;風景=fēngjǐng;高興=gāoxìng;歌=gē;海=hǎi;海邊=hǎibiān;後天=hòutiān;畫=huà;畫畫=huàhuà;會=huì;覺得=juéde;腳踏車=jiǎotàchē;自行車=zìxíngchē;可以=kěyǐ;可=kě;以=yǐ;快=kuài;籃球=lánqiú;慢=màn;跑=pǎo;跑步=pǎobù;平常=píngcháng;騎=qí;前天=qiántiān;球=qiú;山=shān;上網=shàngwǎng;首=shǒu;說話=shuōhuà;話=huà;踢=tī;跳舞=tiàowǔ;跳=tiào;舞=wǔ;聽說=tīngshuō;網球=wǎngqiú;興趣=xìngqù;休息=xiūxí;學=xué;學習=xuéxí;應該=yīnggāi;有時候=yǒushíhòu;有點兒=yǒudiǎnr;有一點兒=yǒu yìdiǎnr;有趣=yǒuqù;游泳=yóuyǒng;游=yóu;運動=yùndòng;真=zhēn;只=zhǐ;足球=zúqiú;睡=shuì
+一部=yí bù;一首=yì shǒu;兩部=liǎng bù;一條=yì tiáo;國安=Guó'ān
+走=zǒu;三明治=sānmíngzhì;捷運=jiéyùn;坐=zuò;對不起=duìbùqǐ;沒關係=méiguānxi;停車=tíngchē;火鍋=huǒguō;吸菸=xīyān;皮包=píbāo;鞋子=xiézi;雙=shuāng;爬山=páshān;機車=jīchē;汽車=qìchē;開車=kāichē;開=kāi;蝸牛=guāniú;魚=yú;故事=gùshì;不怎麼=bù zěnme;教室=jiàoshì;考試=kǎoshì;怎麼辦=zěnme bàn;好聽=hǎotīng;語言=yǔyán;爺爺=yéye;字=zì;聊天=liáotiān;聊=liáo;非常=fēicháng;難聽=nántīng;生病=shēngbìng;功課=gōngkè;遠=yuǎn;問=wèn;早點兒=zǎo diǎnr;行=xíng;寫作業=xiě zuòyè;如果=rúguǒ;意思=yìsi;一樣=yíyàng;說法=shuōfǎ;臺灣=Táiwān;機票=jīpiào;張文中=Zhāng Wénzhōng;文英=Wényīng;友=yǒu
+點兒=diǎnr;泳=yǒng
